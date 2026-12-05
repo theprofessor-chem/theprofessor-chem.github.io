@@ -1,6 +1,8 @@
 (function(){
   var D=window.PROF,$=function(i){return document.getElementById(i)};
-  var T=new URLSearchParams(location.search).get('t');
+  var T=new URLSearchParams(location.search).get('t'),ST=null;try{ST=localStorage.getItem('prof_t')}catch(e){}
+  if(!D.tracks[T]&&D.tracks[ST]&&!document.body.hasAttribute('data-chooser')){T=ST;var u=new URLSearchParams(location.search);u.set('t',T);history.replaceState(null,'',location.pathname+'?'+u.toString())}
+  if(D.tracks[T]){try{localStorage.setItem('prof_t',T)}catch(e){}}
   if(!document.body.hasAttribute('data-chooser')&&!D.tracks[T]){location.replace('index.html');return}
   var L=T==='lang';function t(ar,en){return L?en:ar}
   function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
