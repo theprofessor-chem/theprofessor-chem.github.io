@@ -29,7 +29,7 @@ window.PROF = {
   exams: [
     // Every Arabic item has a matching English item (track "lang") in the same chapter. Add both when you add one.
     // track: "ar" or "lang". chapter: "1" to "5". url: "" shows "قريبًا" (no link yet).
-    { track: "ar", chapter: "1", title: "امتحان العناصر الانتقالية", level: "ثانوية عامة", note: "25 سؤال اختيار من متعدد.", url: "" },
+    { track: "ar", chapter: "1", title: "امتحان العناصر الانتقالية", level: "ثانوية عامة", note: "25 سؤال اختيار من متعدد.", url: "exam-ch1-ar.html" },
     { track: "lang", chapter: "1", title: "Transition Elements Exam", level: "General Secondary", note: "25 multiple-choice questions.", url: "" }
   ],
   reports: [
