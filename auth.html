@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>دخول الطلاب | ذا بروفيسور</title>
+<style>
+:root{--ink:#14263b;--gold:#c08a2b;--teal:#12756a;--bg:#f6f3ec;--line:#e3ddd0;--muted:#6b7280}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;text-decoration:none;font-weight:600;opacity:.85}
+main{max-width:520px;margin:26px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 22px rgba(20,38,59,.06)}
+h1{font-size:24px;margin:0 0 6px}p.sub{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.7}
+label{display:block;font-size:14px;margin:14px 0 6px;color:#33415c}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fbfaf7}
+input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.row{display:flex;gap:10px;margin-top:18px}
+button{flex:1;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:var(--teal);color:#fff}.ghost{background:#eef2f1;color:var(--ink)}
+button:disabled{opacity:.6;cursor:default}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.6;display:none}
+.msg.ok{display:block;background:#e9f5f1;border:1px solid #b9ded3;color:#0f5c50}
+.msg.err{display:block;background:#fbeae7;border:1px solid #e5a9a2;color:#8d3b2e}
+.who{margin-top:16px;padding:14px;border-radius:12px;background:#f7f4ec;border:1px solid var(--line);font-size:15px;line-height:1.8;display:none}
+.who a{color:var(--teal);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:13px;margin:26px 0}
+</style></head><body>
+<header><span>ذا بروفيسور</span><a href="homework.html">← الواجبات</a></header>
+<main>
+  <div class="card">
+    <h1>دخول الطلاب</h1>
+    <p class="sub">سجّل باسم مستخدم وكلمة سر مرة واحدة، وبعد كده كل نتيجة بتتسجل على حسابك وتقدر ترجع تشوفها.</p>
+    <label for="u">اسم المستخدم</label>
+    <input id="u" autocomplete="username" placeholder="مثال: ahmed2010">
+    <label for="p">كلمة السر</label>
+    <input id="p" type="password" autocomplete="current-password" placeholder="٦ حروف على الأقل">
+    <div class="row">
+      <button id="in" class="primary">تسجيل الدخول</button>
+      <button id="up" class="ghost">إنشاء حساب</button>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div id="who" class="who"></div>
+  </div>
+  <footer>ذا بروفيسور · أحمد جمال · كيمياء الثانوية العامة</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var DOMAIN="@students.theprofessor.local";
+function show(kind,text){var m=document.getElementById('msg');m.className='msg '+kind;m.textContent=text}
+function clean(u){return (u||'').trim().toLowerCase().replace(/\s+/g,'')}
+function busy(b){document.getElementById('in').disabled=b;document.getElementById('up').disabled=b}
+function render(session){
+  var who=document.getElementById('who');
+  if(!session){who.style.display='none';return}
+  var u=(session.user.user_metadata&&session.user.user_metadata.username)||session.user.email.split('@')[0];
+  who.style.display='block';
+  who.innerHTML='أنت داخل باسم <b>'+u+'</b><br><a href="homework.html">روح للواجبات</a> · <a href="admin.html">لوحة الأستاذ</a> · <a href="#" id="out">خروج</a>';
+  document.getElementById('out').onclick=function(e){e.preventDefault();sb.auth.signOut().then(function(){show('ok','تم الخروج.');render(null)})};
+}
+sb.auth.getSession().then(function(r){render(r.data.session)});
+document.getElementById('in').onclick=function(){
+  var u=clean(document.getElementById('u').value),p=document.getElementById('p').value;
+  if(!u||!p){show('err','اكتب اسم المستخدم وكلمة السر.');return}
+  busy(true);show('ok','بنحاول ندخّلك...');
+  sb.auth.signInWithPassword({email:u+DOMAIN,password:p}).then(function(r){
+    busy(false);
+    if(r.error){show('err','مش عارفين ندخّلك: '+r.error.message);return}
+    show('ok','تم الدخول.');render(r.data.session);
+  });
+};
+document.getElementById('up').onclick=function(){
+  var u=clean(document.getElementById('u').value),p=document.getElementById('p').value;
+  if(!u||p.length<6){show('err','اسم المستخدم مطلوب وكلمة السر ٦ حروف على الأقل.');return}
+  busy(true);show('ok','بنعمل الحساب...');
+  sb.auth.signUp({email:u+DOMAIN,password:p,options:{data:{username:u}}}).then(function(r){
+    busy(false);
+    if(r.error){show('err','مش عارفين نعمل الحساب: '+r.error.message);return}
+    if(!r.data.session){show('err','الحساب اتعمل بس محتاج تأكيد الإيميل من إعدادات المشروع.');return}
+    show('ok','تم إنشاء الحساب، أنت داخل دلوقتي.');render(r.data.session);
+  });
+};
+</script></body></html>
