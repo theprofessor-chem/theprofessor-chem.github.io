@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>لوحة الأستاذ | ذا بروفيسور</title>
+<style>
+:root{--ink:#14263b;--gold:#c08a2b;--teal:#12756a;--bg:#f6f3ec;--line:#e3ddd0;--muted:#6b7280}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:#fff;text-decoration:none;font-weight:600;opacity:.85}
+main{max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 22px rgba(20,38,59,.06);margin-bottom:18px}
+h1{font-size:22px;margin:0 0 10px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+select,input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fbfaf7}
+button{padding:10px 16px;border:0;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:13px}
+tr:hover td{background:#faf8f3}
+.msg{margin-top:10px;padding:12px;border-radius:10px;display:none;font-size:15px}
+.msg.ok{display:block;background:#e9f5f1;border:1px solid #b9ded3}
+.msg.err{display:block;background:#fbeae7;border:1px solid #e5a9a2}
+.big{font-size:26px;font-weight:800}
+.stat{display:inline-block;margin-left:22px}
+</style></head><body>
+<header><span>لوحة الأستاذ</span><a href="homework.html">← الموقع</a></header>
+<main>
+  <div class="card">
+    <h1>نتائج الطلاب</h1>
+    <div class="bar">
+      <select id="kind"><option value="">كل الأنواع</option><option value="hw">واجبات</option><option value="quiz">امتحانات حصة</option></select>
+      <button id="load">تحديث</button>
+      <button id="csv" style="background:#14263b">تنزيل CSV</button>
+      <span id="sum" style="color:var(--muted);font-size:14px"></span>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div id="tbl" style="overflow:auto"></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY),ROWS=[];
+function msg(k,t){var m=document.getElementById('msg');m.className='msg '+k;m.textContent=t}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+function load(){
+  var kind=document.getElementById('kind').value;
+  sb.auth.getSession().then(function(r){
+    if(!r.data.session){msg('err','لازم تدخل الأول من صفحة الدخول.');document.getElementById('tbl').innerHTML='';return}
+    var q=sb.from('results').select('*').order('created_at',{ascending:false}).limit(500);
+    if(kind)q=q.eq('kind',kind);
+    q.then(function(res){
+      if(res.error){msg('err','مش قادر أقرأ النتائج: '+res.error.message);return}
+      ROWS=res.data||[];render();
+    });
+  });
+}
+function render(){
+  if(!ROWS.length){document.getElementById('tbl').innerHTML='<p style="color:#6b7280">مفيش نتائج لسه.</p>';document.getElementById('sum').textContent='';return}
+  var avg=Math.round(ROWS.reduce(function(a,x){return a+(x.pct||0)},0)/ROWS.length);
+  var studs={};ROWS.forEach(function(x){studs[x.username||x.student_name]=1});
+  document.getElementById('sum').innerHTML='<span class="stat">عدد الطلاب: <b>'+Object.keys(studs).length+'</b></span><span class="stat">عدد التسليمات: <b>'+ROWS.length+'</b></span><span class="stat">متوسط النسبة: <b>'+avg+'%</b></span>';
+  var h='<table><tr><th>الطالب</th><th>الاسم</th><th>الواجب/الامتحان</th><th>النوع</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th></tr>';
+  ROWS.forEach(function(x){
+    var d=x.created_at?new Date(x.created_at).toLocaleString('ar-EG'):'';
+    h+='<tr><td>'+esc(x.username)+'</td><td>'+esc(x.student_name)+'</td><td>'+esc(x.lesson)+'</td><td>'+(x.kind==='quiz'?'امتحان حصة':'واجب')+'</td><td>'+esc(x.score)+' / '+esc(x.total)+'</td><td>'+esc(x.pct)+'%</td><td>'+esc(d)+'</td></tr>';
+  });
+  document.getElementById('tbl').innerHTML=h+'</table>';
+}
+document.getElementById('load').onclick=load;
+document.getElementById('kind').onchange=load;
+document.getElementById('csv').onclick=function(){
+  if(!ROWS.length){msg('err','مفيش نتائج تنزلها.');return}
+  var head=['username','student_name','lesson','kind','score','total','pct','created_at'];
+  var csv='\ufeff'+head.join(',')+'\n'+ROWS.map(function(x){return head.map(function(k){return '"'+String(x[k]==null?'':x[k]).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='results.csv';a.click();
+};
+load();
+</script></body></html>
