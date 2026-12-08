@@ -67,6 +67,7 @@ table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
 <div id="sheet" hidden>
 <div class="qbar"><span><b id="prog">0</b> / 77</span><span id="clock">تصحيح فوري</span></div>
 <div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">لسه فيه أسئلة بدون إجابة. تحب تسلّم برضه؟<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">أيوه، سلّم</button></div>
 <button id="go" class="btn big">صحح إجاباتي</button>
 <div id="res" class="done" hidden>
 <h2 id="rt">نتيجتك</h2>
@@ -135,7 +136,13 @@ var KIND = "hw", MINUTES = 0, LESSON = "الباب الأول - الدرس ال�
     if(submitted)return;
     if(!auto){
       var answered=Object.keys(picked).length;
-      if(answered<TOTAL && !confirm('أجبت على '+answered+' من '+TOTAL+' سؤالًا. هل تريد التسليم الآن؟'))return;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='لسه فيه '+(TOTAL-answered)+' سؤال بدون إجابة. تحب تسلّم برضه؟';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
     }
     submitted=true; if(timer)clearInterval(timer);
     var score=0,blank=0,lines=[];
@@ -177,6 +184,7 @@ var KIND = "hw", MINUTES = 0, LESSON = "الباب الأول - الدرس ال�
       });
   }
   document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
   document.getElementById('again').addEventListener('click',function(){location.reload()});
   document.querySelectorAll('.essay button').forEach(function(b){
     b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'إخفاء الإجابة النموذجية':'اعرض الإجابة النموذجية'})
