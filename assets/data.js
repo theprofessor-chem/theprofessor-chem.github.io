@@ -15,7 +15,7 @@ window.PROF = {
   ],
   homework: [
     // due: YYYY-MM-DD
-    { track: "ar", chapter: "1", title: "الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "73 سؤال اختيار من متعدد + 5 أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l1.html" },
+    { track: "ar", chapter: "1", title: "الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "72 سؤال اختيار من متعدد + 5 أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l1.html" },
     { track: "ar", chapter: "1", title: "الدرس الأول: واجب استرشادي وأسئلة سنوات سابقة", level: "ثانوية عامة", due: "", note: "41 سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch1-l1-guide.html" },
     { track: "lang", chapter: "1", title: "Transition Elements Homework: Part 1", level: "General Secondary", due: "2027-01-10", note: "Placeholder example. Replace with the real assignment.", link: "" }
   ],
