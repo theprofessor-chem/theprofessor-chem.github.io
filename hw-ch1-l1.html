@@ -40,7 +40,7 @@ table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
 .opt.right{border-color:#4d9e5c;background:#eaf7ec}
 .opt.wrong{border-color:#c9584a;background:#fbeae7}
 .ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
-.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
 .done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
 .score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
 .score small{font-size:18px;color:var(--muted);font-weight:400}
@@ -154,9 +154,9 @@ var KIND = "hw", MINUTES = 0, LESSON = "الباب الأول - الدرس ال�
         if(picked[i]===j&&j!==correct)b.classList.add('wrong');
       });
       ans.hidden=false;
-      if(picked[i]===undefined){blank++;ans.textContent='لم تُجب — الإجابة الصحيحة: '+LET[correct];box.classList.add('no');lines.push((i+1)+') — (الصحيحة '+LET[correct]+')')}
-      else if(picked[i]===correct){score++;ans.textContent='✔ إجابتك صحيحة ('+LET[correct]+')';box.classList.add('ok');lines.push((i+1)+') '+LET[correct]+' ✓')}
-      else{ans.textContent='✘ إجابتك: '+LET[picked[i]]+' — الصحيحة: '+LET[correct];box.classList.add('no');lines.push((i+1)+') '+LET[picked[i]]+' ✗ (الصحيحة '+LET[correct]+')')}
+      if(picked[i]===undefined){blank++;ans.textContent='لم تُجب — الإجابة الصحيحة: '+LET[correct];box.classList.add('no');lines.push((i+1)+')—')}
+      else if(picked[i]===correct){score++;ans.textContent='✔ إجابتك صحيحة ('+LET[correct]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[correct]+'✓')}
+      else{ans.textContent='✘ إجابتك: '+LET[picked[i]]+' — الصحيحة: '+LET[correct];box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+LET[correct]+')')}
     });
     var pct=Math.round(score*100/TOTAL);
     document.getElementById('sc').textContent=score;
@@ -174,14 +174,21 @@ var KIND = "hw", MINUTES = 0, LESSON = "الباب الأول - الدرس ال�
       'الدرجة':score+' من '+TOTAL,'النسبة':pct+'%','الأسئلة المُجابة':(TOTAL-blank)+' من '+TOTAL,
       'الإجابات':lines.join(' '),'وقت التسليم':new Date().toLocaleString('ar-EG')};
     var sentBox=document.getElementById('sent');
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){return r.json()}).catch(function(){return {success:false}})
-      .then(function(j){
-        if(j&&j.success){sentBox.textContent='✅ تم إرسال نتيجتك للأستاذ على الإيميل.'}
-        else{
-          sentBox.innerHTML='لم نتأكد من وصول النتيجة. ابعت نتيجتك للأستاذ واتساب: <a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('السلام عليكم أ. أحمد، أنا '+st.name+'. نتيجتي في '+LESSON+': '+score+' من '+TOTAL+'. رقمي: '+st.phone)+'">إرسال النتيجة واتساب</a>';
-        }
-      });
+    function send(tries){
+      sentBox.textContent='جارٍ إرسال نتيجتك للأستاذ…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ تم إرسال نتيجتك للأستاذ على الإيميل.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>لم نتأكد من وصول النتيجة للأستاذ.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">إعادة إرسال النتيجة</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('السلام عليكم أ. أحمد، أنا '+st.name+'. نتيجتي في '+LESSON+': '+score+' من '+TOTAL+'. رقمي: '+st.phone)+'">أو ابعت النتيجة واتساب</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='جارٍ الإرسال…';send(3)});
+        });
+    }
+    send(3);
   }
   document.getElementById('go').addEventListener('click',function(){submit(false)});
   document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
