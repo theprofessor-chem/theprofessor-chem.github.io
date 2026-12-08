@@ -166,8 +166,10 @@ var KIND = "hw", MINUTES = 0, LESSON = "الباب الأول - الدرس ال�
     document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' سؤال بدون إجابة · ':'')+m;
     res.hidden=false;
     res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
     var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
-      subject:(KIND==='quiz'?'امتحان حصة':'واجب')+' — '+LESSON+' — '+st.name,
+      subject:(KIND==='quiz'?'امتحان حصة':'واجب')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'رقم التسليم':uid,
       from_name:'منصة ذا بروفيسور',
       'اسم الطالب':st.name,'موبايل الطالب':st.phone,'واتساب ولي الأمر':st.parent||'—','الدرس':LESSON,
       'النوع':KIND==='quiz'?'امتحان حصة':'واجب',
