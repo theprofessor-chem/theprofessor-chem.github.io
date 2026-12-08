@@ -15,7 +15,8 @@ window.PROF = {
   ],
   homework: [
     // due: YYYY-MM-DD
-    { track: "ar", chapter: "1", title: "واجب العناصر الانتقالية: الجزء الأول", level: "ثانوية عامة", due: "2027-01-10", note: "مثال مؤقت. استبدله بالواجب الحقيقي.", link: "" },
+    { track: "ar", chapter: "1", title: "الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "73 سؤال اختيار من متعدد + 5 أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l1.html" },
+    { track: "ar", chapter: "1", title: "الدرس الأول: واجب استرشادي وأسئلة سنوات سابقة", level: "ثانوية عامة", due: "", note: "41 سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch1-l1-guide.html" },
     { track: "lang", chapter: "1", title: "Transition Elements Homework: Part 1", level: "General Secondary", due: "2027-01-10", note: "Placeholder example. Replace with the real assignment.", link: "" }
   ],
   chapters: [
@@ -29,6 +30,7 @@ window.PROF = {
   exams: [
     // Every Arabic item has a matching English item (track "lang") in the same chapter. Add both when you add one.
     // track: "ar" or "lang". chapter: "1" to "5". url: "" shows "قريبًا" (no link yet).
+    { track: "ar", chapter: "1", title: "امتحان حصة: الدرس الأول والتوزيع الإلكتروني", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch1-l1.html" },
     { track: "ar", chapter: "1", title: "امتحان العناصر الانتقالية", level: "ثانوية عامة", note: "٢٥ سؤال اختيار من متعدد.", url: "exam-ch1-ar.html" },
     { track: "lang", chapter: "1", title: "Transition Elements Exam", level: "General Secondary", note: "25 multiple-choice questions.", url: "" }
   ],
