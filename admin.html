@@ -3,37 +3,64 @@
 <meta name="theme-color" content="#14263b"><title>لوحة الأستاذ | ذا بروفيسور</title>
 <style>
 :root{--ink:#14263b;--gold:#c08a2b;--teal:#12756a;--bg:#f6f3ec;--line:#e3ddd0;--muted:#6b7280}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
-header{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-header a{color:#fff;text-decoration:none;font-weight:600;opacity:.85}
-main{max-width:1000px;margin:24px auto;padding:0 16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 22px rgba(20,38,59,.06);margin-bottom:18px}
-h1{font-size:22px;margin:0 0 10px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
-select,input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fbfaf7}
-button{padding:10px 16px;border:0;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--ink);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px}
+header .brand svg{width:32px;height:32px}
+header a{color:#fff;text-decoration:none;font-weight:600;opacity:.85;font-size:15px}
+main{max-width:1000px;margin:18px auto;padding:0 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 26px rgba(20,38,59,.07);margin-bottom:18px}
+h1{font-size:22px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.stat{background:#f7f4ec;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.3}
+.stat span{color:var(--muted);font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+select,input{padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fbfaf7;font-family:inherit}
+button{padding:11px 16px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer;font-size:15px;font-family:inherit}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{color:var(--muted);font-weight:600;font-size:13px}
 tr:hover td{background:#faf8f3}
-.msg{margin-top:10px;padding:12px;border-radius:10px;display:none;font-size:15px}
+.msg{margin:10px 0;padding:12px;border-radius:12px;display:none;font-size:15px}
 .msg.ok{display:block;background:#e9f5f1;border:1px solid #b9ded3}
 .msg.err{display:block;background:#fbeae7;border:1px solid #e5a9a2}
-.big{font-size:26px;font-weight:800}
-.stat{display:inline-block;margin-left:22px}
+#cards{display:none}
+.rowc{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff}
+.rowc .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rowc .nm{font-weight:700;font-size:17px}
+.rowc .sc{background:#e4f1f0;color:var(--teal);font-weight:700;border-radius:99px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.rowc .ls{color:var(--ink);font-size:15px;margin:6px 0 4px;line-height:1.6}
+.rowc .mt{color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#f6ead0;color:#7a5410;border-radius:99px;padding:0 10px;font-size:12px}
+@media(max-width:700px){
+  main{padding:0 12px 30px}
+  .card{border-radius:18px;padding:14px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat b{font-size:19px}
+  #tbl{display:none}
+  #cards{display:block}
+  .bar select{flex:1}
+}
 </style></head><body>
-<header><span>لوحة الأستاذ</span><a href="homework.html">← الموقع</a></header>
+<header><span class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg>لوحة الأستاذ</span><a href="homework.html">← الموقع</a></header>
 <main>
   <div class="card">
     <h1>نتائج الطلاب</h1>
+    <div class="stats">
+      <div class="stat"><b id="s1">0</b><span>طالب</span></div>
+      <div class="stat"><b id="s2">0</b><span>تسليم</span></div>
+      <div class="stat"><b id="s3">0%</b><span>متوسط النسبة</span></div>
+    </div>
     <div class="bar">
       <select id="kind"><option value="">كل الأنواع</option><option value="hw">واجبات</option><option value="quiz">امتحانات حصة</option></select>
       <button id="load">تحديث</button>
       <button id="csv" style="background:#14263b">تنزيل CSV</button>
-      <span id="sum" style="color:var(--muted);font-size:14px"></span>
     </div>
     <div id="msg" class="msg"></div>
     <div id="tbl" style="overflow:auto"></div>
+    <div id="cards"></div>
   </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -45,26 +72,40 @@ function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;r
 function load(){
   var kind=document.getElementById('kind').value;
   sb.auth.getSession().then(function(r){
-    if(!r.data.session){msg('err','لازم تدخل الأول من صفحة الدخول.');document.getElementById('tbl').innerHTML='';return}
-    var q=sb.from('results').select('*').order('created_at',{ascending:false}).limit(500);
-    if(kind)q=q.eq('kind',kind);
-    q.then(function(res){
-      if(res.error){msg('err','مش قادر أقرأ النتائج: '+res.error.message);return}
-      ROWS=res.data||[];render();
+    if(!r.data.session){msg('err','لازم تدخل الأول من صفحة الدخول.');document.getElementById('tbl').innerHTML='';document.getElementById('cards').innerHTML='';return}
+    sb.from('profiles').select('role').eq('id',r.data.session.user.id).single().then(function(p){
+      if(!p||!p.data||p.data.role!=='admin'){msg('err','الصفحة دي للأستاذ بس.');document.getElementById('tbl').innerHTML='';document.getElementById('cards').innerHTML='';return}
+      var q=sb.from('results').select('*').order('created_at',{ascending:false}).limit(500);
+      if(kind)q=q.eq('kind',kind);
+      q.then(function(res){
+        if(res.error){msg('err','مش قادر أقرأ النتائج: '+res.error.message);return}
+        msg('','');
+        ROWS=res.data||[];render();
+      });
     });
   });
 }
 function render(){
-  if(!ROWS.length){document.getElementById('tbl').innerHTML='<p style="color:#6b7280">مفيش نتائج لسه.</p>';document.getElementById('sum').textContent='';return}
+  var t=document.getElementById('tbl'), c=document.getElementById('cards');
+  if(!ROWS.length){t.innerHTML='<p style="color:#6b7280">مفيش نتائج لسه.</p>';c.innerHTML='<p style="color:#6b7280">مفيش نتائج لسه.</p>';
+    document.getElementById('s1').textContent='0';document.getElementById('s2').textContent='0';document.getElementById('s3').textContent='0%';return}
   var avg=Math.round(ROWS.reduce(function(a,x){return a+(x.pct||0)},0)/ROWS.length);
   var studs={};ROWS.forEach(function(x){studs[x.username||x.student_name]=1});
-  document.getElementById('sum').innerHTML='<span class="stat">عدد الطلاب: <b>'+Object.keys(studs).length+'</b></span><span class="stat">عدد التسليمات: <b>'+ROWS.length+'</b></span><span class="stat">متوسط النسبة: <b>'+avg+'%</b></span>';
-  var h='<table><tr><th>الطالب</th><th>الاسم</th><th>الواجب/الامتحان</th><th>النوع</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th></tr>';
+  document.getElementById('s1').textContent=Object.keys(studs).length;
+  document.getElementById('s2').textContent=ROWS.length;
+  document.getElementById('s3').textContent=avg+'%';
+  var h='<table><tr><th>الطالب</th><th>الواجب/الامتحان</th><th>النوع</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th></tr>';
+  var cc='';
   ROWS.forEach(function(x){
     var d=x.created_at?new Date(x.created_at).toLocaleString('ar-EG'):'';
-    h+='<tr><td>'+esc(x.username)+'</td><td>'+esc(x.student_name)+'</td><td>'+esc(x.lesson)+'</td><td>'+(x.kind==='quiz'?'امتحان حصة':'واجب')+'</td><td>'+esc(x.score)+' / '+esc(x.total)+'</td><td>'+esc(x.pct)+'%</td><td>'+esc(d)+'</td></tr>';
+    var k=x.kind==='quiz'?'امتحان حصة':'واجب';
+    h+='<tr><td>'+esc(x.username||x.student_name)+'</td><td>'+esc(x.lesson)+'</td><td>'+k+'</td><td>'+esc(x.score)+' / '+esc(x.total)+'</td><td>'+esc(x.pct)+'%</td><td>'+esc(d)+'</td></tr>';
+    cc+='<div class="rowc"><div class="top"><span class="nm">'+esc(x.username||x.student_name)+'</span><span class="sc">'+esc(x.score)+' / '+esc(x.total)+' · '+esc(x.pct)+'%</span></div>'
+      +'<div class="ls">'+esc(x.lesson)+'</div>'
+      +'<div class="mt"><span class="pill">'+k+'</span><span>'+esc(d)+'</span></div></div>';
   });
-  document.getElementById('tbl').innerHTML=h+'</table>';
+  t.innerHTML=h+'</table>';
+  c.innerHTML=cc;
 }
 document.getElementById('load').onclick=load;
 document.getElementById('kind').onchange=load;
