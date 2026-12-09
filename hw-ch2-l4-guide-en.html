@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>Guided homework and past-paper questions: Lesson 4 | The Professor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>The Professor</span></a><nav><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="homework.html" class="on">Homework</a><a href="exams.html">Exams</a><a href="reports.html">Results</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← All homework</a></div>
+<div class="examh"><h1>Guided homework and past-paper questions: Lesson 4</h1><p>Chapter Two · guided questions and past-paper questions (compiled)</p><div class="pills"><span>53 questions</span><span>Guided and past papers</span><span>Instant marking</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">Start the homework</h2><p class="hint" id="reghint">Choose one answer for each question, then press “Check my answers” to see your score and the correct answer for every question.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">Sign in / Create account</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">Start homework</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span><b id="prog">0</b> of 53 done</span><div class="pb"><i id="pfill"></i></div><span id="clock">Instant marking</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">Some questions are still unanswered. Submit anyway?<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">Yes, submit</button></div>
+<button id="go" class="btn big">Check my answers</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">Your result</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>out of 53</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">Sending your result to the teacher…</div>
+<p class="muted">Under each question: your answer and the correct one.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">Try again</button>
+</div>
+</div>
+
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">The Professor · Ahmed Gamal · Secondary Chemistry</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "You have equal masses of CuX2, NiX2, CoX2, FeX2; the correct order according to the number of moles is:", "o": ["CuX2 < CoX2 < NiX2 < FeX2", "CuX2 < NiX2 < CoX2 < FeX2", "FeX2 < NiX2 < CoX2 < CuX2", "FeX2 < CoX2 < NiX2 < CuX2"], "a": 1, "t": null}, {"q": "To determine the concentration of a known volume of ammonium hydroxide, the standard solution used in the titration is:", "o": ["sodium chloride", "sodium carbonate", "ammonium chloride", "sulphuric acid"], "a": 4, "t": null}, {"q": "To determine the concentration of a known volume of hydrochloric acid, the standard solution used in the titration is:", "o": ["sodium chloride", "sodium hydroxide", "ammonium acetate", "water"], "a": 2, "t": null}, {"q": "To determine the concentration of a known volume of silver nitrate solution, the standard solution used in the titration is:", "o": ["barium chloride", "sodium nitrate", "potassium bicarbonate", "sodium bicarbonate"], "a": 1, "t": null}, {"q": "Which of the following represents the standard solution for titrating potassium nitrite?", "o": ["ammonium chloride", "potassium permanganate", "sodium nitrate", "sodium carbonate"], "a": 2, "t": null}, {"q": "The number of moles of acid consumed in the titration equals half the number of moles of alkali consumed when:", "o": ["n_a = n_b", "n_a = 2n_b", "2n_a = n_b", "0.5n_a = n_b"], "a": 3, "t": null}, {"q": "If 30 mL of nitric acid neutralises 10 mL of barium hydroxide of concentration 0.3 Mol, then the concentration of nitric acid = ...........", "o": ["(0.01 Mol)", "(0.02 Mol)", "(0.1 Mol)", "(0.2 Mol)"], "a": 4, "t": null}, {"q": "If it is known that 12 mL of NaOH solution is needed to complete the reaction with 24 mL of H2SO4 acid, which of the following statements is correct...?", "o": ["the concentration of NaOH is a quarter of the concentration of H2SO4", "the concentration of NaOH = the concentration of H2SO4", "the concentration of NaOH is half the concentration of H2SO4", "the concentration of NaOH = 4 times the concentration of H2SO4"], "a": 4, "t": null}, {"q": "A calcium hydroxide solution of concentration 0.25 M: 150 mL of it was titrated with an amount of dilute hydrochloric acid; the mass of hydrochloric acid needed for neutralisation = ........... (Cl = 35.5, H = 1)", "o": ["(27.4 g)", "(0.274 g)", "(2.74 g)", "(5.28 g)"], "a": 3, "t": null}, {"q": "On adding 200 mL of distilled water to 0.5 L of 0.1 M NaOH solution, the concentration of the solution becomes", "o": ["4.17 M", "0.714 M", "7.14 M", "0.0714 M"], "a": 4, "t": null}, {"q": "What is the volume of 4 mol/L nitric acid needed to prepare 200 mL of the same acid of concentration 0.5 mol/L?", "o": ["225 mL", "175 mL", "25 mL", "40 mL"], "a": 3, "t": null}, {"q": "A volume of water was added to a 0.8 M solution, producing 400 mL of a solution of concentration 0.2 M; the volume of water added equals", "o": ["100 mL", "200 mL", "400 mL", "300 mL"], "a": 4, "t": null}, {"q": "200 mL of 2 M nitric acid was added to 300 mL of another sample of the same acid of concentration 3 M; the concentration of the resulting solution equals", "o": ["2.6 M", "1.3 M", "3.1 M", "6.2 M"], "a": 1, "t": null}, {"q": "To complete the neutralisation of 400 mL of 0.1 M sodium hydroxide solution, 200 mL of an acid ........... of concentration 0.1 M must be used", "o": ["monoprotic acid", "diprotic acid", "triprotic acid", "there is a correct answer"], "a": 2, "t": null}, {"q": "A mixture of calcium carbonate and sodium sulphate of mass 1.5 g needed 15 mL of 0.8 M hydrochloric acid for its titration; the percentage of calcium carbonate in the sample: (Ca = 40, O = 16, C = 12)", "o": ["(20%)", "(40%)", "(60%)", "(80%)"], "a": 2, "t": null}, {"q": "On dissolving 5.18 g of calcium hydroxide in 0.5 L of 2 M nitric acid, the solution produced is ........... (Ca = 40, H = 1, O = 16)", "o": ["neutral", "basic", "amphiprotic", "acidic"], "a": 4, "t": null}, {"q": "The relation (2 M_b V_b = 3 M_a V_a) can be used in the titration of", "o": ["hydrochloric acid and sodium hydroxide", "phosphoric acid and barium hydroxide", "sulphuric acid and barium hydroxide", "phosphoric acid and sodium hydroxide"], "a": 2, "t": null}, {"q": "The relation 3/2 (Ma × Va) = (Mb × Vb) can be used when titrating:", "o": ["hydrochloric acid with barium hydroxide", "sulphuric acid with sodium hydroxide", "phosphoric acid with sodium hydroxide", "phosphoric acid with barium hydroxide"], "a": 3, "t": null}, {"q": "0.49 g of a diprotic acid needed 100 mL of 0.1 M NaOH solution for its titration; the molar mass of the acid is ...........", "o": ["151.28 g/mol", "40 g/mol", "171 g/mol", "98 g/mol"], "a": 4, "t": null}, {"q": "A mixture of mass 4 g of calcium hydroxide and calcium chloride needed 100 mL of 0.5 M HCl for its titration; the percentage of the base in the sample equals (Ca = 40, C = 16, H = 1)", "o": ["5.7%", "46.25%", "57.53%", "55.90%"], "a": 2, "t": null}, {"q": "A solution containing 1 g of impure sodium hydroxide needed 40 mL of 0.1 M hydrochloric acid for its titration. What is the percentage of impurities in the sample? (Na = 23, O = 16, H = 1)", "o": ["16%", "84%", "64%", "32%"], "a": 2, "t": null}, {"q": "On adding 10 mL of 0.5 M hydrochloric acid to neutralise completely a pure mixture of mass 0.5 g consisting of sodium chloride and sodium carbonate, the mass of sodium carbonate in the mixture equals [Na = 23, Cl = 35.5, C = 12, O = 16]", "o": ["[0.0025 g]", "[0.265 g]", "[0.235 g]", "[0.1426 g]"], "a": 2, "t": null}, {"q": "A solution of volume 10 mL of 0.5 M hydrochloric acid reacted completely with 20 mL of a solution containing 0.5 M of a mixture of sodium carbonate and sodium chloride. The mass of the chloride ion in the mixture is (Na = 23, Na2CO3 = 106, NaCl = 58.5, Cl = 35.5)", "o": ["0.265 g", "0.143 g", "0.235 g", "0.207 g"], "a": 1, "t": null}, {"q": "On reacting 2 g of an impure sodium chloride sample of purity 85% with 0.5 L of sulphuric acid, the concentration of the acid = ........... (Cl = 35.5, Na = 23)", "o": ["(0.5 M)", "(0.4 M)", "(0.029 M)", "(0.01 M)"], "a": 3, "t": null}, {"q": "The concentration of hydrochloric acid of which 25 mL neutralises 0.84 g of sodium bicarbonate (Na = 23, O = 16, C = 12, H = 1)", "o": ["(0.004 M)", "(0.04 M)", "(0.4 M)", "(4 M)"], "a": 3, "t": null}, {"q": "75 mL of hydrochloric acid of concentration 0.1 M was added to 125 mL of Ba(OH)2 solution and the solution remained basic, and to neutralise the excess base a further 35 mL of hydrochloric acid had to be added. What is the concentration of the barium hydroxide solution...??", "o": ["(0.088 M)", "(0.22 M)", "(0.44 M)", "(0.044 M)"], "a": 4, "t": null}, {"q": "2.65 g of sodium carbonate was added to a hydrochloric acid solution of volume 0.5 L, and after the reaction was complete the excess acid needed 100 mL of 0.1 M sodium hydroxide solution for titration; the concentration of the acid before the reaction began = ........... (Na2CO3 = 106 g/mol)", "o": ["(0.1)", "(0.05)", "(0.06)", "(0.12)"], "a": 4, "t": null}, {"q": "100 mL of 0.5 M sulphuric acid was added to 1 g of a divalent (X) and the remainder of the acid was titrated using 33.4 mL of 0.5 M sodium hydroxide solution; the molar mass of the element (X) is", "o": ["(24 g/mol)", "(40 g/mol)", "(63.5 g/mol)", "(59 g/mol)"], "a": 1, "t": null}, {"q": "50 mL of 1 M hydrochloric acid was added to 2.6 g of an impure sample of calcium carbonate, water was added to the excess acid until its volume reached 250 mL, and 25 mL of this solution needed 20 mL of 0.1 M sodium hydroxide solution for titration; the percentage purity of the sample = ........... (Ca = 40, O = 16, C = 12)", "o": ["(57.7%)", "(30.18%)", "(20.5%)", "(18.7%)"], "a": 1, "t": null}, {"q": "10 g of an impure sample of KOH was dissolved in water and the solution completed to 500 mL; if 10 mL of this solution neutralised 15 mL of 0.2 M hydrochloric acid solution, the percentage of KOH in the sample = ........... (K = 39, O = 16, H = 1)", "o": ["(84%)", "(86%)", "(8.6%)", "(8.4%)"], "a": 1, "t": null}, {"q": "What is the basicity of a mineral acid of concentration 0.1 M, of which 10 mL was added to neutralise completely 20 mL of sodium hydroxide solution of concentration 0.15 M?", "o": ["1", "2", "3", "4"], "a": 3, "t": null}, {"q": "Equal volumes of KOH and H2SO4 acid, each of concentration 0.2 M, were mixed; the effect of adding bromothymol blue solution to the resulting mixture is ...........", "o": ["it turns green", "it turns blue", "it turns yellow", "the solution stays colourless"], "a": 3, "t": null}, {"q": "On adding 50 mL of sulphuric acid of concentration 0.2 mol/L to 100 mL of sodium hydroxide solution of concentration 0.1 mol/L containing drops of litmus indicator, the solution is coloured ...........", "o": ["yellow", "blue", "purple", "red"], "a": 4, "t": null}, {"q": "One of the hydrated sodium salts (Na2SO3.7H2O), on heating for a certain time, loses 35.7% of its mass; the number of moles of water of crystallisation in one mole of the compound produced after heating is (S = 32, Na = 23, O = 16, H = 1)", "o": ["(7)", "3", "(2)", "(5)"], "a": 3, "t": null}, {"q": "A hydrated salt in which the percentage of water is 36.072% and one mole of it is combined with five moles of water; the molecular weight of the anhydrous salt equals ........... (H2O = 18)", "o": ["90 g", "250", "159.5 g", "249.5 g"], "a": 3, "t": null}, {"q": "An unknown hydrated salt has the chemical formula XBr2.6H2O. On heating 4.578 g of the salt the mass of the sample decreases by 1.515 g. Which of the following expresses the element (X)? (Br = 80 g/mol, H = 1 g/mol, O = 16)", "o": ["Co = 58.35 g/mol", "Mn = 55 g/mol", "V = 51 g/mol", "Cu = 63.5 g/mol"], "a": 1, "t": null}, {"q": "A hydrated sample of calcium chloride CaCl2.2H2O of unknown mass was heated and after strong heating its mass became constant, and after collecting the evaporated water its mass was found to be 1.08 g; the mass of the sample equals: [Ca = 40, Cl = 35.5, H = 1, O = 16]", "o": ["3.31 g", "2.21 g", "1.11 g", "4.41 g"], "a": 4, "t": null}, {"q": "10.6 g of anhydrous sodium carbonate combines with 18 g of water to form hydrated sodium carbonate whose formula is (Na = 23, C = 12, O = 16, H = 1)", "o": ["Na2CO3.4H2O", "Na2CO3.6H2O", "Na2CO3.10H2O", "Na2CO3.2H2O"], "a": 3, "t": null}, {"q": "What is the number of moles of water of crystallisation in washing soda [Na2CO3.XH2O] whose molar mass is 286 g/mol? (Na = 23, C = 12, O = 16, H = 1)", "o": ["6", "10", "4", "12"], "a": 2, "t": null}, {"q": "On heating 6.6 g of hydrated manganese chloride MnCl2.4H2O, 4.2 g of the dry salt is produced; the oxidation state of manganese is: (Mn = 55, Cl = 35.5, O = 16, H = 1)", "o": ["1", "2", "3", "4"], "a": 2, "t": null}, {"q": "In the hydrated salt MCl2.XH2O: 0.4 mol of the anhydrous salt with 14.4 g of water - given that the molar mass of the hydrated salt = 244 g/mol, the atomic mass of the metal M is [Cl = 35.5, O = 16, H = 1]", "o": ["24 g/mol", "40 g/mol", "137 g/mol", "172 g/mol"], "a": 3, "t": null}, {"q": "The chemical formula of a magnesium halide salt is MgX2.6H2O, where 0.415 g of MgX2.6H2O in 100 mL of undistilled water, then adding more NaOH, gives a precipitate of Mg(OH)2 which after drying had a mass of 0.131 g; the element (X) is (Mg = 24, F = 19, Al = 27, Cl = 35.5, Br = 80)", "o": ["Br", "Cl", "F", "Al"], "a": 3, "t": null}, {"q": "A sample (Y) of sodium chloride salt of purity 92.48%: on dissolving it in water it made a solution, and on adding an excess of silver nitrate solution to it a precipitate of mass 11.34 g was formed. What is the mass of the sample? [Ag = 108, Cl = 35.5, Na = 23]", "o": ["10 g", "5 g", "2 g", "16 g"], "a": 2, "t": null}, {"q": "An excess of AgNO3 was added to a solution containing an equal number of moles of both sodium chloride and magnesium chloride, forming 12 g of a white precipitate (NaCl = 58.5 g/mol, MgCl2 = 95 g/mol, AgCl = 143.5); the masses of sodium chloride and magnesium chloride in grams equal", "o": ["NaCl = 1.63, MgCl2 = 2.65", "NaCl = 4.305, MgCl2 = 3.65", "NaCl = 3.65, MgCl2 = 4.305", "NaCl = 3.65, MgCl2 = 1.63"], "a": 1, "t": null}, {"q": "2 g of an impure calcium carbonate sample reacted with H2SO4 acid and 0.224 L of carbon dioxide gas evolved under standard conditions. The percentage of calcium carbonate in the sample is (Ca = 40, C = 12, O = 16)", "o": ["50%", "70%", "60%", "40%"], "a": 1, "t": null}, {"q": "20 mL of clear lime water of concentration 0.1 M was added to 12 mL of hydrochloric acid of concentration 0.5 M, and after a sufficient period, to complete the titration 10 mL of sodium hydroxide solution was added. Which of the following represents the concentration of the sodium hydroxide solution?", "o": ["0.1 M", "0.05 M", "0.2 M", "0.45"], "a": 3, "t": null}, {"q": "An impure limestone sample of mass 2.5 g: after the end of dissolution its mass became 1.62 g, and the volume of the evolved gas was 0.6 L. What is the percentage of impurities in the sample? (assuming the impurities do not react) according to the following equation CaCO3 → CaO + CO2 (Ca = 40, C = 12, O = 16)", "o": ["4.8%", "30%", "0.8%", "20%"], "a": 4, "t": null}, {"q": "1 litre of iron (II) sulphate (0.4 M) was added to 1 litre of sodium hydroxide (0.6 M); which of the following is considered the mass of the precipitate formed? (NaOH = 40 g/mol, Fe(OH)2 = 90 g/mol)", "o": ["23.3 g", "120.2 g", "27 g", "70.1 g"], "a": 3, "t": null}, {"q": "On reacting 0.1 mol of iron metal with an excess of chlorine gas and then adding sodium hydroxide solution, the mass of the precipitate formed = ................... gram. (Fe = 56, O = 16, H = 1)", "o": ["5.35", "10.7", "8", "10"], "a": 2, "t": null}, {"q": "An excess of sulphuric acid was added to a mixture of sodium chloride and sodium phosphate of mass 8 g, then an excess of calcium chloride solution was added and a white precipitate of mass 6 g was formed. Calculate the percentage of sodium phosphate in the sample (NaCl = 58.5, Na2SO4 = 142, CaSO4 = 136)", "o": ["(64.5%)", "(74.4%)", "(84.4%)", "(35.37%)"], "a": 4, "t": null}, {"q": "A sample of hydrated magnesium sulphate MgSO4.XH2O of mass 3.18 g had sodium carbonate solution added and 0.84 g of magnesium carbonate precipitated; the molecular formula of the hydrated salt = [Mg = 24, S = 32, O = 16, H = 1]", "o": ["MgSO4.7H2O", "MgSO4.H2O", "MgSO4.11H2O", "MgSO4.2H2O"], "a": 3, "t": null}, {"q": "9.636 g of CuSO4.XH2O was dissolved in water then an excess of BaCl2 solution was added and a precipitate of mass 9 g was formed. Which of the following represents the value of X? First round 2025 (Ba = 137, S = 32, O = 16, Cu = 63.5, Cl = 35.5, H = 1)", "o": ["7", "4", "6", "5"], "a": 4, "t": null}, {"q": "A pure sample of sodium carbonate of mass 5.3 g was dissolved in water, 100 mL of 0.5 M HCl was added to it, then an excess of magnesium chloride solution. Which of the following is the mass of the precipitate formed? First round 2025 (Mg = 24, C = 12, O = 16, H = 1, Cl = 35.5, Na = 23)", "o": ["4.20 g", "2.10 g", "10.5 g", "15.5 g"], "a": 2, "t": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "Chapter Two - Guided (Lesson Four)", TOTAL = 53;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='Sign in first';
+      rh.textContent='Your result is saved to your account, and you can come back to it any time.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='Ready, '+uname+'?';
+    rh.textContent=LESSON+' — your result is saved to your account.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['A','B','C','D'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'Instant marking';
+    var m=Math.floor(left/60),s=left%60;
+    return 'Time left '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='Still '+(TOTAL-answered)+' question(s) unanswered. Submit anyway?';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      var okList=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+      var okTxt=okList.map(function(x){return LET[x]}).join(' / ');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(okList.indexOf(j)>=0)b.classList.add('right');
+        if(picked[i]===j&&okList.indexOf(j)<0)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='Not answered — correct answer: '+okTxt;box.classList.add('no');lines.push((i+1)+')—')}
+      else if(okList.indexOf(picked[i])>=0){score++;ans.textContent='✔ Correct ('+LET[picked[i]]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[picked[i]]+'✓')}
+      else{ans.textContent='✘ Your answer: '+LET[picked[i]]+' — correct: '+okTxt;box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+okTxt+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='Your result, '+st.name;
+    var m=pct>=90?'Excellent!':pct>=75?'Very good. Review the small mistakes.':pct>=50?'You need to revise this lesson again.':'Revise the lesson and try again.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' unanswered · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'Class quiz':'Homework')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'Submission ID':uid,
+      from_name:'The Professor platform',
+      'Student name':st.name,'Username':st.name,'Lesson':LESSON,
+      'Type':KIND==='quiz'?'Class quiz':'Homework',
+      'Score':score+' of '+TOTAL,'Percentage':pct+'%','Answered':(TOTAL-blank)+' of '+TOTAL,
+      'Answers':lines.join(' '),'Submitted at':new Date().toLocaleString('en-GB')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='Sending your result to the teacher…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ Your result was sent to the teacher by email.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>We could not confirm that your result reached the teacher.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">Resend the result</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('Hello Mr. Ahmed, I am '+st.name+'. My result in '+LESSON+': '+score+' of '+TOTAL+'.')+'">Or send the result on WhatsApp</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='Sending…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'Hide the model answer':'Show the model answer'})
+  });
+})();
+</script>
+</body></html>
