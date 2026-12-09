@@ -16,7 +16,9 @@ window.PROF = {
   homework: [
     // due: YYYY-MM-DD
     { track: "ar", chapter: "1", title: "الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "69 سؤال اختيار من متعدد + 5 أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l1.html" },
+    { track: "ar", chapter: "1", title: "الدرس الأول: واجب استرشادي وأسئلة سنوات سابقة (الأهمية الاقتصادية والسبائك)", level: "ثانوية عامة", due: "", note: "12 سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة، كلها عن الأهمية الاقتصادية واستخدامات الفلزات والسبائك. تصحيح فوري.", link: "hw-ch1-l1-guide.html" },
     { track: "lang", chapter: "1", title: "Lesson 1: The economic importance of the first transition series elements", level: "General Secondary", due: "", note: "69 multiple-choice questions + 5 essay questions. Instant marking and a final score.", link: "hw-ch1-l1-en.html" },
+    { track: "lang", chapter: "1", title: "Lesson 1: Guided homework and past-paper questions (economic importance and alloys)", level: "General Secondary", due: "", note: "12 multiple-choice questions from the guided and past-paper bank, all on economic importance, uses of the metals and alloys. Instant marking.", link: "hw-ch1-l1-guide-en.html" },
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
