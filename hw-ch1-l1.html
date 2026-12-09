@@ -59,11 +59,9 @@ table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
 <main class="wrap">
 <div class="page-h"><a class="back" href="homework.html">← كل الواجبات</a></div>
 <div class="examh"><h1>واجب الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى</h1><p>الباب الأول · تدريبات الدرس الأول</p><div class="pills"><span>71 سؤال</span><span>الدرس الأول</span><span>تصحيح فوري</span></div></div>
-<div class="reg" id="reg"><h2>ابدأ الواجب</h2><p class="hint">اكتب بياناتك، اختر إجابة واحدة لكل سؤال، ثم اضغط «صحح إجاباتي» لتعرف درجتك والإجابة الصحيحة لكل سؤال.</p>
-<div class="fld"><label for="nm">اسم الطالب</label><input id="nm" placeholder="اكتب اسمك هنا" autocomplete="off"><div class="err" id="e-nm">اكتب اسمك بالكامل (3 حروف على الأقل).</div></div>
-<div class="fld"><label for="ph">موبايل الطالب</label><input id="ph" class="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="off"><div class="err" id="e-ph">رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01.</div></div>
-<div class="fld"><label for="pp">واتساب ولي الأمر (اختياري)</label><input id="pp" class="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="off"><div class="err" id="e-pp">لو كتبت رقم ولي الأمر لازم يكون 11 رقم ويبدأ بـ 01.</div></div>
-<button id="start" class="btn big">ابدأ الواجب</button></div>
+<div class="reg" id="reg"><h2 id="regtitle">ابدأ الواجب</h2><p class="hint" id="reghint">اكتب بياناتك، اختر إجابة واحدة لكل سؤال، ثم اضغط «صحح إجاباتي» لتعرف درجتك والإجابة الصحيحة لكل سؤال.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">تسجيل الدخول / إنشاء حساب</a></div>
+<div id="go" hidden><button id="start" class="btn big">ابدأ الواجب</button></div></div>
 <div id="sheet" hidden>
 <div class="qbar"><span>تمت <b id="prog">0</b> من 71</span><span id="clock">تصحيح فوري</span></div>
 <div id="qs"></div>
@@ -92,18 +90,29 @@ var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6
 var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
 (function(){
   var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
-  var nm=document.getElementById('nm'), ph=document.getElementById('ph'), pp=document.getElementById('pp');
   var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
   var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('go');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='سجّل دخولك الأول';
+      rh.textContent='نتيجتك بتتسجل على حسابك، وتقدر ترجع تشوفها في أي وقت.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='جاهز يا '+uname+'؟';
+    rh.textContent=LESSON+' — نتيجتك هتتسجل على حسابك.';
+    gate.hidden=true; go.hidden=false;
+  }
   sb.auth.getSession().then(function(r){
-    if(!r.data||!r.data.session)return;
-    USER=r.data.session.user;
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
     var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
-    nm.value=u;
-    ['ph','pp'].forEach(function(id){var el=document.getElementById(id);if(el&&el.closest('.fld'))el.closest('.fld').style.display='none'});
-    var note=document.createElement('p');note.className='hint';
-    note.textContent='أنت داخل باسم '+u+' — نتيجتك هتتسجل على حسابك.';
-    var reg=document.getElementById('reg');reg.insertBefore(note,reg.children[1]||null);
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
   });
   var LET=['أ','ب','ج','د'];
   function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
@@ -122,14 +131,7 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
     return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
   }).join('');
   document.getElementById('start').addEventListener('click',function(){
-    var n=nm.value.trim(), p=ph.value.replace(/[^0-9]/g,''), q=pp.value.replace(/[^0-9]/g,'');
-    var bad=false;
-    err('e-nm', n.length<3); if(n.length<3)bad=true;
-    var needPhone=!USER; err('e-ph', needPhone && !okPhone(p)); if(needPhone && !okPhone(p))bad=true;
-    var qbad = q.length>0 && !okPhone(q);
-    err('e-pp', qbad); if(qbad)bad=true;
-    if(bad)return;
-    st.name=n; st.phone=p; st.parent=q;
+    if(!USER){location.href='auth.html';return}
     reg.hidden=true; sheet.hidden=false; started=true;
     if(MINUTES){document.getElementById('clock').textContent=clockTxt();
       timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
@@ -184,7 +186,7 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
       subject:(KIND==='quiz'?'امتحان حصة':'واجب')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
       'رقم التسليم':uid,
       from_name:'منصة ذا بروفيسور',
-      'اسم الطالب':st.name,'موبايل الطالب':st.phone,'واتساب ولي الأمر':st.parent||'—','الدرس':LESSON,
+      'اسم الطالب':st.name,'اسم المستخدم':st.name,'الدرس':LESSON,
       'النوع':KIND==='quiz'?'امتحان حصة':'واجب',
       'الدرجة':score+' من '+TOTAL,'النسبة':pct+'%','الأسئلة المُجابة':(TOTAL-blank)+' من '+TOTAL,
       'الإجابات':lines.join(' '),'وقت التسليم':new Date().toLocaleString('ar-EG')};
@@ -198,7 +200,7 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
           if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
           sentBox.innerHTML='<div>لم نتأكد من وصول النتيجة للأستاذ.</div>'
             +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">إعادة إرسال النتيجة</button>'
-            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('السلام عليكم أ. أحمد، أنا '+st.name+'. نتيجتي في '+LESSON+': '+score+' من '+TOTAL+'. رقمي: '+st.phone)+'">أو ابعت النتيجة واتساب</a>';
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('السلام عليكم أ. أحمد، أنا '+st.name+'. نتيجتي في '+LESSON+': '+score+' من '+TOTAL+'.')+'">أو ابعت النتيجة واتساب</a>';
           var rb=document.getElementById('resend');
           if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='جارٍ الإرسال…';send(3)});
         });
