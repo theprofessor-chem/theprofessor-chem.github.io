@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>Homework: Lesson 2 - identification of the acid radical (up to the dilute hydrochloric acid group) | The Professor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>The Professor</span></a><nav><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="homework.html" class="on">Homework</a><a href="exams.html">Exams</a><a href="reports.html">Results</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← All homework</a></div>
+<div class="examh"><h1>Homework: Lesson 2 - identification of the acid radical (up to the dilute hydrochloric acid group)</h1><p>Chapter Two: chemical analysis · exercises of Lesson Two</p><div class="pills"><span>67 questions</span><span>Lesson Two</span><span>Instant marking</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">Start the homework</h2><p class="hint" id="reghint">Choose one answer for each question, then press “Check my answers” to see your score and the correct answer for every question.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">Sign in / Create account</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">Start homework</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span><b id="prog">0</b> of 67 done</span><div class="pb"><i id="pfill"></i></div><span id="clock">Instant marking</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">Some questions are still unanswered. Submit anyway?<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">Yes, submit</button></div>
+<button id="go" class="btn big">Check my answers</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">Your result</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>out of 67</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">Sending your result to the teacher…</div>
+<p class="muted">Under each question: your answer and the correct one.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">Try again</button>
+</div>
+</div>
+<h2 style="font-size:22px;margin:34px 0 0">Essay questions</h2>
+<p class="muted">These questions are not marked automatically. Write your answer in your notebook, then compare it with the model answer.</p><div class="essay"><h3>Question 1</h3><div dir="auto" style="font-size:17px;line-height:1.9">How do you distinguish practically, without equations, between: (a) barium phosphate and barium sulphate. (b) silver iodide and silver phosphate</div><div class="mdl" dir="auto">(a) A few drops of dilute hydrochloric acid are added to each precipitate: barium phosphate dissolves in the acid and the precipitate disappears, whereas barium sulphate does not dissolve. (b) Concentrated ammonia solution is added: silver phosphate dissolves in ammonia, whereas silver iodide does not dissolve.</div><button>Show the model answer</button></div><div class="essay"><h3>Question 2</h3><div dir="auto" style="font-size:17px;line-height:1.9">Write the name of the acid radical of the salt and the chemical formula of the precipitate: (a) The salt solution reacts with silver nitrate and a yellow precipitate is formed that does not dissolve in ammonia solution. (b) The salt solution reacts with silver nitrate and a pale yellow precipitate is formed that dissolves slowly in ammonia solution</div><div class="mdl" dir="auto">(a) The acid radical: iodide I-, and the formula of the precipitate: AgI. (b) The acid radical: bromide Br-, and the formula of the precipitate: AgBr.</div><button>Show the model answer</button></div><div class="essay"><h3>Question 3</h3><div dir="auto" style="font-size:17px;line-height:1.9">Mention one use of each of the following reagents with a statement of the use: ammonium hydroxide NH4OH, barium chloride BaCl2</div><div class="mdl" dir="auto">Ammonium hydroxide: distinguishing between the silver precipitates, because it dissolves silver chloride and silver bromide and does not dissolve silver iodide. Barium chloride: detecting the sulphate anion, because it gives a white precipitate of barium sulphate that does not dissolve in dilute acids.</div><button>Show the model answer</button></div><div class="essay"><h3>Question 4</h3><div dir="auto" style="font-size:17px;line-height:1.9">Explain with chemical equations: (a) the reaction of hot concentrated sulphuric acid with hydrogen iodide gas. (b) the reaction of barium chloride solution with sodium phosphate solution</div><div class="mdl" dir="auto">(a) 2HI + H2SO4(conc) → I2 + SO2 + 2H2O (or 8HI + H2SO4 → 4I2 + H2S + 4H2O). (b) 3BaCl2 + 2Na3PO4 → Ba3(PO4)2 ↓ + 6NaCl.</div><button>Show the model answer</button></div>
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">The Professor · Ahmed Gamal · Secondary Chemistry</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "A gas with a pungent smell is evolved when hot concentrated sulphuric acid reacts with all of the following except", "o": ["iron", "sodium thiosulphate", "sodium sulphite", "iron(III) oxide"], "a": 4, "t": null}, {"q": "......... turns starch paper violet when it is exposed to it", "o": ["I2(aq)", "Br2(aq)", "I2(v)", "Br2(v)"], "a": 3, "t": null}, {"q": "On adding barium nitrate solution to a solution of the salt ...... a white precipitate is formed that dissolves in dilute hydrochloric acid", "o": ["potassium chloride", "sodium phosphate", "sodium sulphate", "sodium sulphite"], "a": 4, "t": null}, {"q": "On adding lead acetate to the solution of ......... a black precipitate is formed", "o": ["sodium sulphate", "sodium nitrate", "sodium sulphide", "sodium phosphate"], "a": 3, "t": null}, {"q": "On reacting the solution of the salt .... with silver nitrate solution a yellow precipitate is formed that dissolves in ammonia solution", "o": ["the chloride", "the bromide", "the iodide", "the phosphate"], "a": 2, "t": null}, {"q": "All these salts are insoluble in water except .........", "o": ["silver iodide", "barium chloride", "silver phosphate", "silver bromide"], "a": 2, "t": null}, {"q": "On adding barium chloride solution to sodium sulphate solution, a ......... precipitate is formed", "o": ["white", "yellow", "blue", "violet"], "a": 1, "t": null}, {"q": "A yellow precipitate that does not dissolve in ammonium hydroxide solution is formed on adding silver nitrate solution to a solution of the salt", "o": ["the phosphate", "the bromide", "the iodide", "the chloride"], "a": 3, "t": null}, {"q": "On adding silver nitrate to the solution of the salt ..... a white precipitate is formed", "o": ["potassium chloride", "sodium phosphate", "sodium iodide", "sodium sulphide"], "a": 1, "t": null}, {"q": "All of the following do not dissolve in water except ........................ ?", "o": ["calcium carbonate", "silver chloride", "magnesium bicarbonate", "barium sulphate"], "a": 3, "t": null}, {"q": "......................... dissolves in nitric acid", "o": ["silver phosphate", "silver iodide", "sodium bromide", "barium sulphate"], "a": 1, "t": null}, {"q": "The reaction of hot concentrated sulphuric acid with the salt of which of the following does not give a precipitate with the resulting salt solution?", "o": ["CaCl2", "BaCl2", "MgCl2", "(CH3COO)2Pb"], "a": 3, "t": null}, {"q": "The percentage of the precipitate remaining after adding an abundant amount of ammonia solution to two precipitates of the same mass of silver chloride and silver phosphate is ...........", "o": ["25%", "0%", "75%", "50%"], "a": 2, "t": null}, {"q": "The ion that forms a white precipitate with silver ions", "o": ["phosphate", "bromide", "bicarbonate", "chloride"], "a": 4, "t": null}, {"q": "On adding barium chloride solution to the solution of the salt ..... a white precipitate is formed", "o": ["potassium chloride", "sodium chloride", "sodium sulphate", "sodium sulphite"], "a": 3, "t": null}, {"q": "Violet vapour is evolved on adding concentrated sulphuric acid to sodium ......... salt", "o": ["nitrate", "chloride", "bromide", "iodide"], "a": 4, "t": null}, {"q": "Phosphoric acid and hydrochloric acid can be distinguished using all of the following except ....", "o": ["sodium nitrate", "silver nitrate", "potassium sulphide", "potassium chloride"], "a": 1, "t": null}, {"q": "On adding hot concentrated sulphuric acid to sodium bromide salt", "o": ["a gas is evolved", "a mixture of gases is evolved", "a gas is evolved and a precipitate is formed", "no reaction occurs"], "a": 2, "t": null}, {"q": "On adding barium chloride solution to the solution of the salt ....... a white precipitate is formed that does not dissolve in acids", "o": ["NO3-", "NO2-", "PO4---3", "SO4-2"], "a": 4, "t": null}, {"q": "The ion that forms a precipitate with both silver ions and barium ions is .......", "o": ["phosphate", "nitrate", "bicarbonate", "chloride"], "a": 1, "t": null}, {"q": "On adding lead acetate to the solution of the salt ..... a white precipitate is formed", "o": ["sodium nitrate", "sodium phosphate", "sodium sulphate", "sodium sulphide"], "a": 3, "t": null}, {"q": "A colourless gas is evolved that forms white fumes with a rod moistened with ammonia solution when concentrated sulphuric acid is added to the salt .......", "o": ["nitrate", "chloride", "bromide", "iodide"], "a": 2, "t": null}, {"q": "The gas ......... can be used to reduce the effect of the pungent smell of hydrogen chloride gas", "o": ["SO2", "NH3", "CO2", "H2S"], "a": 2, "t": null}, {"q": "All these salts dissolve in concentrated ammonia solution except .........", "o": ["silver iodide", "silver chloride", "silver phosphate", "silver bromide"], "a": 1, "t": null}, {"q": "On adding barium chloride solution to the solution of the salt ....... a white precipitate is formed that dissolves in acids", "o": ["NO3-", "NO2-", "PO4---3", "SO4-2"], "a": 3, "t": null}, {"q": "The ion that forms a pale yellow precipitate with silver ions", "o": ["phosphate", "bromide", "bicarbonate", "chloride"], "a": 2, "t": null}, {"q": "On adding silver nitrate solution to the solution of the salt ..... a white precipitate is formed", "o": ["potassium chloride", "sodium phosphate", "sodium nitrate", "sodium sulphide"], "a": 1, "t": null}, {"q": "Orange vapours are evolved on adding concentrated sulphuric acid to sodium ......... salt", "o": ["nitrate", "chloride", "bromide", "iodide"], "a": 1, "t": null}, {"q": "When acid X is heated with the salt ......... vapours are formed that can be identified using the gas produced by the Haber-Bosch reaction, then.......", "o": ["sodium nitrate", "silver nitrate", "potassium sulphide", "potassium chloride"], "a": 4, "t": null}, {"q": "The following table shows the results of two experiments carried out on compound (X). What is compound (X)?", "o": ["iron(II) chloride", "methyl bromide", "potassium sulphate", "sodium iodide"], "a": 4, "t": {"h": ["Experiment", "Observation"], "r": [["Adding silver nitrate solution to the solution of compound (X), then adding ammonia solution to the product", "a precipitate is formed that does not dissolve in ammonia solution"], ["Heating the solid compound (X) with concentrated sulphuric acid", "violet vapours are evolved"]]}}, {"q": "A mixture of sodium chloride and potassium iodide solutions: a few drops of silver nitrate solution were added. What is the effect of adding an excess of concentrated ammonia solution to the previous mixture?", "o": ["a pale yellow precipitate is formed", "a white precipitate is formed", "a yellow precipitate is formed", "no precipitate is formed"], "a": 3, "t": null}, {"q": "Acid (X) is used as a reagent for the sulphide anion and acid (Y) is used as a reagent for the nitrate anion. Which of the following is used to distinguish between acid (X) and acid (Y)?", "o": ["KOH(aq)", "KBr(s)", "Na2CO3(s)", "H2O(l)"], "a": 2, "t": null}, {"q": "Which of the following solutions gives a white precipitate with either Ba(NO3)2(aq) or Pb(NO3)2(aq)?", "o": ["sodium chloride", "sodium sulphate", "sodium nitrate", "sodium hydroxide"], "a": 2, "t": null}, {"q": "Barium sulphate is a substance insoluble in water and is used in the barium meal to allow X-ray examinations of the intestine; it can be prepared by a precipitation reaction between two aqueous solutions. What are the two salt compounds used to prepare barium sulphate?", "o": ["barium carbonate, and sulphuric acid", "barium chloride, and sodium sulphate", "barium phosphate, and potassium sulphate", "barium nitrate, and calcium sulphate"], "a": 2, "t": null}, {"q": "From the following scheme: (A)(aq) with KI(aq) gives a yellow precipitate (B)(s), and (A)(aq) with Na2CO3(aq) gives (C)(s). Which of the following represents solution (A) and each of the two precipitates (B), (C)?", "o": ["①", "②", "③", "④"], "a": 2, "t": {"h": ["Choices", "Solution (A)", "Precipitate (B)", "Precipitate (C)"], "r": [["①", "CuSO4", "CuI2", "CuCO3"], ["②", "AgNO3", "AgI", "Ag2CO3"], ["③", "AgNO3", "KNO3", "Ag2CO3"], ["④", "Ca(NO3)2", "KNO3", "CaCO3"]]}}, {"q": "From the previous scheme choose the correct answer for X, Y, Z: NaNO3 --H2SO4(l) heat/conc--> (X) + (Y) --BaCl2(s)--> Z(s) + NaCl", "o": ["①", "②", "③", "④"], "a": 2, "t": {"h": ["Choices", "X", "Y", "Z"], "r": [["①", "salt of an acid of medium stability", "acid of weak stability", "white precipitate soluble in ammonia solution"], ["②", "salt of a stable acid", "acid of medium stability", "white precipitate insoluble in dilute acids"], ["③", "salt of a stable acid", "stable acid", "yellow precipitate insoluble in dilute acids"], ["④", "salt of an acid of medium stability", "acid of weak stability", "white precipitate soluble in dilute acids"]]}}, {"q": "Four gases A, B, C, D: gas A, when dissolved in water, gives a solution in which one of the silver precipitates dissolves. Gas B is produced by adding dilute hydrochloric acid to the salt Na2S. Gas C is produced by the oxidation of hydrogen bromide gas by hot concentrated sulphuric acid. Gas D is produced when hot concentrated sulphuric acid is added to KCl salt. To form white fumes, the two gases that must react are", "o": ["A , B", "A , D", "C , D", "B , C"], "a": 2, "t": null}, {"q": "Which of the following pairs of anions cannot be separated using lead(II) nitrate solution:", "o": ["Cl- , NO3-", "Cl- , CO3-2", "SO4-2 , HCO3-", "S-2 , NO3-"], "a": 2, "t": null}, {"q": "A solution containing two kinds of anions was divided into two parts: dilute HCl acid was added to the first part and a gas that turns limewater cloudy was evolved, and silver nitrate solution was added to the second part and a yellow precipitate was formed that does not dissolve in concentrated ammonia. What are the two anions present in the solution .........", "o": ["SO4-2 / Cl-", "CO3-2 / I-", "PO4-3 / CO3-2", "SO4-2 / I-"], "a": 2, "t": null}, {"q": "From the following reaction: H2SO4(aq) + 2HBr(g) → X(r) + Y(v) + Z(g), which of the following is correct about the substance Z(g) .........", "o": ["it gives a black precipitate with silver nitrate solution", "it yellows paper moistened with starch", "it turns paper moistened with orange acidified potassium dichromate solution red", "it blackens paper moistened with lead(II) acetate solution"], "a": 3, "t": null}, {"q": "On adding silver nitrate solution to solutions of the two salts (A), (B), a precipitate (X) is formed in the case of salt solution (A) that dissolves quickly in concentrated ammonia solution, and a precipitate (Y) is formed in the case of salt solution (B) that dissolves slowly in concentrated ammonia solution, so the two precipitates (X), (Y) are .........", "o": ["X : AgBr , Y : AgI", "X : AgCl , Y : AgBr", "X : AgI , Y : BaSO4", "Y : AgCl , X : AgI"], "a": 2, "t": null}, {"q": "On adding ......... acid to a solution of the salt ......... a white precipitate is formed", "o": ["hydrochloric / magnesium nitrate", "nitric / magnesium nitrate", "sulphuric / barium nitrate", "sulphuric / iron(II) nitrate"], "a": 3, "t": null}, {"q": "Which of the following pairs of cations cannot be separated using sodium sulphate solution:", "o": ["Pb+2 , K+", "NH4+ , Ba+2", "Pb+2 , Fe+3", "Pb+2 , Ba+2"], "a": 4, "t": null}, {"q": "On adding lead(II) acetate solution to substance A a black precipitate is formed, and on adding the same solution to substance B a white precipitate is formed, so which of the following is correct:", "o": ["A: H2S , B : PbSO4", "A: K2SO4 , B : H2S", "A : PbS , B : K2SO4", "A : H2S , B : K2SO4"], "a": 4, "t": null}, {"q": "On adding silver nitrate solution to solution XY a white precipitate of AY is formed that dissolves quickly when ammonia solution is added to it, so A and Y may be:", "o": ["A:Ag+ , Y:I-", "A:Br- , Y:Ag+", "A:Cl- , Y:Ag+", "A:Ag+ , Y:Cl-"], "a": 4, "t": null}, {"q": "On adding ammonia solution to the substances A, B, C, D, each separately, the following was observed: white fumes formed with A, both C and D dissolved in the solution and B did not dissolve. Which of the following is correct:", "o": ["the physical state of A is solid", "the physical state of A is gas", "substance B may be silver phosphate", "substance C may be silver iodide"], "a": 2, "t": null}, {"q": "On adding silver nitrate solution to solutions A and B, each separately, the following was observed: a precipitate forms with A that dissolves in ammonia solution, and a precipitate forms with B that has the same colour as the precipitate formed with A and does not dissolve in ammonia solution, so solutions A and B may be:", "o": ["①", "②", "③", "④"], "a": 1, "t": {"h": ["Choices", "A", "B"], "r": [["①", "KBr(aq)", "Na3PO4"], ["②", "KCl", "Na3PO4"], ["③", "Na3PO4", "KCl"], ["④", "KI", "Na3PO4"]]}}, {"q": "The solid salts sodium bromide and sodium iodide can be distinguished using .........", "o": ["hot concentrated sulphuric acid", "silver nitrate solution", "paper moistened with starch", "(a) and (b) are both correct"], "a": 4, "t": null}, {"q": "The figure opposite shows the change in the mass of one of the silver precipitates. In which region was ammonia solution added to this precipitate ...... and what is the name of the precipitate formed ........", "o": ["A , silver chloride", "C , silver chloride", "A , silver iodide", "B , silver bromide"], "a": 2, "t": null}, {"q": "The sulphate anions can be removed (separated) from a solution containing the sulphate and chloride anions by adding a solution of", "o": ["Ba(NO3)2", "NaOH", "KOH", "BaSO4"], "a": 1, "t": null}, {"q": "The anion of the salt (X) reacts with H2SO4 acid forming the gas (Y), which reacts with a mixture of H2SO4 and K2Cr2O7 forming a green-coloured solution. Which of the following represents both the anion (X) and the gas (Y)?", "o": ["SO2(g) , SO3-2(aq)", "HCl(g) , Cl-(aq)", "CO2(g) , CO3-2(aq)", "H2S(g) , S-2(aq)"], "a": 1, "t": null}, {"q": "A sample of a moist substance (A) whose colour is pale green gives, on strong heating, a red solid substance (B) and a colourless gas (C) that is oxidised by vanadium pentoxide. Which of the following represents each of A, B, C?", "o": ["①", "②", "③", "④"], "a": 2, "t": {"h": ["Choices", "Substance (A)", "Substance (B)", "Substance (C)"], "r": [["①", "Fe2(SO4)3", "FeO", "SO2"], ["②", "FeSO4", "Fe2O3", "SO2"], ["③", "Fe2(SO4)3", "Fe2O3", "SO3"], ["④", "FeSO4", "FeO", "SO3"]]}}, {"q": "On dissolving compound (A) in dilute hydrochloric acid, the colourless gas (B) is evolved; on dissolving compound (A) in water then adding silver nitrate to it, a white precipitate (C) is formed. Which of the following represents compound (A), the gas (B) and the effect of heating the precipitate (C)?", "o": ["①", "②", "③", "④"], "a": 4, "t": {"h": ["Choices", "Compound (A)", "Gas (B)", "Effect of heating precipitate (C)"], "r": [["①", "Na2SO4", "SO3", "it turns black"], ["②", "Na2SO3", "SO2", "the precipitate disappears"], ["③", "Na2S", "H2S", "the precipitate disappears"], ["④", "Na2SO3", "SO2", "it turns black"]]}}, {"q": "On adding silver nitrate solution to solutions of two salts A, B a yellow precipitate is formed with each of them; this precipitate dissolves in ammonia solution in the case of A and does not dissolve in the case of B, so .........", "o": ["sulphuric acid can be used to identify the anion of salt A and barium chloride solution to identify the cation of salt A", "the acid from which the anion of A is derived is more stable than the acid from which the anion of B is derived", "the acid from which the anion of B is derived is more stable than the acid from which the anion of A is derived", "concentrated sulphuric acid is used to detect the anions of both salts"], "a": 2, "t": null}, {"q": "White fumes are formed when a rod moistened with ammonia solution is exposed to the gas evolved from the reaction of concentrated sulphuric acid with a salt. What is this salt? Its solution gives with silver nitrate solution a precipitate whose colour is .......", "o": ["white with a yellow tinge that dissolves slowly in concentrated ammonia solution", "white that does not dissolve in concentrated ammonia solution", "white that dissolves in HCl acid", "white that dissolves in concentrated ammonia solution"], "a": 4, "t": null}, {"q": "In the following reaction: NaX(aq) + AgNO3(aq) → AgX(s) + NaNO3(aq), which of the following statements may express the occurring reaction correctly:", "o": ["the white precipitate and the sulphide anion", "the black precipitate and the chloride anion", "the yellow precipitate and the sulphite anion", "the yellow precipitate and the iodide anion"], "a": 4, "t": null}, {"q": "From the two following reactions: H2SO4(e) + 2HBr(g) → X(e) + Z(v) + Y(g), and H2SO4(e) + 2HI(g) → W(v) + Y(g) + X(e). What are the substances X(e), Y(g), Z(v), W(v) .........", "o": ["①", "②", "③", "④"], "a": 4, "t": {"h": ["Answer", "X(e)", "Y(g)", "Z(v)", "W(v)"], "r": [["①", "colourless liquid", "orange-red gas", "pungent vapours", "pungent vapours"], ["②", "colourless liquid", "violet gas", "pungent vapours", "pungent vapours"], ["③", "polar solvent", "pungent-smelling gas", "violet vapours", "orange-red vapours"], ["④", "polar solvent", "pungent-smelling gas", "orange-red vapours", "violet vapours"]]}}, {"q": "A colourless liquid (X) was subjected to the following two experiments: Experiment (1): a piece of magnesium was added to it and a gas that burns with a pop was evolved. Experiment (2): a few drops of silver nitrate were added to it and a white precipitate was formed.", "o": ["calcium hydroxide", "hydrochloric acid", "iron(II) carbonate", "zinc hydroxide"], "a": 2, "t": null}, {"q": "On adding an excess of concentrated sulphuric acid to two salts A, B, three different gases were evolved from salt A and no gases were evolved from salt B, so A, B are ........", "o": ["①", "②", "③", "④"], "a": 3, "t": {"h": ["Choice", "A", "B"], "r": [["①", "sodium bromide", "potassium bicarbonate"], ["②", "potassium iodide", "sodium chloride"], ["③", "silver iodide", "calcium sulphate"], ["④", "potassium bromide", "calcium carbonate"]]}}, {"q": "Which of the following does not describe the properties of the gases produced by passing hydrogen bromide gas into hot concentrated sulphuric acid?", "o": ["they decolourise paper moistened with violet acidified potassium permanganate solution", "they turn paper moistened with starch solution yellow", "they turn paper moistened with acidified potassium dichromate solution red", "the density of the reddish-brown vapours increases on adding copper turnings"], "a": 3, "t": null}, {"q": "In the following reaction, when paper moistened with starch solution was exposed to the gas it was observed to turn yellow: X2(g) + SO2(g) + 2H2O(l) ← H2SO4(l) + 2HX(g). Which of the following statements is correct?", "o": ["X2 is violet bromine vapour", "SO2 gas is responsible for the yellowing of the starch paper", "X2 is orange iodine vapour", "the gas HX is colourless and its solution in water gives a solution that turns blue litmus paper red"], "a": 4, "t": null}, {"q": "On adding dilute HCl acid to each of the solid salts A, B, C, D separately, the observations shown in the following table occur. Which of the following is correct?", "o": ["(B) carbonate salt, (C) nitrite salt, (A) thiosulphate salt", "(B) sulphite salt, (C) bicarbonate salt, (A) sulphate salt", "(B) nitrate salt, (C) thiosulphate salt, (A) sulphide salt", "(B) carbonate salt, (C) sulphide salt, (A) thiosulphate salt"], "a": 4, "t": {"h": ["Salt", "Observation"], "r": [["A", "a pungent-smelling gas is evolved with the formation of a precipitate"], ["B", "an acidic gas is evolved that turns limewater cloudy"], ["C", "a foul-smelling gas is evolved that blackens paper moistened with (CH3COO)2Pb"]]}}, {"q": "The following table shows the results of adding silver nitrate solution to four different solutions of anions belonging to the dilute hydrochloric acid group. Study it then answer: which solutions may be carbonate .........", "o": ["solution A , B , D", "solution C , B", "solution A , D", "solution C , A"], "a": 2, "t": {"h": ["Solution", "A", "B", "C", "D"], "r": [["Adding AgNO3", "a precipitate is formed", "a precipitate is formed", "a precipitate is formed", "no precipitate is formed"]]}}, {"q": "From the following scheme: (A)(aq) --dil.HCl--> (B)(g) --Cr2O7-2/H+--> (C)(aq) green-coloured solution. Which of the following represents the anion of solution (A), the gas (B), the chemical formula of solution (C) and the cation that can precipitate the anion of solution (C)?", "o": ["①", "②", "③", "④"], "a": 4, "t": {"h": ["Choices", "Anion of solution (A)", "Gas (B)", "Formula of solution (C)", "Cation that precipitates the anion of (C)"], "r": [["①", "sulphite", "sulphur dioxide", "Cr2(SO4)3", "Mg+2"], ["②", "sulphide", "hydrogen sulphide", "Cr2S3", "Ba+2"], ["③", "sulphide", "hydrogen sulphide", "Cr2S3", "Mg+2"], ["④", "sulphite", "sulphur dioxide", "Cr2(SO4)3", "Ba+2"]]}}, {"q": "Silver nitrate solution and ammonium carbonate solution can be distinguished using:", "o": ["NaBr", "CaCl2", "KNO3", "NH4NO3"], "a": 1, "t": null}, {"q": "You have solutions of the following compounds: 1- iron(III) chloride, 2- sodium phosphate, 3- magnesium bicarbonate, 4- ammonium sulphide. Which of them forms a precipitate on adding an excess of silver nitrate solution to it?", "o": ["1 , 2 , 3", "1 , 3 , 4", "2 , 3 , 4", "1 , 2 , 4"], "a": 4, "t": null}, {"q": "Three acids A, B, C: acid A forms a white precipitate with BaCl2 solution, acid B forms a white precipitate with AgNO3 solution, and acid C decomposes on heating forming a reddish-brown gas. So the three acids are:", "o": ["A=HCl - B=H2SO4 - C=HNO3", "A=HNO3 - B=HCl - C=H2SO4", "A=H2SO4 - B=HCl - C=HNO3", "A=HCl - B=HNO3 - C=H2SO4"], "a": 3, "t": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "Chapter Two - Lesson Two (Homework)", TOTAL = 67;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='Sign in first';
+      rh.textContent='Your result is saved to your account, and you can come back to it any time.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='Ready, '+uname+'?';
+    rh.textContent=LESSON+' — your result is saved to your account.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['A','B','C','D'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'Instant marking';
+    var m=Math.floor(left/60),s=left%60;
+    return 'Time left '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='Still '+(TOTAL-answered)+' question(s) unanswered. Submit anyway?';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(j===correct)b.classList.add('right');
+        if(picked[i]===j&&j!==correct)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='Not answered — correct answer: '+LET[correct];box.classList.add('no');lines.push((i+1)+')—')}
+      else if(picked[i]===correct){score++;ans.textContent='✔ Correct ('+LET[correct]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[correct]+'✓')}
+      else{ans.textContent='✘ Your answer: '+LET[picked[i]]+' — correct: '+LET[correct];box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+LET[correct]+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='Your result, '+st.name;
+    var m=pct>=90?'Excellent!':pct>=75?'Very good. Review the small mistakes.':pct>=50?'You need to revise this lesson again.':'Revise the lesson and try again.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' unanswered · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'Class quiz':'Homework')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'Submission ID':uid,
+      from_name:'The Professor platform',
+      'Student name':st.name,'Username':st.name,'Lesson':LESSON,
+      'Type':KIND==='quiz'?'Class quiz':'Homework',
+      'Score':score+' of '+TOTAL,'Percentage':pct+'%','Answered':(TOTAL-blank)+' of '+TOTAL,
+      'Answers':lines.join(' '),'Submitted at':new Date().toLocaleString('en-GB')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='Sending your result to the teacher…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ Your result was sent to the teacher by email.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>We could not confirm that your result reached the teacher.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">Resend the result</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('Hello Mr. Ahmed, I am '+st.name+'. My result in '+LESSON+': '+score+' of '+TOTAL+'.')+'">Or send the result on WhatsApp</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='Sending…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'Hide the model answer':'Show the model answer'})
+  });
+})();
+</script>
+</body></html>
