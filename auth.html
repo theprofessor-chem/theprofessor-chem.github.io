@@ -47,7 +47,8 @@ var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var DOMAIN="@students.theprofessor.local";
 function show(kind,text){var m=document.getElementById('msg');m.className='msg '+kind;m.textContent=text}
-function clean(u){return (u||'').trim().toLowerCase().replace(/\s+/g,'')}
+function raw(u){return (u||'').trim().replace(/\s+/g,'')}
+function mail(u){return raw(u).toLowerCase()+DOMAIN}
 function busy(b){document.getElementById('in').disabled=b;document.getElementById('up').disabled=b}
 function render(session){
   var who=document.getElementById('who');
@@ -59,20 +60,20 @@ function render(session){
 }
 sb.auth.getSession().then(function(r){render(r.data.session)});
 document.getElementById('in').onclick=function(){
-  var u=clean(document.getElementById('u').value),p=document.getElementById('p').value;
+  var u=raw(document.getElementById('u').value),p=document.getElementById('p').value;
   if(!u||!p){show('err','اكتب اسم المستخدم وكلمة السر.');return}
   busy(true);show('ok','بنحاول ندخّلك...');
-  sb.auth.signInWithPassword({email:u+DOMAIN,password:p}).then(function(r){
+  sb.auth.signInWithPassword({email:mail(u),password:p}).then(function(r){
     busy(false);
     if(r.error){show('err','مش عارفين ندخّلك: '+r.error.message);return}
     show('ok','تم الدخول.');render(r.data.session);
   });
 };
 document.getElementById('up').onclick=function(){
-  var u=clean(document.getElementById('u').value),p=document.getElementById('p').value;
+  var u=raw(document.getElementById('u').value),p=document.getElementById('p').value;
   if(!u||p.length<6){show('err','اسم المستخدم مطلوب وكلمة السر ٦ حروف على الأقل.');return}
   busy(true);show('ok','بنعمل الحساب...');
-  sb.auth.signUp({email:u+DOMAIN,password:p,options:{data:{username:u}}}).then(function(r){
+  sb.auth.signUp({email:mail(u),password:p,options:{data:{username:u}}}).then(function(r){
     busy(false);
     if(r.error){show('err','مش عارفين نعمل الحساب: '+r.error.message);return}
     if(!r.data.session){show('err','الحساب اتعمل بس محتاج تأكيد الإيميل من إعدادات المشروع.');return}
