@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>واجب استرشادي وأسئلة سنوات سابقة: الدرس الثاني | ذا بروفيسور</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>ذا بروفيسور</span></a><nav><a href="videos.html">فيديوهات</a><a href="notes.html">مذكرات</a><a href="homework.html" class="on">واجبات</a><a href="exams.html">امتحانات</a><a href="reports.html">نتائج</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← كل الواجبات</a></div>
+<div class="examh"><h1>واجب استرشادي وأسئلة سنوات سابقة: الدرس الثاني</h1><p>الباب الأول · أسئلة استرشادية وسنوات سابقة (تجميع)</p><div class="pills"><span>24 سؤال</span><span>استرشادي وسنوات سابقة</span><span>تصحيح فوري</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">ابدأ الواجب</h2><p class="hint" id="reghint">اكتب بياناتك، اختر إجابة واحدة لكل سؤال، ثم اضغط «صحح إجاباتي» لتعرف درجتك والإجابة الصحيحة لكل سؤال.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">تسجيل الدخول / إنشاء حساب</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">ابدأ الواجب</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span>تمت <b id="prog">0</b> من 24</span><div class="pb"><i id="pfill"></i></div><span id="clock">تصحيح فوري</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">لسه فيه أسئلة بدون إجابة. تحب تسلّم برضه؟<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">أيوه، سلّم</button></div>
+<button id="go" class="btn big">صحح إجاباتي</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">نتيجتك</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>من 24</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">جارٍ إرسال نتيجتك للأستاذ…</div>
+<p class="muted">تحت كل سؤال: إجابتك، والإجابة الصحيحة.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">إعادة المحاولة</button>
+</div>
+</div>
+
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">ذا بروفيسور · أحمد جمال · كيمياء الثانوية العامة</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "العنصر الانتقالي الذي يحتوي على إلكترون مفرد في حالته الذرية ونشيط كيميائيًا هو", "o": ["Cu", "Fe", "Ni", "Sc"], "a": 4, "t": null}, {"q": "عناصر X , Y , Z انتقالية متتالية توجد في نهاية السلسلة الانتقالية الأولى، أكبرها في العدد الذري العنصر X، لها المركبات XA₂ , YA₂ , ZA₂، فإن الترتيب الصحيح حسب العزم المغناطيسي لأيوناتها هو", "o": ["Z²⁺ > X²⁺ > Y²⁺", "X²⁺ > Y²⁺ > Z²⁺", "Z²⁺ > Y²⁺ > X²⁺", "X²⁺ > Z²⁺ > Y²⁺"], "a": 3, "t": null}, {"q": "المادة الكيميائية التي لها أقل عزم مغناطيسي هي ...........", "o": ["Fe₂O₃", "CuO", "CrO", "MnO₂"], "a": 2, "t": null}, {"q": "أي من هذه المركبات ينجذب للمجال المغناطيسي الخارجي", "o": ["ScCl₃", "Ni₂O₃", "ZnCl₂", "TiO₂"], "a": 2, "t": null}, {"q": "عنصر انتقالي رئيسي من السلسلة الانتقالية الأولي، في حالة تأكسده (+2) يكون له أكبر عزم مغناطيسي، فإن التوزيع الإلكتروني لهذا العنصر في حالة التأكسد (+3) يكون", "o": ["[₁₈Ar] , 4s² , 3d⁵", "[₁₈Ar] , 4s⁰ , 3d⁵", "[₁₈Ar] , 4s⁰ , 3d³", "[₁₈Ar] , 4s⁰ , 3d⁴"], "a": 4, "t": null}, {"q": "الرسم الذي أمامك يوضح التدرج في نصف قطر العناصر الانتقالية في الدورة الرابعة: فإن العنصر الذي يشذ في الكتلة الذرية هو ...........", "o": ["E", "D", "H", "C"], "a": 3, "t": null}, {"q": "الرسم الذي أمامك يوضح التدرج في نصف قطر العناصر الانتقالية في الدورة الرابعة: فإن العنصر الذي يستخدم أحد أكاسيده في صناعة الأصباغ", "o": ["E", "D", "H", "C"], "a": 2, "t": null}, {"q": "عنصر (X) ينتهي التوزيع الإلكتروني له 3d⁷ ، فإن المركب XCl₃ يكون ...........", "o": ["ديا مغناطيسي وعدد الإلكترونات المفردة صفر", "بارا مغناطيسي وعدد الإلكترونات المفردة 4", "ديا مغناطيسي وعدد الإلكترونات المفردة 3", "بارا مغناطيسي وعدد الإلكترونات المفردة 2"], "a": 2, "t": null}, {"q": "ثلاث عناصر A.B.C من عناصر السلسلة الانتقالية الأولى حيث أن: العنصر A أكبر عناصر السلسلة في الكثافة، العنصر B أكبر عناصر السلسلة في نصف القطر، العنصر C عنصر غير انتقالي. أي الاختيارات التالية صحيح", "o": ["B لا يتفاعل مع الأحماض المخففة", "B يتفاعل بشدة مع الماء", "إحدى سبائكه تستخدم في ملفات التسخين", "C له أكثر من حالة تأكسد"], "a": 2, "t": null}, {"q": "أي الاختيارات التالية صحيح بالنسبة للعناصر الانتقالية التالية ₂₁Sc , ₂₂Ti , ₂₄Cr , ₂₈Ni ؟", "o": ["Cr أقلهم درجة انصهار وأقلهم كثافة", "Ti أقلهم كثافة ودرجة غليان", "Sc أعلىهم كثافة ودرجة ذرية", "Ni أعلىهم كثافة وكتلة ذرية"], "a": 4, "t": null}, {"q": "التركيب الإلكتروني لكاتيونات عناصر X , Y , Z في مركباتها كما في الجدول (X₂O₃ : [₁₈Ar] 3d³ ، YO₂ : [₁₈Ar] 3d³ ، Z₂O₃ : [₁₈Ar] 3d¹) فإن الترتيب الصحيح لهذه العناصر حسب الشحنة الفعالة لأنويتها يكون:", "o": ["X < Y < Z", "X < Z < Y", "Z < X < Y", "Y < X < Z"], "a": 3, "t": null}, {"q": "عنصر انتقالي من السلسلة الأولى، يعتبر عنصر دايا مغناطيسي، فإن أحد مركبات هذا العنصر تستخدم في", "o": ["الكشف عن الأورام الخبيثة", "جلفنة الفلزات وحمايتها من التآكل", "مستحضرات الحماية من أشعة الشمس", "الكشف عن سكر الجلوكوز"], "a": 2, "t": null}, {"q": "بدراسة الجدول المقابل (X²⁺ : (Ar)3d² ، Y³⁺ : (Ar)3d⁴ ، Z³⁺ : (Ar)3d⁵) فإن ترتيب العناصر حسب الكثافة", "o": ["X>Y>Z", "Z>Y>X", "Y>X>Z", "X>Z>Y"], "a": 2, "t": null}, {"q": "جميع العناصر التالية يمكنها تكوين مركبات ديا مغناطيسية عدا", "o": ["التيتانيوم", "الكروم", "المنجنيز", "الحديد"], "a": 4, "t": null}, {"q": "من الشكل البياني التالي: أي الاختيارات الآتية صحيحة ؟", "o": ["لعنصر (Z) أقل كثافة من العنصر (W)", "العنصر (Y) أقل كثافة من العنصر (Z)", "العنصر (W) أعلى جهد تأين من العنصر (X)", "العنصر (X) أعلى جهد تأين من العنصر (Y)"], "a": 3, "t": null}, {"q": "عنصران (A , B) من عناصر السلسلة الانتقالية الرئيسية الأولى، يشذان في التوزيع الإلكتروني ، فأى العبارات الآتية لا تصف العنصرين معا ؟", "o": ["لهما نفس القطر الذري ، فيمكن عمل سبيكة استبدالية من العنصرين", "لهما نفس عدد الإلكترونات المفردة في مستوى الطاقة الرئيسي الأخير", "يقاومان تأثير أكسجين الهواء الجوي ، لنشاطهما المحدود", "يحتويان على مستويين طاقة رئيسيين غير مكتملين"], "a": 1, "t": null}, {"q": "عنصر من عناصر السلسلة الانتقالية يقل عزمه المغناطيسي بزيادة عدد تأكسده. أي مما يلي يمثل هذا العنصر", "o": ["يقع ضمن عناصر العملة", "لا يعطي حالة تأكسد تدل على خروج جميع إلكترونات s و d", "حالة تأكسده القصوى تساوي رقم مجموعته", "تقل كتلته الذرية عن العنصر الذي يسبقه"], "a": 3, "t": null}, {"q": "عنصر (X) من عناصر السلسلة الانتقالية الأولى يحتوي المستوى M على عدد من الإلكترونات ضعف المستوى L. أي مما يأتي صحيح للعنصر ؟", "o": ["تفاعله لحظيًا مع الأحماض", "يكون مع الكروم سبيكة مقاومة للتآكل في درجات الحرارة العالية", "يدخل مع الكادميوم في صناعة بطاريات قابلة لإعادة الشحن", "عامل حفاز في الحصول على بنزين السيارات من الغاز المائي"], "a": 2, "t": null}, {"q": "أي من العناصر التالية لها نفس العزم المغناطيسي لعنصر الكروم ؟", "o": ["₂₅Mn", "₂₈Ni", "₄₃Tc", "₄₂Mo"], "a": 4, "t": null}, {"q": "عناصر انتقالية متتالية X,Y,Z في السلسلة الانتقالية الأولى وأكبرها في العدد الذري (X) ولها المركبات التالية Z₂O₃ , KXO₄ , K₂Y₂O₇ فإن الترتيب الصحيح للعناصر حسب العزم المغناطيسي لهم يكون", "o": ["X>Y>Z", "Z>Y>X", "Y>X>Z", "X>Z>Y"], "a": 3, "t": null}, {"q": "عنصران (X,Y) من السلسلة الانتقالية الأولي العنصر (X) يقع في العمود التاسع من الجدول الدوري، و(Y) يقع في العمود التاسع من الفئة (d) أي مما يلي يعبر عن العنصرين ؟", "o": ["كثافة X أكبر من كثافة Y", "لهما حالة تأكسد واحدة فقط", "كلاهما يحتوي على أربع مستويات فرعية في حالة (+2)", "كلاهما بارا مغناطيسي في حالة (+3)"], "a": 4, "t": null}, {"q": "أمامك مقطع من الجدول الدوري به أربعة عناصر متتالية A و B و C و D، أي مما يلي صحيح ؟", "o": ["العنصر C له كثافة أعلى من D", "العنصر B له أعلى عدد تأكسد من A", "العنصر D له جهد تأين ثاني أعلى من C", "العنصر A له نصف قطر ذري أقل من B"], "a": 2, "t": null}, {"q": "أي من الأزواج التالية بارامغناطيسية", "o": ["₃₀Zn²⁺ , ₂₆Fe²⁺", "₂₁Sc²⁺ , ₂₆Fe²⁺", "₃₀Zn²⁺ , ₂₄Cr²⁺", "₂₆Fe²⁺ , ₂₄Cr²⁺"], "a": 2, "t": null}, {"q": "أي من الأيونات التالية له التوزيع الإلكتروني ₁₈(Ar) 3d⁴", "o": ["₂₅Mn²⁺ , ₂₇Co²⁺", "₂₆Fe³⁺ , ₂₄Cr³⁺", "₂₄Cr²⁺ , ₂₅Mn³⁺", "₂₆Fe²⁺ , ₂₇Co³⁺"], "a": 3, "t": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "الباب الأول - استرشادي (الدرس الثاني)", TOTAL = 24;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='سجّل دخولك الأول';
+      rh.textContent='نتيجتك بتتسجل على حسابك، وتقدر ترجع تشوفها في أي وقت.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='جاهز يا '+uname+'؟';
+    rh.textContent=LESSON+' — نتيجتك هتتسجل على حسابك.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['أ','ب','ج','د'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'تصحيح فوري';
+    var m=Math.floor(left/60),s=left%60;
+    return 'الوقت المتبقي '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='لسه فيه '+(TOTAL-answered)+' سؤال بدون إجابة. تحب تسلّم برضه؟';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(j===correct)b.classList.add('right');
+        if(picked[i]===j&&j!==correct)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='لم تُجب — الإجابة الصحيحة: '+LET[correct];box.classList.add('no');lines.push((i+1)+')—')}
+      else if(picked[i]===correct){score++;ans.textContent='✔ إجابتك صحيحة ('+LET[correct]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[correct]+'✓')}
+      else{ans.textContent='✘ إجابتك: '+LET[picked[i]]+' — الصحيحة: '+LET[correct];box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+LET[correct]+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='نتيجتك يا '+st.name;
+    var m=pct>=90?'ممتاز!':pct>=75?'جيد جدًا، راجع الأخطاء البسيطة.':pct>=50?'محتاج مراجعة للدرس تاني.':'راجع الدرس تاني وحاول مرة أخرى.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' سؤال بدون إجابة · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'امتحان حصة':'واجب')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'رقم التسليم':uid,
+      from_name:'منصة ذا بروفيسور',
+      'اسم الطالب':st.name,'اسم المستخدم':st.name,'الدرس':LESSON,
+      'النوع':KIND==='quiz'?'امتحان حصة':'واجب',
+      'الدرجة':score+' من '+TOTAL,'النسبة':pct+'%','الأسئلة المُجابة':(TOTAL-blank)+' من '+TOTAL,
+      'الإجابات':lines.join(' '),'وقت التسليم':new Date().toLocaleString('ar-EG')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='جارٍ إرسال نتيجتك للأستاذ…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ تم إرسال نتيجتك للأستاذ على الإيميل.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>لم نتأكد من وصول النتيجة للأستاذ.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">إعادة إرسال النتيجة</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('السلام عليكم أ. أحمد، أنا '+st.name+'. نتيجتي في '+LESSON+': '+score+' من '+TOTAL+'.')+'">أو ابعت النتيجة واتساب</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='جارٍ الإرسال…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'إخفاء الإجابة النموذجية':'اعرض الإجابة النموذجية'})
+  });
+})();
+</script>
+</body></html>
