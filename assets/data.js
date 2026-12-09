@@ -38,7 +38,9 @@ window.PROF = {
     { track: "lang", chapter: "2", title: "Lesson 1: Identification of the acid radical (up to the dilute hydrochloric acid group)", level: "General Secondary", due: "", note: "61 multiple-choice questions + 3 essay questions. Instant marking and a final score.", link: "hw-ch2-l1-en.html" },
     { track: "lang", chapter: "2", title: "Lesson 1: Guided homework and past-paper questions (acid radical identification)", level: "General Secondary", due: "", note: "26 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch2-l1-guide-en.html" },
     { track: "ar", chapter: "2", title: "الدرس الثاني: كشف باقي الأنيونات (من حمض الكبريتيك المركز إلى نهاية الأنيونات)", level: "ثانوية عامة", due: "", note: "٦٧ سؤال اختيار من متعدد + ٤ أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch2-l2.html" },
-    { track: "ar", chapter: "2", title: "الدرس الثاني: واجب استرشادي وأسئلة سنوات سابقة (باقي الأنيونات)", level: "ثانوية عامة", due: "", note: "٣٤ سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch2-l2-guide.html" }
+    { track: "ar", chapter: "2", title: "الدرس الثاني: واجب استرشادي وأسئلة سنوات سابقة (باقي الأنيونات)", level: "ثانوية عامة", due: "", note: "٣٤ سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch2-l2-guide.html" },
+    { track: "lang", chapter: "2", title: "Lesson 2: Identification of the remaining anions (from concentrated sulphuric acid to the end of the anions)", level: "General Secondary", due: "", note: "67 multiple-choice questions + 4 essay questions. Instant marking and a final score.", link: "hw-ch2-l2-en.html" },
+    { track: "lang", chapter: "2", title: "Lesson 2: Guided homework and past-paper questions (the remaining anions)", level: "General Secondary", due: "", note: "34 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch2-l2-guide-en.html" }
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
@@ -65,7 +67,8 @@ window.PROF = {
     { track: "lang", chapter: "1", title: "Transition Elements Exam", level: "General Secondary", note: "25 multiple-choice questions.", url: "exam-ch1-en.html" },
     { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الأول (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l1.html" },
     { track: "lang", chapter: "2", title: "Class quiz: Lesson 1 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l1-en.html" },
-    { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الثاني (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l2.html" }
+    { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الثاني (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l2.html" },
+    { track: "lang", chapter: "2", title: "Class quiz: Lesson 2 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l2-en.html" }
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
