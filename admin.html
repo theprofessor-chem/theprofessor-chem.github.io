@@ -100,7 +100,7 @@ function render(){
     var d=x.created_at?new Date(x.created_at).toLocaleString('ar-EG'):'';
     var k=x.kind==='quiz'?'امتحان حصة':'واجب';
     h+='<tr><td>'+esc(x.username||x.student_name)+'</td><td>'+esc(x.lesson)+'</td><td>'+k+'</td><td><span dir="ltr">'+esc(x.score)+' / '+esc(x.total)+'</span></td><td>'+esc(x.pct)+'%</td><td>'+esc(d)+'</td></tr>';
-    cc+='<div class="rowc"><div class="top"><span class="nm">'+esc(x.username||x.student_name)+'</span><span class="sc"><span dir="ltr">'+esc(x.score)+' / '+esc(x.total)+'</span> · <span dir="ltr">'+esc(x.pct)+'%</span></span></div>'
+    cc+='<div class="rowc"><div class="top"><span class="nm">'+esc(x.username||x.student_name)+'</span><span class="sc" dir="ltr">'+esc(x.score)+' / '+esc(x.total)+' · '+esc(x.pct)+'%</span></div>'
       +'<div class="ls">'+esc(x.lesson)+'</div>'
       +'<div class="mt"><span class="pill">'+k+'</span><span>'+esc(d)+'</span></div></div>';
   });
