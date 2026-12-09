@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>Guided homework and past-paper questions: Lesson 2 | The Professor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>The Professor</span></a><nav><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="homework.html" class="on">Homework</a><a href="exams.html">Exams</a><a href="reports.html">Results</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← All homework</a></div>
+<div class="examh"><h1>Guided homework and past-paper questions: Lesson 2</h1><p>Chapter One · guided questions and past-paper questions (compiled)</p><div class="pills"><span>37 questions</span><span>Guided and past papers</span><span>Instant marking</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">Start the homework</h2><p class="hint" id="reghint">Choose one answer for each question, then press “Check my answers” to see your score and the correct answer for every question.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">Sign in / Create account</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">Start homework</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span><b id="prog">0</b> of 37 done</span><div class="pb"><i id="pfill"></i></div><span id="clock">Instant marking</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">Some questions are still unanswered. Submit anyway?<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">Yes, submit</button></div>
+<button id="go" class="btn big">Check my answers</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">Your result</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>out of 37</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">Sending your result to the teacher…</div>
+<p class="muted">Under each question: your answer and the correct one.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">Try again</button>
+</div>
+</div>
+
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">The Professor · Ahmed Gamal · Secondary Chemistry</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "If X , Y , Z , L represent four transition elements whose oxides are X₂O₅ , Y₂O₃ , ZO₂ , L₂O, the correct order of their oxidation numbers in these oxides is ...........", "o": ["Y < L < Z < X", "L < Y < Z < X", "L < Y < X < Z", "L < Z < Y < X"], "a": 2, "t": null}, {"q": "A transition element (X) gives 24 electrons in the oxide (XO); the metal (X) is used in .........", "o": ["tanning leather", "reinforced concrete", "plating metals", "dental implants"], "a": 2, "t": null}, {"q": "The electronic configuration of the ion (X³⁺) is [Ar] , 3d⁶, so element X is used in :", "o": ["producing ammonia gas", "the dry cell", "the hydrogenation of oils", "a fungicide"], "a": 3, "t": {"h": ["①", "②", "③", "④"], "r": [["producing ammonia gas", "the dry cell", "the hydrogenation of oils", "a fungicide"]]}}, {"q": "Three successive elements Z-Y-X lie in the first transition series; element X is used in making rechargeable batteries. Which of the following expresses the electronic structure of those elements in the oxides ZO-Y₂O₃-XO₂ ?", "o": ["XO₂: 3d⁶ | Y₂O₃: 3d⁶ | ZO: 3d⁶", "XO₂: 3d⁸ | Y₂O₃: 3d⁶ | ZO: 3d⁸", "XO₂: 3d⁶ | Y₂O₃: 3d⁸ | ZO: 3d⁶", "XO₂: 3d⁸ | Y₂O₃: 3d⁸ | ZO: 3d⁶"], "a": 1, "t": null}, {"q": "A transition element of the first transition series has the electronic configuration (n s² , (n-1)d⁸). Which of the following processes can it not be used in ?", "o": ["detecting and treating malignant tumours", "making heating coils and electric furnaces", "making an alloy resistant to rust and acids", "the hydrogenation of oils as a catalyst"], "a": 1, "t": null}, {"q": "The transition element used in the hydrogenation of oils has an M³⁺ ion whose electronic configuration is .........", "o": ["[₁₈Ar] 3d⁷", "[₁₈Ar] 3d⁸", "[₁₈Ar] 4s² , 3d⁷", "[₁₈Ar] 4s² , 3d⁸"], "a": 1, "t": null}, {"q": "Two elements X , Y whose cations have the configurations X⁴⁺ [₁₈Ar] 3d¹ and Y⁶⁺ [₁₈Ar] 3d² .. The alloy formed from element (X) with one of the alloys of element (Y) with carbon is characterised by ...........", "o": ["low weight and high hardness", "resistance to corrosion together with hardness", "resistance to corrosion at high temperatures", "keeping its strength at high temperatures"], "a": 2, "t": null}, {"q": "A main transition element (X) is characterised by a single oxidation number. The chemical formula of the chloride of the element is .........", "o": ["XCl", "XCl₂", "XCl₃", "XCl₄"], "a": 3, "t": null}, {"q": "Element (X) is one of the first transition series; the electronic configuration of one of its ions is [₁₈Ar] 3d², so the element is .........", "o": ["Zn", "V", "Sc", "Fe"], "a": 2, "t": null}, {"q": "The ion of the transition element X in the compound X₂O₃ has three unpaired electrons, so the element lies in the periodic table in column number .........", "o": ["9", "10", "11", "12"], "a": 2, "t": null}, {"q": "The following table shows the relationship between the atomic number of three successive transition elements X , Y , Z and some of their oxidation numbers; the groups in which they are likely to lie are ...........", "o": ["VIB , VIIB , VIII", "IB , IIB , IIIB", "IVB , VB , VIB", "IIIB , IVB , VB"], "a": 1, "t": {"h": ["Element", "X", "Y", "Z"], "r": [["Oxidation number", "6", "7", "3"]]}}, {"q": "A transition element X lies in the fourth period and has its highest oxidation state; it can form all the following compounds except", "o": ["XCl", "XCl₂", "XCl₃", "XCl₄"], "a": 1, "t": null}, {"q": "A transition metal (X), when mixed with iron at a high temperature, gives a mixture harder than steel; its alloys and the compound (XO₂) are used in making", "o": ["railway bars / a catalyst in preparing oxygen gas", "sunscreen preparations / a catalyst in the decomposition of H₂O₂", "dyes / a catalyst in preparing iron", "a fungicide / making spacecraft"], "a": 1, "t": null}, {"q": "A company changed the material from which the bodies of mobile phones are made, from stainless steel alloy to a metal that is lighter than this alloy, harder than it and more resistant to corrosion. Which of the following are the elements shared with iron in this alloy ?", "o": ["carbon and vanadium", "carbon and titanium", "chromium and scandium", "chromium and titanium"], "a": 4, "t": null}, {"q": "Two successive elements (X , Y) of the first transition series each have their last sublevel (3d) half-filled; the two elements are :-", "o": ["X copper , Y zinc", "X manganese , Y iron", "X chromium , Y manganese", "X vanadium , Y chromium"], "a": 3, "t": {"h": ["Options", "①", "②", "③", "④"], "r": [["Element X", "Copper", "Manganese", "Chromium", "Vanadium"], ["Element Y", "Zinc", "Iron", "Manganese", "Chromium"]]}}, {"q": "Two elements X , Y of the first transition series each have a compound used as a fungicide; the two elements lie in the groups", "o": ["7B , 1B", "2B , 1B", "3B , 2B", "7B , 2B"], "a": 1, "t": null}, {"q": "The ratio between the number of unpaired electrons in element (A), used as a catalyst in the manufacture of ammonia, and that in element (B), used as a catalyst in the hydrogenation of oils, equals", "o": ["A = 2 , B = 1", "A = 1 , B = 2", "A = 3 , B = 1", "A = 1 , B = 3"], "a": 1, "t": {"h": ["Options", "①", "②", "③", "④"], "r": [["Element A", "2", "1", "3", "1"], ["Element B", "1", "2", "1", "3"]]}}, {"q": "Which of the following represents the trend in hardness ?", "o": ["iron-manganese alloys are harder than titanium, and titanium is harder than iron", "iron-magnesium alloys are harder than iron alloys, and iron alloys are harder than titanium", "titanium is harder than iron, and manganese alloys are harder than iron", "iron is harder than iron-manganese alloys, and iron-manganese alloys are harder than titanium"], "a": 1, "t": null}, {"q": "All the following express the properties of titanium except", "o": ["it forms the oxides TiO , Ti₂O₃ , TiO₂", "its melting point is lower than that of aluminium", "it does not poison the body when implanted in it", "it is a hard, strong metal with low density"], "a": 2, "t": null}, {"q": "Two elements A , B of the first transition series; element (A) contains two unpaired electrons in the (d) sublevel, and the (d) sublevel of element (B) is half-filled; the alloy made of them is used in", "o": ["heating coils", "soft-drink cans", "railway bars", "making dry cells"], "a": 1, "t": null}, {"q": "If the electronic distribution of some cations of the transition elements is X²⁺ : [₁₈Ar] 3d² , Y²⁺ : [₁₈Ar] 3d⁶, which of the following processes takes place most easily ?", "o": ["reduction of Y²⁺ to Y³⁺", "reduction of X⁴⁺ to X³⁺", "oxidation of Y²⁺ to Y³⁺", "oxidation of X³⁺ to X⁵⁺"], "a": 3, "t": null}, {"q": "Which of the following transition elements has the lowest ionisation potential ?", "o": ["Fe", "Mn", "Cr", "Co"], "a": 3, "t": {"h": ["①", "②", "③", "④"], "r": [["Fe", "Mn", "Cr", "Co"]]}}, {"q": "Element X is one of the first transition series and is difficult to reduce from X³⁺ to X²⁺ under ordinary conditions; element (X) is ...........", "o": ["Fe", "Mn", "Cr", "Co"], "a": 3, "t": {"h": ["①", "②", "③", "④"], "r": [["Fe", "Mn", "Cr", "Co"]]}}, {"q": "Element (X) is one of the first transition series and follows element (Z) in the series, and (Z) is easily reduced from Z³⁺ → Z²⁺; element (X) is ...........", "o": ["Fe", "Mn", "Co", "Ni"], "a": 4, "t": {"h": ["①", "②", "③", "④"], "r": [["Fe", "Mn", "Co", "Ni"]]}}, {"q": "If the electronic distribution of some cations of the transition elements is A²⁺ : [₁₈Ar] 3d³ , B³⁺ : [₁₈Ar] 3d⁵, which of the following processes takes place most easily ?", "o": ["reduction of (B²⁺) to (B³⁺)", "reduction of (A⁴⁺) to (A³⁺)", "oxidation of (B²⁺) to (B³⁺)", "oxidation of (A²⁺) to (A⁴⁺)"], "a": 3, "t": null}, {"q": "Two elements (X , Y) of the first transition series: element (X) contains four unpaired electrons in the (d) sublevel and is easily oxidised from (X²⁺) to (X³⁺), while element (Y) contains five unpaired electrons in the (d) sublevel and is easily reduced from (Y³⁺) to (Y²⁺); the alloy made of the two elements is used in :", "o": ["heating coils", "railway bars", "soft-drink cans", "making dry cells"], "a": 2, "t": null}, {"q": "Of the following two reactions: (1) TiO₂ → Ti₂O₃ , (2) MnO₂ → MnO .. which of the following is correct ?", "o": ["oxidation of the transition element takes place in the first reaction", "oxidation of the transition element takes place in the second reaction", "a less stable compound is formed in the first reaction", "a less stable compound is formed in the second reaction"], "a": 3, "t": null}, {"q": "The compound X₃Y .. element X is easily oxidised from X⁺² → X⁺³, and element Y is easily oxidised from Y⁺³ → Y⁺⁴; the two elements are", "o": ["(X) titanium , (Y) vanadium", "(X) vanadium , (Y) chromium", "(X) cobalt , (Y) nickel", "(X) iron , (Y) cobalt"], "a": 1, "t": null}, {"q": "When four tubes are set up (titanium III chloride, titanium IV chloride, manganese II chloride, manganese III chloride) and acidified potassium permanganate is added, which of the following processes is correct ?", "o": ["titanium II chloride changes to titanium IV chloride", "titanium V chloride changes to titanium III chloride", "manganese II chloride changes to manganese III chloride", "manganese III chloride changes to manganese II chloride"], "a": 3, "t": null}, {"q": "Element (X) is one of the first transition series and element (Z) follows it in the series; the element that is the most difficult to oxidise from Z⁺² to Z⁺³ is ; element (X) is :", "o": ["Fe", "Mn", "Cr", "Cu"], "a": 1, "t": {"h": ["①", "②", "③", "④"], "r": [["Fe", "Mn", "Cr", "Cu"]]}}, {"q": "Which of the following processes is the most difficult to take place ?", "o": ["Zn²⁺ → Zn³⁺", "Sc → Sc⁺", "Ti²⁺ → Ti³⁺", "Ti → Ti⁺"], "a": 1, "t": null}, {"q": "A transition element of the first series contains 5 unpaired electrons in its lowest-energy oxidation state; the element is used as a catalyst in ...........", "o": ["the manufacture of ammonia", "preparing oxygen from hydrogen peroxide", "the manufacture of sulphuric acid", "the hydrogenation of vegetable oils"], "a": 2, "t": null}, {"q": "Which of the following elements has the largest first ionisation potential ?", "o": ["Ti → Ti⁺", "Sc → Sc⁺", "V → V⁺", "Ni → Ni⁺"], "a": 4, "t": null}, {"q": "Which columns of elements are called transition elements in the modern periodic table ?", "o": ["from 1 to 10", "from 3 to 11", "from 3 to 10", "from 13 to 18"], "a": 2, "t": null}, {"q": "The number of transition elements in the first and second transition series is ......... elements", "o": ["20", "18", "32", "16"], "a": 1, "t": null}, {"q": "Element X is one of the coinage metals and is a transition element; the compounds that prove that are", "o": ["X₂O₃ , XO", "X₂O₃ , X₂O", "XCl , XO", "X₂O₃ , XCl"], "a": 1, "t": null}, {"q": "Which of the following processes represents the change that is most difficult to take place ?", "o": ["from titanium III to titanium IV", "from iron III to iron II", "from vanadium IV to vanadium V", "from manganese IV to manganese II"], "a": 1, "t": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "Chapter One - Guided (Lesson Two)", TOTAL = 37;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='Sign in first';
+      rh.textContent='Your result is saved to your account, and you can come back to it any time.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='Ready, '+uname+'?';
+    rh.textContent=LESSON+' — your result is saved to your account.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['A','B','C','D'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'Instant marking';
+    var m=Math.floor(left/60),s=left%60;
+    return 'Time left '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='Still '+(TOTAL-answered)+' question(s) unanswered. Submit anyway?';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(j===correct)b.classList.add('right');
+        if(picked[i]===j&&j!==correct)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='Not answered — correct answer: '+LET[correct];box.classList.add('no');lines.push((i+1)+')—')}
+      else if(picked[i]===correct){score++;ans.textContent='✔ Correct ('+LET[correct]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[correct]+'✓')}
+      else{ans.textContent='✘ Your answer: '+LET[picked[i]]+' — correct: '+LET[correct];box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+LET[correct]+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='Your result, '+st.name;
+    var m=pct>=90?'Excellent!':pct>=75?'Very good. Review the small mistakes.':pct>=50?'You need to revise this lesson again.':'Revise the lesson and try again.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' unanswered · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'Class quiz':'Homework')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'Submission ID':uid,
+      from_name:'The Professor platform',
+      'Student name':st.name,'Username':st.name,'Lesson':LESSON,
+      'Type':KIND==='quiz'?'Class quiz':'Homework',
+      'Score':score+' of '+TOTAL,'Percentage':pct+'%','Answered':(TOTAL-blank)+' of '+TOTAL,
+      'Answers':lines.join(' '),'Submitted at':new Date().toLocaleString('en-GB')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='Sending your result to the teacher…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ Your result was sent to the teacher by email.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>We could not confirm that your result reached the teacher.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">Resend the result</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('Hello Mr. Ahmed, I am '+st.name+'. My result in '+LESSON+': '+score+' of '+TOTAL+'.')+'">Or send the result on WhatsApp</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='Sending…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'Hide the model answer':'Show the model answer'})
+  });
+})();
+</script>
+</body></html>
