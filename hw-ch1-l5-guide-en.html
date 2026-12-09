@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>Guided homework and past-paper questions: Lesson 5 (properties of iron and its oxides) | The Professor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>The Professor</span></a><nav><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="homework.html" class="on">Homework</a><a href="exams.html">Exams</a><a href="reports.html">Results</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← All homework</a></div>
+<div class="examh"><h1>Guided homework and past-paper questions: Lesson 5 (properties of iron and its oxides)</h1><p>Chapter One · guided questions and past-paper questions (compiled)</p><div class="pills"><span>36 questions</span><span>Guided and past papers</span><span>Instant marking</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">Start the homework</h2><p class="hint" id="reghint">Choose one answer for each question, then press “Check my answers” to see your score and the correct answer for every question.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">Sign in / Create account</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">Start homework</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span><b id="prog">0</b> of 36 done</span><div class="pb"><i id="pfill"></i></div><span id="clock">Instant marking</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">Some questions are still unanswered. Submit anyway?<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">Yes, submit</button></div>
+<button id="go" class="btn big">Check my answers</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">Your result</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>out of 36</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">Sending your result to the teacher…</div>
+<p class="muted">Under each question: your answer and the correct one.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">Try again</button>
+</div>
+</div>
+
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">The Professor · Ahmed Gamal · Secondary Chemistry</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "From the following diagram: the compounds A, B, C are : (A -(heating to redness)→ B, B -(H2 at 600°C)→ C)", "o": ["A: Fe2O3, B: FeO, C: Fe3O4", "A: Fe3O4, B: FeO, C: Fe2O3", "A: Fe3O4, B: Fe2O3, C: FeO", "A: Fe, B: Fe3O4, C: FeO"], "a": 3, "t": null}, {"q": "From the following diagram, which of the following represents (A), (B), (C) ? ((A) -(H2SO4 dil)→ (B), (B) -(Δ / air)→ (C), (C) -(Δ / >700°C)→ (A))", "o": ["A: Fe, B: FeSO4, C: Fe2O3", "A: Fe, B: Fe2(SO4)3, C: Fe2O3", "A: FeCl3, B: FeSO4, C: Fe2O3", "A: Fe2O3, B: FeSO4, C: FeO"], "a": 1, "t": null}, {"q": "From the following diagram: the compounds A, B are : (B -(oxidation)→ A, A -(reduction)→ B)", "o": ["A is oxidised easily in hot air, B is strongly magnetic", "A dissolves in water, B is a mixed oxide", "A is yellow in colour, B is red in colour", "A cannot be oxidised, B reacts with conc. H2SO4"], "a": 1, "t": null}, {"q": "Study the following diagram: the compounds (1), (2), (3) are respectively ......... (Fe -(+Cl2 / Δ)→ (1) -(NaOH)→ (2) -(350°C / Δ)→ (3), (3) -(reduction)→ Fe)", "o": ["compound 1: FeCl3, compound 2: Fe2O3, compound 3: Fe(OH)3", "compound 1: FeCl3, compound 2: Fe(OH)3, compound 3: Fe2O3", "compound 1: FeCl2, compound 2: FeO, compound 3: Fe(OH)2", "compound 1: FeCl3, compound 2: Fe(OH)3, compound 3: FeO"], "a": 2, "t": null}, {"q": "The following diagram shows some reactions under their suitable conditions: FeCO3 -(Δ / No Air)→ A(s) + B(g), A -(O2 / Δ)→ C, B -(separate carbon / Δ)→ D, C + D -(850°C)→ E. Which of the following alternatives is correct regarding the compounds (E), (C), (A) ?", "o": ["(A): Fe2O3, (C): Fe, (E): FeO", "(A): FeO, (C): Fe2O3, (E): Fe", "(A): Fe3O4, (C): FeO, (E): Fe", "(A): FeO, (C): Fe3O4, (E): Fe2O3"], "a": 2, "t": null}, {"q": "From the following diagram: the substances (A), (B), (C), (D) are respectively ......... (Fe(s) -(A) / 500°C→ Fe3O4(s) + (B), Fe3O4(s) -(C) / 500°C→ FeO(s) + (D))", "o": ["①", "②", "③", "④"], "a": 4, "t": ["(A) | (B) | (C) | (D)", "H2O(v) | CO2(g) | H2(g) | CO2(g)", "O2(g) | CO(g) | H2(g) | H2O(v)", "H2O(v) | H2(g) | CO(g) | CO2(g)", "O2(g) | H2O(v) | CO(g) | CO2(g)"]}, {"q": "From the following reactions diagram: the substances (X), (Y), (Z) are : (X(s) -(Δ)→ the red oxide -(conc. acid / Δ)→ Y -(ammonia solution)→ Z(s))", "o": ["(X) FeSO4, (Y) FeCl2, (Z) Fe(OH)3", "(X) FeCO3, (Y) FeCl3, (Z) Fe(OH)2", "(X) FeCO3, (Y) FeCl2, (Z) Fe(OH)2", "(X) FeSO4, (Y) FeCl3, (Z) Fe(OH)3"], "a": 4, "t": null}, {"q": "The diagram shows the reactions of iron and its oxides under their suitable conditions: Fe -(H2SO4 dil)→ salt -(Δ)→ C -(H2 / 250°C)→ B -(H2 / 500°C)→ A, Fe -(C2H2O4)→ salt -(Δ / No air)→ C. Which of the following alternatives expresses A, B, C ?", "o": ["①", "②", "③", "④"], "a": 2, "t": ["A | B | C", "Fe3O4 | FeO | Fe2O3", "FeO | Fe3O4 | Fe2O3", "FeO | Fe2O3 | Fe3O4", "Fe2O3 | Fe3O4 | FeO"]}, {"q": "If you know that each of (A), (B) is one of the iron compounds, then the alternative that expresses each of (A), (B) is : ((B) -(oxidation)→ (A), (A) -(reduction)→ (B))", "o": ["(A) Fe2O3, (B) FeO", "(A) FeSO4, (B) Fe2(SO4)3", "(A) Fe3O4, (B) FeO", "(A) Fe(COO)2Fe, (B) FeSO4"], "a": 2, "t": null}, {"q": "The following diagram shows some reactions under their suitable conditions: FeCO3 -(Δ / No Air)→ A(s) + B(g), A -(O2 / Δ)→ C, B -(separate carbon / Δ)→ D, C + D -(850°C)→ E. Which of the following alternatives is correct regarding the compounds (E), (C), (A) ?", "o": ["(A): Fe2O3, (C): Fe, (E): FeO", "(A): FeO, (C): Fe2O3, (E): Fe", "(A): Fe3O4, (C): FeO, (E): Fe", "(A): FeO, (C): Fe3O4, (E): Fe2O3"], "a": 2, "t": null}, {"q": "Which of the following is the correct order of the processes needed to convert iron II sulphate into iron ?", "o": ["oxidation - thermal decomposition", "thermal decomposition - oxidation", "reduction - thermal decomposition", "thermal decomposition - reduction"], "a": 4, "t": null}, {"q": "Which of the following processes take place for iron II oxalate to produce iron, in order ?", "o": ["oxidation - reduction - thermal decomposition", "thermal decomposition - oxidation - reduction", "reduction - oxidation - thermal decomposition", "thermal decomposition - reduction - oxidation"], "a": 2, "t": null}, {"q": "To obtain magnetic iron oxide from iron II chloride, the processes that must be carried out in order are", "o": ["reaction with hydrochloric acid - oxidation - reduction", "reaction with an alkali - thermal decomposition - reduction", "oxidation - reduction - thermal decomposition", "thermal decomposition - oxidation - reaction with an alkali solution"], "a": 2, "t": null}, {"q": "What is the correct product of heating iron to redness then passing steam over it and adding concentrated acid to the resulting substance ?", "o": ["iron II salts and water vapour", "iron III salts and water vapour", "iron II salts and iron III salts only", "iron II salts, iron III salts and water vapour"], "a": 4, "t": null}, {"q": "When dilute sulphuric acid is added to a test tube containing a mixture of iron II oxide and iron III oxide, then after the reaction is complete the test tube will contain", "o": ["iron III sulphate and iron II oxide and hydrogen", "iron II oxide and iron III oxide and sulphur dioxide", "iron II sulphate and iron III oxide and water", "iron II sulphate and hydrogen and sulphur dioxide"], "a": 3, "t": null}, {"q": "When substance (X) is heated in the absence of air, the solid (A) and two different gases are formed, one of them turns lime water milky, and when the products are exposed to air, substance (A) changes into substance (B) and one of the two gases changes into the other gas. Which of the following statements represents the best comparison between (X), (B) ?", "o": ["(X) is a diamagnetic substance, while (B) is paramagnetic", "(X) is a paramagnetic substance, while (B) is diamagnetic", "(X) has a magnetic moment greater than (B)", "(X) has a magnetic moment less than (B)"], "a": 4, "t": null}, {"q": "Which of the following processes is correct to obtain red iron oxide ?", "o": ["heating iron in air to redness for a short period", "adding dilute sulphuric acid to iron II oxide then heating the product", "heating iron II carbonate in the absence of atmospheric air", "passing hot steam over iron heated at 500°C"], "a": 2, "t": null}, {"q": "When iron II oxalate is heated strongly in atmospheric air, a solid compound (X) is formed, and when hot concentrated sulphuric acid is added to compound (X), another compound (Y) is formed. Comparing the properties of (X) and (Y), we find that", "o": ["compound (Y) is greater than compound (X) in magnetic moment and compound (X) is red", "compound (X) equals compound (Y) in magnetic moment and compound (X) is black", "compound (X) is greater than compound (Y) in magnetic moment and compound (X) is black", "compound (X) equals compound (Y) in magnetic moment and compound (X) is red"], "a": 4, "t": null}, {"q": "Which of the following is produced when conc. H2SO4 reacts with Fe and is not produced when the same acid reacts with mixed iron oxide ?", "o": ["FeSO4", "Fe2(SO4)3", "H2O", "SO2"], "a": 4, "t": null}, {"q": "When the compounds (FeCO3, Fe3O4, FeO) are each heated strongly in atmospheric air and the mass of the solid product after heating is compared, then [Fe = 56, C = 12, O = 16]", "o": ["the mass of FeCO3 decreases and the mass of Fe3O4 increases", "the mass of FeCO3 increases and the mass of FeO decreases", "the mass of Fe3O4 is not affected and the mass of FeO increases", "the mass of FeCO3 increases and the mass of Fe3O4 is not affected"], "a": 1, "t": null}, {"q": "Which of the following steps is correct to obtain iron II hydroxide from iron II oxalate", "o": ["heating in the absence of air - adding HCl - adding NH4OH", "heating in air - reduction at 500°C - adding dilute sulphuric acid - adding NH4OH", "heating in air - reduction at 800°C - adding chlorine - adding NH4OH", "adding NH4OH - adding HCl - heating to redness"], "a": 1, "t": null}, {"q": "Which of the following steps is considered correct to obtain iron III hydroxide from iron II oxide ?", "o": ["heating in air - reduction at a temperature above 700 C - adding hot concentrated sulphuric acid - adding ammonium hydroxide solution", "adding hydrochloric acid - adding ammonium hydroxide solution - heating in the absence of air", "heating in air - reduction at 400 C - adding dilute sulphuric acid - adding ammonium hydroxide solution", "strong heating in air - adding hot concentrated sulphuric acid - adding ammonium hydroxide solution"], "a": 4, "t": null}, {"q": "Two chemical compounds (A), (B): when compound (A) is heated, a gas is produced that is used in reducing iron oxides, and when compound (B) is heated, a gas is produced that changes the colour of a paper moistened with potassium dichromate solution acidified with concentrated sulphuric acid from orange to green. Which of the following alternatives expresses correctly the two compounds (A), (B) ?", "o": ["①", "②", "③", "④"], "a": 1, "t": ["Alternative | (A) | (B)", "① | iron II oxalate | iron II sulphate", "② | iron II sulphate | iron III hydroxide", "③ | iron III sulphate | iron III oxide", "④ | iron II carbonate | iron III chloride"]}, {"q": "Iron filings can be used to distinguish between each of .........", "o": ["concentrated sulphuric acid and concentrated nitric acid", "dilute hydrochloric acid and dilute sulphuric acid", "iron II sulphate and iron III sulphate", "iron III oxide and iron III sulphate"], "a": 1, "t": null}, {"q": "The correct order to obtain iron II sulphide from siderite is", "o": ["heating / oxidation / reduction / reaction with sulphur", "reduction / oxidation / heating / reaction with sulphur", "reaction with sulphur / oxidation / reduction / heating", "reaction with sulphur / heating / reduction / oxidation"], "a": 1, "t": null}, {"q": "The number of moles of the magnetic grey ore needed to produce 1 mole of iron in the blast furnace equals :", "o": ["1", "2", "3", "4"], "a": 1, "t": null}, {"q": "To obtain a brownish-red compound from yellow iron ore, the processes carried out in order are :", "o": ["roasting - reduction at 600 C - adding dilute sulphuric acid - heating", "crushing - adding dilute sulphuric acid - oxidation - adding an alkali solution", "roasting - reduction at 800 C - heating and passing chlorine gas - adding an alkali solution", "crushing - roasting - adding concentrated sulphuric acid - reduction"], "a": 2, "t": null}, {"q": "Which of the following compounds is not considered, when heated in air, a redox reaction", "o": ["Fe(OH)3", "FeCO3", "FeSO4", "Fe3O4"], "a": 1, "t": null}, {"q": "When magnetic iron oxide is heated with concentrated hydrochloric acid, water vapour and a mixture of compounds (a), (b) are formed. If the number of moles of compound (b) equals half the number of moles of water, which of the following statements is incorrect", "o": ["compound (a) can be obtained through the reaction of iron III oxide with dilute hydrochloric acid", "compound (b) can be obtained through the reaction of iron II oxide with dilute hydrochloric acid", "compound (a) can be obtained through the reaction of iron II carbonate with dilute hydrochloric acid", "compound (b) can be obtained through passing chlorine gas over red-hot iron"], "a": 1, "t": null}, {"q": "The final product when iron heated to redness at 500 C reacts with water vapour inside a closed vessel is :", "o": ["Fe3O4", "FeO", "Fe2O3", "Fe"], "a": 4, "t": null}, {"q": "Which of the following ordered steps is considered correct to obtain iron (III) sulphate from an organic iron salt :-", "o": ["heating in the absence of air - oxidation in hot air - reaction with dilute sulphuric acid", "heating in air - reduction at 250 C - reaction with concentrated sulphuric acid", "heating in the absence of air - oxidation in hot air - reaction with concentrated sulphuric acid", "reduction at 250 C - reaction with dilute sulphuric acid - oxidation in hot air"], "a": 3, "t": null}, {"q": "The correct order of the processes needed to obtain iron from an iron (III) salt is :", "o": ["thermal decomposition - reduction - reaction with an alkali", "reduction - reaction with an alkali - thermal decomposition", "reaction with an alkali - thermal decomposition - reduction", "thermal decomposition - reaction with an alkali - reduction"], "a": 3, "t": null}, {"q": "Heating iron (III) hydroxide in air, and reacting the resulting oxide with hot concentrated sulphuric acid produces :", "o": ["iron (II) sulphate and hydrogen gas", "iron (II) sulphate and water", "iron (III) sulphate and hydrogen gas", "iron (III) sulphate and water"], "a": 4, "t": null}, {"q": "When iron oxalate is heated in air, compound A is produced, and when A is reduced with carbon monoxide gas at a temperature higher than 700°C an element is formed; passing chlorine gas over it produces compound B. So B and A respectively are", "o": ["①", "②", "③", "④"], "a": 3, "t": ["Alternatives | Compound A | Compound B", "① | FeO | FeCl2", "② | FeO | FeCl3", "③ | Fe2O3 | FeCl3", "④ | Fe2O3 | FeCl2"]}, {"q": "When ammonia solution is added to one of the iron III salts, substance A is formed with a brownish-red colour, and when this substance is heated above 200 C substance B is formed, and when substance B is heated with carbon monoxide gas at a temperature of 230 - 300 C substance C is formed. So the substances A, B, C respectively are :", "o": ["①", "②", "③", "④"], "a": 3, "t": ["Alternative | A | B | C", "① | Fe(OH)2 | Fe2O3 | FeO", "② | Fe3O4 | Fe(OH)3 | Fe", "③ | Fe(OH)3 | Fe2O3 | Fe3O4", "④ | Fe2O3 | FeO | Fe3O4"]}, {"q": "Which of the following compounds, when heated in air, the oxidation number of iron in it does not change ?", "o": ["iron II oxalate", "iron II sulphate", "siderite", "limonite"], "a": 4, "t": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "Chapter One - Guided (Lesson Five)", TOTAL = 36;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='Sign in first';
+      rh.textContent='Your result is saved to your account, and you can come back to it any time.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='Ready, '+uname+'?';
+    rh.textContent=LESSON+' — your result is saved to your account.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['A','B','C','D'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'Instant marking';
+    var m=Math.floor(left/60),s=left%60;
+    return 'Time left '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='Still '+(TOTAL-answered)+' question(s) unanswered. Submit anyway?';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(j===correct)b.classList.add('right');
+        if(picked[i]===j&&j!==correct)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='Not answered — correct answer: '+LET[correct];box.classList.add('no');lines.push((i+1)+')—')}
+      else if(picked[i]===correct){score++;ans.textContent='✔ Correct ('+LET[correct]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[correct]+'✓')}
+      else{ans.textContent='✘ Your answer: '+LET[picked[i]]+' — correct: '+LET[correct];box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+LET[correct]+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='Your result, '+st.name;
+    var m=pct>=90?'Excellent!':pct>=75?'Very good. Review the small mistakes.':pct>=50?'You need to revise this lesson again.':'Revise the lesson and try again.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' unanswered · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'Class quiz':'Homework')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'Submission ID':uid,
+      from_name:'The Professor platform',
+      'Student name':st.name,'Username':st.name,'Lesson':LESSON,
+      'Type':KIND==='quiz'?'Class quiz':'Homework',
+      'Score':score+' of '+TOTAL,'Percentage':pct+'%','Answered':(TOTAL-blank)+' of '+TOTAL,
+      'Answers':lines.join(' '),'Submitted at':new Date().toLocaleString('en-GB')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='Sending your result to the teacher…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ Your result was sent to the teacher by email.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>We could not confirm that your result reached the teacher.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">Resend the result</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('Hello Mr. Ahmed, I am '+st.name+'. My result in '+LESSON+': '+score+' of '+TOTAL+'.')+'">Or send the result on WhatsApp</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='Sending…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'Hide the model answer':'Show the model answer'})
+  });
+})();
+</script>
+</body></html>
