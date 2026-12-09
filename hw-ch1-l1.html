@@ -54,6 +54,25 @@ table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
 .essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
 .essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
 [hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:8px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>ذا بروفيسور</span></a><nav><a href="videos.html">فيديوهات</a><a href="notes.html">مذكرات</a><a href="homework.html" class="on">واجبات</a><a href="exams.html">امتحانات</a><a href="reports.html">نتائج</a></nav></div></header>
 <main class="wrap">
@@ -61,15 +80,15 @@ table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
 <div class="examh"><h1>واجب الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى</h1><p>الباب الأول · تدريبات الدرس الأول</p><div class="pills"><span>71 سؤال</span><span>الدرس الأول</span><span>تصحيح فوري</span></div></div>
 <div class="reg" id="reg"><h2 id="regtitle">ابدأ الواجب</h2><p class="hint" id="reghint">اكتب بياناتك، اختر إجابة واحدة لكل سؤال، ثم اضغط «صحح إجاباتي» لتعرف درجتك والإجابة الصحيحة لكل سؤال.</p>
 <div id="gate" hidden><a class="btn big" href="auth.html">تسجيل الدخول / إنشاء حساب</a></div>
-<div id="go" hidden><button id="start" class="btn big">ابدأ الواجب</button></div></div>
+<div id="gowrap" hidden><button id="start" class="btn big">ابدأ الواجب</button></div></div>
 <div id="sheet" hidden>
-<div class="qbar"><span>تمت <b id="prog">0</b> من 71</span><span id="clock">تصحيح فوري</span></div>
+<div class="qbar"><span>تمت <b id="prog">0</b> من 71</span><div class="pb"><i id="pfill"></i></div><span id="clock">تصحيح فوري</span></div>
 <div id="qs"></div>
 <div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">لسه فيه أسئلة بدون إجابة. تحب تسلّم برضه؟<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">أيوه، سلّم</button></div>
 <button id="go" class="btn big">صحح إجاباتي</button>
 <div id="res" class="done" hidden>
 <h2 id="rt">نتيجتك</h2>
-<div class="score"><span id="sc">0</span> <small>من 71</small></div>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>من 71</small></div></div>
 <div class="bar"><i id="bp" style="width:0%"></i></div>
 <p class="muted" id="msg"></p>
 <div class="sent" id="sent">جارٍ إرسال نتيجتك للأستاذ…</div>
@@ -93,7 +112,7 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
   var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
   var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
   function setGate(session,uname){
-    var gate=document.getElementById('gate'), go=document.getElementById('go');
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
     var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
     if(!session){
       rt.textContent='سجّل دخولك الأول';
@@ -145,7 +164,9 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
     picked[i]=j;
     Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
     b.classList.add('pick');
-    prog.textContent=Object.keys(picked).length;
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
   });
   function submit(auto){
     if(submitted)return;
@@ -176,6 +197,8 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
     var pct=Math.round(score*100/TOTAL);
     document.getElementById('sc').textContent=score;
     document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
     document.getElementById('rt').textContent='نتيجتك يا '+st.name;
     var m=pct>=90?'ممتاز!':pct>=75?'جيد جدًا، راجع الأخطاء البسيطة.':pct>=50?'محتاج مراجعة للدرس تاني.':'راجع الدرس تاني وحاول مرة أخرى.';
     document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' سؤال بدون إجابة · ':'')+m;
@@ -208,7 +231,7 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
     if(USER){
       var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
       var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
-      sb.from('results').insert({user_id:USER.id,username:uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
         .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
     }
     send(3);
