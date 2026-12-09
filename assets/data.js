@@ -15,9 +15,10 @@ window.PROF = {
   ],
   homework: [
     // due: YYYY-MM-DD
-    { track: "ar", chapter: "1", title: "الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "72 سؤال اختيار من متعدد + 5 أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l1.html" },
-    { track: "ar", chapter: "1", title: "الدرس الأول: واجب استرشادي وأسئلة سنوات سابقة", level: "ثانوية عامة", due: "", note: "41 سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch1-l1-guide.html" },
-    { track: "lang", chapter: "1", title: "Transition Elements Homework: Part 1", level: "General Secondary", due: "2027-01-10", note: "Placeholder example. Replace with the real assignment.", link: "" }
+    { track: "ar", chapter: "1", title: "الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "69 سؤال اختيار من متعدد + 5 أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l1.html" },
+    { track: "ar", chapter: "1", title: "الدرس الأول: واجب استرشادي وأسئلة سنوات سابقة", level: "ثانوية عامة", due: "", note: "37 سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch1-l1-guide.html" },
+    { track: "lang", chapter: "1", title: "Lesson 1: The economic importance of the first transition series elements", level: "General Secondary", due: "", note: "69 multiple-choice questions + 5 essay questions. Instant marking and a final score.", link: "hw-ch1-l1-en.html" },
+    { track: "lang", chapter: "1", title: "Lesson 1: Guided homework and past-paper questions", level: "General Secondary", due: "", note: "37 multiple-choice questions from guided and past-paper questions. Instant marking.", link: "hw-ch1-l1-guide-en.html" }
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
@@ -32,6 +33,7 @@ window.PROF = {
     // track: "ar" or "lang". chapter: "1" to "5". url: "" shows "قريبًا" (no link yet).
     { track: "ar", chapter: "1", title: "امتحان حصة: الدرس الأول والتوزيع الإلكتروني", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch1-l1.html" },
     { track: "ar", chapter: "1", title: "امتحان العناصر الانتقالية", level: "ثانوية عامة", note: "٢٥ سؤال اختيار من متعدد.", url: "exam-ch1-ar.html" },
+    { track: "lang", chapter: "1", title: "Class quiz: Lesson 1 and the electronic distribution", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch1-l1-en.html" },
     { track: "lang", chapter: "1", title: "Transition Elements Exam", level: "General Secondary", note: "25 multiple-choice questions.", url: "" }
   ],
   reports: [
