@@ -42,7 +42,9 @@ window.PROF = {
     { track: "lang", chapter: "2", title: "Lesson 2: Identification of the remaining anions (from concentrated sulphuric acid to the end of the anions)", level: "General Secondary", due: "", note: "67 multiple-choice questions + 4 essay questions. Instant marking and a final score.", link: "hw-ch2-l2-en.html" },
     { track: "lang", chapter: "2", title: "Lesson 2: Guided homework and past-paper questions (the remaining anions)", level: "General Secondary", due: "", note: "34 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch2-l2-guide-en.html" },
     { track: "ar", chapter: "2", title: "الدرس الثالث: بداية مجموعة الكاتيونات (حتى نهاية التحليل الكيفي)", level: "ثانوية عامة", due: "", note: "٩٨ سؤال اختيار من متعدد + سؤالان مقاليان. تصحيح فوري ودرجة في الآخر.", link: "hw-ch2-l3.html" },
-    { track: "ar", chapter: "2", title: "الدرس الثالث: واجب استرشادي وأسئلة سنوات سابقة (مجموعة الكاتيونات)", level: "ثانوية عامة", due: "", note: "٤٩ سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch2-l3-guide.html" }
+    { track: "ar", chapter: "2", title: "الدرس الثالث: واجب استرشادي وأسئلة سنوات سابقة (مجموعة الكاتيونات)", level: "ثانوية عامة", due: "", note: "٤٩ سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch2-l3-guide.html" },
+    { track: "lang", chapter: "2", title: "Lesson 3: The beginning of the cation group (up to the end of qualitative analysis)", level: "General Secondary", due: "", note: "98 multiple-choice questions + 2 essay questions. Instant marking and a final score.", link: "hw-ch2-l3-en.html" },
+    { track: "lang", chapter: "2", title: "Lesson 3: Guided homework and past-paper questions (the cation group)", level: "General Secondary", due: "", note: "49 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch2-l3-guide-en.html" }
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
@@ -71,10 +73,12 @@ window.PROF = {
     { track: "lang", chapter: "2", title: "Class quiz: Lesson 1 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l1-en.html" },
     { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الثاني (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l2.html" },
     { track: "lang", chapter: "2", title: "Class quiz: Lesson 2 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l2-en.html" },
-    { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الثالث (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l3.html" }
+    { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الثالث (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l3.html" },
+    { track: "lang", chapter: "2", title: "Class quiz: Lesson 3 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l3-en.html" }
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
     // Example: { track: "ar", chapter: "1", title: "تقرير شهر يناير", date: "2027-02-01", note: "ملخص الأداء.", link: "https://..." }
   ]
 };
+
