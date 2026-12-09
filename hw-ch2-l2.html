@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>واجب الدرس الثاني: كشف باقي الأنيونات (من حمض الكبريتيك المركز إلى نهاية الأنيونات) | ذا بروفيسور</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>ذا بروفيسور</span></a><nav><a href="videos.html">فيديوهات</a><a href="notes.html">مذكرات</a><a href="homework.html" class="on">واجبات</a><a href="exams.html">امتحانات</a><a href="reports.html">نتائج</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← كل الواجبات</a></div>
+<div class="examh"><h1>واجب الدرس الثاني: كشف باقي الأنيونات (من حمض الكبريتيك المركز إلى نهاية الأنيونات)</h1><p>الباب الثاني: التحليل الكيميائي · تدريبات الدرس الثاني</p><div class="pills"><span>67 سؤال</span><span>الدرس الثاني</span><span>تصحيح فوري</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">ابدأ الواجب</h2><p class="hint" id="reghint">اكتب بياناتك، اختر إجابة واحدة لكل سؤال، ثم اضغط «صحح إجاباتي» لتعرف درجتك والإجابة الصحيحة لكل سؤال.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">تسجيل الدخول / إنشاء حساب</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">ابدأ الواجب</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span>تمت <b id="prog">0</b> من 67</span><div class="pb"><i id="pfill"></i></div><span id="clock">تصحيح فوري</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">لسه فيه أسئلة بدون إجابة. تحب تسلّم برضه؟<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">أيوه، سلّم</button></div>
+<button id="go" class="btn big">صحح إجاباتي</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">نتيجتك</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>من 67</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">جارٍ إرسال نتيجتك للأستاذ…</div>
+<p class="muted">تحت كل سؤال: إجابتك، والإجابة الصحيحة.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">إعادة المحاولة</button>
+</div>
+</div>
+<h2 style="font-size:22px;margin:34px 0 0">أسئلة مقالية</h2>
+<p class="muted">هذه الأسئلة لا تُصحَّح آليًا. اكتب إجابتك في الكراسة ثم قارنها بالإجابة النموذجية.</p><div class="essay"><h3>سؤال 1</h3><div dir="auto" style="font-size:17px;line-height:1.9">كيف تميز عمليًا — بدون معادلات — بين كل من: أ- فوسفات الباريوم وكبريتات الباريوم. ب- يوديد الفضة وفوسفات الفضة</div><div class="mdl" dir="auto">أ- أضيف قطرات من حمض الهيدروكلوريك المخفف إلى كل راسب: فوسفات الباريوم يذوب في الحمض ويختفي الراسب، أما كبريتات الباريوم فلا تذوب. ب- أضيف محلول النشادر المركز: فوسفات الفضة يذوب في النشادر، أما يوديد الفضة فلا يذوب.</div><button>اعرض الإجابة النموذجية</button></div><div class="essay"><h3>سؤال 2</h3><div dir="auto" style="font-size:17px;line-height:1.9">اكتب اسم الشق الحامضي للملح والصيغة الكيميائية للراسب: (أ) تفاعل محلول الملح مع نترات الفضة وتكون راسب أصفر لا يذوب في محلول النشادر. (ب) تفاعل محلول الملح مع نترات الفضة وتكون راسب أبيض مصفر يذوب ببطء في محلول النشادر</div><div class="mdl" dir="auto">(أ) الشق الحامضي: اليوديد I- ، وصيغة الراسب: AgI. (ب) الشق الحامضي: البروميد Br- ، وصيغة الراسب: AgBr.</div><button>اعرض الإجابة النموذجية</button></div><div class="essay"><h3>سؤال 3</h3><div dir="auto" style="font-size:17px;line-height:1.9">اذكر استخدام واحد لكل من الكواشف التالية مع بيان الاستخدام: هيدروكسيد الأمونيوم NH4OH ، كلوريد الباريوم BaCl2</div><div class="mdl" dir="auto">هيدروكسيد الأمونيوم: التمييز بين رواسب الفضة، لأنه يذيب كلوريد الفضة وبروميد الفضة ولا يذيب يوديد الفضة. كلوريد الباريوم: الكشف عن أنيون الكبريتات، لأنه يعطي راسب أبيض من كبريتات الباريوم لا يذوب في الأحماض المخففة.</div><button>اعرض الإجابة النموذجية</button></div><div class="essay"><h3>سؤال 4</h3><div dir="auto" style="font-size:17px;line-height:1.9">وضح بالمعادلات الكيميائية: (أ) تفاعل حمض الكبريتيك المركز الساخن مع غاز يوديد الهيدروجين. (ب) تفاعل محلول كلوريد الباريوم مع محلول فوسفات الصوديوم</div><div class="mdl" dir="auto">(أ) 2HI + H2SO4(conc) → I2 + SO2 + 2H2O (أو 8HI + H2SO4 → 4I2 + H2S + 4H2O). (ب) 3BaCl2 + 2Na3PO4 → Ba3(PO4)2 ↓ + 6NaCl.</div><button>اعرض الإجابة النموذجية</button></div>
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">ذا بروفيسور · أحمد جمال · كيمياء الثانوية العامة</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "يتصاعد غاز له رائحة نفاذة عند تفاعل حمض الكبريتيك المركز الساخن مع كل ما يلي عدا", "o": ["الحديد", "ثيوكبريتات صوديوم", "كبريتيت صوديوم", "أكسيد حديد III"], "a": 4, "t": null}, {"q": "تتحول ......... لون ورقة النشا عند تعرضها إلى اللون البنفسجي", "o": ["I2(aq)", "Br2(aq)", "I2(v)", "Br2(v)"], "a": 3, "t": null}, {"q": "عند إضافة محلول نترات الباريوم إلى محلول ملح ...... فإنه يكون راسب أبيض يذوب في حمض الهيدروكلوريك المخفف", "o": ["كلوريد البوتاسيوم", "فوسفات الصوديوم", "كبريتات الصوديوم", "كبريتيت الصوديوم"], "a": 4, "t": null}, {"q": "عند إضافة خلات الرصاص إلى محلول ......... فإنه يتكون راسب أسود", "o": ["كبريتات الصوديوم", "نترات الصوديوم", "كبريتيد الصوديوم", "فوسفات الصوديوم"], "a": 3, "t": null}, {"q": "عند تفاعل محلول ملح .... مع محلول نترات الفضة يتكون راسب أصفر يذوب في محلول النشادر", "o": ["الكلوريد", "البروميد", "اليوديد", "الفوسفات"], "a": 2, "t": null}, {"q": "جميع هذه الأملاح لا تذوب في محلول الماء عدا .........", "o": ["يوديد الفضة", "كلوريد الباريوم", "فوسفات الفضة", "بروميد الفضة"], "a": 2, "t": null}, {"q": "عند إضافة محلول كلوريد الباريوم إلى محلول كبريتات الصوديوم، يتكون راسب .........", "o": ["أبيض", "أصفر", "أزرق", "بنفسجي"], "a": 1, "t": null}, {"q": "يتكون راسب أصفر لا يذوب في محلول هيدروكسيد الأمونيوم عند إضافة محلول نترات الفضة إلى محلول ملح", "o": ["الفوسفات", "البروميد", "اليوديد", "الكلوريد"], "a": 3, "t": null}, {"q": "عند إضافة نترات الفضة إلى محلول ملح ..... فإنه يكون راسب أبيض", "o": ["كلوريد البوتاسيوم", "فوسفات الصوديوم", "يوديد الصوديوم", "كبريتيد الصوديوم"], "a": 1, "t": null}, {"q": "كل ما يأتي لا يذوب في الماء عدا ........................ ؟", "o": ["كربونات الكالسيوم", "كلوريد الفضة", "بيكربونات الماغنسيوم", "كبريتات الباريوم"], "a": 3, "t": null}, {"q": "......................... يذوب في حمض النيتريك", "o": ["فوسفات الفضة", "يوديد الفضة", "بروميد الصوديوم", "كبريتات الباريوم"], "a": 1, "t": null}, {"q": "تفاعل حمض الكبريتيك المركز الساخن مع أحد أملاح أي مما يلي لا يكون راسب مع محلول الملح الناتج ؟", "o": ["CaCl2", "BaCl2", "MgCl2", "(CH3COO)2Pb"], "a": 3, "t": null}, {"q": "النسبة المئوية للراسب المتبقي بإضافة كمية وفيرة من محلول النشادر لراسبين لهما نفس الكتلة من كلوريد الفضة وفوسفات الفضة ...........", "o": ["25%", "0%", "75%", "50%"], "a": 2, "t": null}, {"q": "الأيون الذي يكون راسب أبيض مع أيونات الفضة", "o": ["الفوسفات", "البروميد", "البيكربونات", "الكلوريد"], "a": 4, "t": null}, {"q": "عند إضافة محلول كلوريد الباريوم إلى محلول ملح ..... فإنه يكون راسب أبيض", "o": ["كلوريد البوتاسيوم", "كلوريد الصوديوم", "كبريتات الصوديوم", "كبريتيت الصوديوم"], "a": 3, "t": null}, {"q": "يتصاعد بخار بنفسجي عند إضافة حمض الكبريتيك المركز إلى ملح ......................... الصوديوم", "o": ["نترات", "كلوريد", "بروميد", "يوديد"], "a": 4, "t": null}, {"q": "يمكن التفرقة بين حمض الفوسفوريك وحمض الهيدروكلوريك باستخدام كل ما يلي ما عدا ....", "o": ["نترات الصوديوم", "نترات الفضة", "كبريتيد البوتاسيوم", "كلوريد البوتاسيوم"], "a": 1, "t": null}, {"q": "عند إضافة حمض الكبريتيك المركز الساخن لملح بروميد الصوديوم", "o": ["يتصاعد غاز", "يتصاعد خليط غازي", "يتصاعد غاز ويتكون راسب", "لا يحدث تفاعل"], "a": 2, "t": null}, {"q": "عند إضافة محلول كلوريد الباريوم إلى محلول ملح ....... تكون راسب أبيض لا يذوب في الأحماض", "o": ["NO3-", "NO2-", "PO4---3", "SO4-2"], "a": 4, "t": null}, {"q": "الأيون الذى يكون راسب مع كل من أيونات الفضة وأيونات الباريوم هو .......", "o": ["الفوسفات", "النترات", "البيكربونات", "الكلوريد"], "a": 1, "t": null}, {"q": "عند إضافة خلات الرصاص إلى محلول ملح ..... فإنه يكون راسب أبيض", "o": ["نترات الصوديوم", "فوسفات الصوديوم", "كبريتات الصوديوم", "كبريتيد الصوديوم"], "a": 3, "t": null}, {"q": "يتصاعد غاز عديم اللون يكون سحب بيضاء مع ساق مبللة بمحلول النشادر عند إضافة حمض الكبريتيك المركز إلى ملح .......", "o": ["نترات", "كلوريد", "بروميد", "يوديد"], "a": 2, "t": null}, {"q": "يمكن استخدام غاز ..................... التقليل أثر الرائحة النفاذة لغاز كلوريد الهيدروجين", "o": ["SO2", "NH3", "CO2", "H2S"], "a": 2, "t": null}, {"q": "جميع هذه الأملاح تذوب في محلول النشادر المركز عدا .........", "o": ["يوديد الفضة", "كلوريد الفضة", "فوسفات الفضة", "بروميد الفضة"], "a": 1, "t": null}, {"q": "عند إضافة محلول كلوريد الباريوم إلى محلول ملح ....... تكون راسب أبيض يذوب في الأحماض", "o": ["NO3-", "NO2-", "PO4---3", "SO4-2"], "a": 3, "t": null}, {"q": "الأيون الذى يكون راسب أبيض مصفر مع أيونات الفضة", "o": ["الفوسفات", "البروميد", "البيكربونات", "الكلوريد"], "a": 2, "t": null}, {"q": "عند إضافة محلول نترات الفضة إلى محلول ملح ..... فإنه يكون راسب أبيض", "o": ["كلوريد البوتاسيوم", "فوسفات الصوديوم", "نترات الصوديوم", "كبريتيد الصوديوم"], "a": 1, "t": null}, {"q": "يتصاعد أبخرة برتقالية عند إضافة حمض الكبريتيك المركز إلى ملح ......................... الصوديوم", "o": ["نترات", "كلوريد", "بروميد", "يوديد"], "a": 1, "t": null}, {"q": "حمض X عند تسخينه مع ملح ......... تتكون أبخرة يمكن التعرف عليها باستخدام الغاز الناتج من تفاعل هابر بوش فإن.......", "o": ["نترات الصوديوم", "نترات الفضة", "كبريتيد البوتاسيوم", "كلوريد البوتاسيوم"], "a": 4, "t": null}, {"q": "الجدول التالي يوضح نتائج تجربتين أجريتا علي المركب (X): ما هو المركب (X)؟", "o": ["كلوريد الحديد (II)", "بروميد الميثيل", "كبريتات البوتاسيوم", "يوديد الصوديوم"], "a": 4, "t": {"h": ["التجربة", "الملاحظة"], "r": [["إضافة محلول نترات الفضة إلى محلول المركب (X) ثم إضافة محلول النشادر إلى الناتج", "تكون راسب لا يذوب في محلول النشادر"], ["تسخين المركب الصلب (X) مع حمض الكبريتيك المركز", "تصاعد أبخرة بنفسجية اللون"]]}}, {"q": "خليط من محلولي كلوريد الصوديوم ويوديد البوتاسيوم أضيف إليه قطرات من محلول نترات الفضة. ما أثر إضافة وفرة من محلول النشادر المركز إلى الخليط السابق ؟", "o": ["يتكون راسب أبيض مصفر", "يتكون راسب أبيض", "يتكون راسب أصفر", "لا يتكون راسب"], "a": 3, "t": null}, {"q": "يستخدم الحمض (X) ككاشف لأنيون الكبريتيد والحمض (Y) ككاشف لأنيون النترات. أي مما يأتي يستخدم في التمييز بين الحمض (X) والحمض (Y)؟", "o": ["KOH(aq)", "KBr(s)", "Na2CO3(s)", "H2O(l)"], "a": 2, "t": null}, {"q": "أي المحاليل الآتية يعطي راسب أبيض مع أيٍّ من Ba(NO3)2(aq) أو Pb(NO3)2(aq)", "o": ["كلوريد الصوديوم", "كبريتات الصوديوم", "نترات الصوديوم", "هيدروكسيد الصوديوم"], "a": 2, "t": null}, {"q": "كبريتات الباريوم مادة لا تذوب في الماء وتستخدم في (وجبة الباريوم) لتسمح بفحوصات أشعة X على الأمعاء، ويمكن تحضيرها بتفاعل ترسيب بين محلولين مائيين. ما هما المركبان الملحان لتحضير كبريتات الباريوم؟", "o": ["كربونات باريوم، وحمض كبريتيك", "كلوريد الباريوم، وكبريتات صوديوم", "فوسفات باريوم، وكبريتات بوتاسيوم", "نترات باريوم، وكبريتات كالسيوم"], "a": 2, "t": null}, {"q": "من المخطط التالي: (A)(aq) مع KI(aq) ← راسب أصفر (B)(s) ، و (A)(aq) مع Na2CO3(aq) ← (C)(s). أي مما يلي يعبر عن المحلول (A) وكل من الراسبين (B) ، (C) ؟", "o": ["①", "②", "③", "④"], "a": 2, "t": {"h": ["الاختيارات", "المحلول (A)", "الراسب (B)", "الراسب (C)"], "r": [["①", "CuSO4", "CuI2", "CuCO3"], ["②", "AgNO3", "AgI", "Ag2CO3"], ["③", "AgNO3", "KNO3", "Ag2CO3"], ["④", "Ca(NO3)2", "KNO3", "CaCO3"]]}}, {"q": "من خلال المخطط السابق اختر الإجابة الصحيحة عن X , Y , Z: NaNO3 --H2SO4(l) Δ/conc--> (X) + (Y) --BaCl2(s)--> Z(s) + NaCl", "o": ["①", "②", "③", "④"], "a": 2, "t": {"h": ["الاختيارات", "X", "Y", "Z"], "r": [["①", "ملح لحمض متوسط الثبات", "حمض ضعيف الثبات", "راسب أبيض يذوب في محلول النشادر"], ["②", "ملح لحمض ثابت", "حمض متوسط الثبات", "راسب أبيض لا يذوب في الأحماض المخففة"], ["③", "ملح لحمض ثابت", "حمض ثابت", "راسب أصفر لا يذوب في الأحماض المخففة"], ["④", "ملح لحمض متوسط الثبات", "حمض ضعيف الثبات", "راسب أبيض يذوب في الأحماض المخففة"]]}}, {"q": "أربعة غازات A , B , C , D: الغاز A عند ذوبانه في الماء ينتج محلول يذوب فيه أحد رواسب الفضة. الغاز B ينتج من إضافة حمض الهيدروكلوريك المخفف إلى الملح Na2S. الغاز C ينتج من أكسدة حمض الكبريتيك المركز الساخن لغاز HBr. الغاز D ينتج عند إضافة حمض الكبريتيك المركز الساخن إلى ملح KCl. ولتكوين سحب بيضاء يجب أن يتفاعل الغازين", "o": ["A , B", "A , D", "C , D", "B , C"], "a": 2, "t": null}, {"q": "أي من أزواج الأنيونات الآتية لا يمكن فصلها باستخدام محلول نترات الرصاص II:", "o": ["Cl- , NO3-", "Cl- , CO3-2", "SO4-2 , HCO3-", "S-2 , NO3-"], "a": 2, "t": null}, {"q": "محلول يحتوي على نوعين من الأنيونات تم تقسيمه إلى قسمين: أضيف إلى القسم الأول حمض HCl مخفف فتصاعد غاز يعكر ماء الجير الرائق، وأضيف إلى القسم الثاني محلول نترات الفضة فتكون راسب أصفر لا يذوب في النشادر المركز، ما الأنيونين الموجودين في المحلول .........", "o": ["SO4-2 / Cl-", "CO3-2 / I-", "PO4-3 / CO3-2", "SO4-2 / I-"], "a": 2, "t": null}, {"q": "من خلال التفاعل التالي: H2SO4(aq) + 2HBr(g) → X(r) + Y(v) + Z(g) أي مما يلي صحيح بالنسبة للمادة Z(g) .........", "o": ["تعطي راسب أسود مع محلول نترات الفضة", "تسبب اصفرار ورقة مبللة بالنشا", "تحمر ورقة مبللة بمحلول ثاني كرومات البوتاسيوم البرتقالية المحمضة بحمض الكبريتيك", "تسود ورقة مبللة بمحلول أسيتات الرصاص II"], "a": 3, "t": null}, {"q": "عند إضافة محلول نترات الفضة إلى محلول الملحين (A) ، (B) تكون راسب (X) في حالة محلول الملح (A) يذوب بسرعة في محلول النشادر المركز، وتكون راسب (Y) في حالة محلول الملح (B) يذوب ببطء في محلول النشادر المركز فإن الراسبين (X) ، (Y) هما .........", "o": ["X : AgBr , Y : AgI", "X : AgCl , Y : AgBr", "X : AgI , Y : BaSO4", "Y : AgCl , X : AgI"], "a": 2, "t": null}, {"q": "عند إضافة حمض ......... إلى محلول ملح ......... يتكون راسب أبيض", "o": ["الهيدروكلوريك / نترات الماغنسيوم", "النيتريك / نترات الماغنسيوم", "الكبريتيك / نترات الباريوم", "الكبريتيك / نترات الحديد II"], "a": 3, "t": null}, {"q": "أي من أزواج الكاتيونات الآتية لا يمكن فصلها باستخدام محلول كبريتات الصوديوم:", "o": ["Pb+2 , K+", "NH4+ , Ba+2", "Pb+2 , Fe+3", "Pb+2 , Ba+2"], "a": 4, "t": null}, {"q": "عند إضافة محلول من أسيتات الرصاص II على المادة A تكون راسب أسود وعند إضافة نفس المحلول على المادة B تكون راسب أبيض فأي من الآتي صحيح :", "o": ["A: H2S , B : PbSO4", "A: K2SO4 , B : H2S", "A : PbS , B : K2SO4", "A : H2S , B : K2SO4"], "a": 4, "t": null}, {"q": "عند إضافة محلول نترات الفضة على محلول XY فتكون راسب أبيض من AY سرعان ما يذوب عند إضافة محلول النشادر إليه فإن A , Y قد يكونا :", "o": ["A:Ag+ , Y:I-", "A:Br- , Y:Ag+", "A:Cl- , Y:Ag+", "A:Ag+ , Y:Cl-"], "a": 4, "t": null}, {"q": "عند إضافة محلول الأمونيا على المواد A,B,C,D كلا منها على حده فتم ملاحظة الآتي: تكون سحب بيضاء مع A وذاب كلا من C,D في المحلول ولم يذب B فأي من الآتي صحيح :", "o": ["الحالة الفيزيائية لـ A صلبة", "الحالة الفيزيائية لـ A غاز", "المادة B قد تكون فوسفات الفضة", "المادة C قد تكون يوديد الفضة"], "a": 2, "t": null}, {"q": "عند إضافة محلول من نترات الفضة إلى المحاليل A , B كلا منها على حده فتم ملاحظة الآتي: تكون راسب مع A يذوب في محلول النشادر وتكون راسب مع B حيث له نفس لون الراسب المتكون مع A ولا يذوب في محلول النشادر فإن المحاليل A و B قد تكون :", "o": ["①", "②", "③", "④"], "a": 1, "t": {"h": ["الاختيارات", "A", "B"], "r": [["①", "KBr(aq)", "Na3PO4"], ["②", "KCl", "Na3PO4"], ["③", "Na3PO4", "KCl"], ["④", "KI", "Na3PO4"]]}}, {"q": "يمكن التفرقة بين الملح الصلب لكل من بروميد الصوديوم ويوديد الصوديوم باستخدام .........", "o": ["حمض الكبريتيك المركز الساخن", "محلول نترات الفضة", "ورقة مبللة بالنشا", "(أ) ، (ب) صحيحتان"], "a": 4, "t": null}, {"q": "الشكل الذي أمامك يوضح التغير الحادث في كتلة أحد رواسب الفضة، في أي منطقة تمت إضافة محلول النشادر إلى هذا الراسب ...... وما إسم الراسب المتكون ........", "o": ["A ، كلوريد فضة", "C ، كلوريد فضة", "A ، يوديد فضة", "B ، بروميد فضة"], "a": 2, "t": null}, {"q": "يمكن إزالة (فصل) أنيونات الكبريتات من محلول يحتوي على أنيون الكبريتات والكلوريد بإضافة محلول من", "o": ["Ba(NO3)2", "NaOH", "KOH", "BaSO4"], "a": 1, "t": null}, {"q": "يتفاعل أنيون الملح (X) مع حمض H2SO4 مكوناً الغاز (Y) والذي يتفاعل مع خليط من H2SO4 ، K2Cr2O7 مكونا محلول أخضر اللون. أي مما يلي يعبر عن كل من أنيون (X) ، والغاز (Y)؟", "o": ["SO2(g) , SO3-2(aq)", "HCl(g) , Cl-(aq)", "CO2(g) , CO3-2(aq)", "H2S(g) , S-2(aq)"], "a": 1, "t": null}, {"q": "عينة من مادة متبلة (A) لونها أخضر فاتح ينتج عن تسخينها بشدة مادة صلبة حمراء اللون (B) وغاز (C) عديم اللون يتأكسد بواسطة خامس أكسيد الفانديوم. أي مما يلي يعبر عن كل من A , B , C ؟", "o": ["①", "②", "③", "④"], "a": 2, "t": {"h": ["الاختيارات", "المادة (A)", "المادة (B)", "المادة (C)"], "r": [["①", "Fe2(SO4)3", "FeO", "SO2"], ["②", "FeSO4", "Fe2O3", "SO2"], ["③", "Fe2(SO4)3", "Fe2O3", "SO3"], ["④", "FeSO4", "FeO", "SO3"]]}}, {"q": "عند إذابة المركب (A) في حمض الهيدروكلوريك المخفف تصاعد الغاز (B) عديم اللون، وعند إذابة المركب (A) في الماء ثم إضافة نترات الفضة إليه تكون راسب أبيض (C). أي مما يلي يعبر عن كل من المركب (A) والغاز (B) وما أثر تسخين الراسب (C)؟", "o": ["①", "②", "③", "④"], "a": 4, "t": {"h": ["الاختيارات", "المركب (A)", "الغاز (B)", "أثر تسخين الراسب (C)"], "r": [["①", "Na2SO4", "SO3", "يتحول إلى اللون الأسود"], ["②", "Na2SO3", "SO2", "يزول الراسب"], ["③", "Na2S", "H2S", "يزول الراسب"], ["④", "Na2SO3", "SO2", "يتحول إلى اللون الأسود"]]}}, {"q": "عند إضافة محلول نترات الفضة إلى محلولي ملحين A , B تكون راسب أصفر مع كل منهما، هذا الراسب يذوب في محلول النشادر في الحالة A ولا يذوب في الحالة B فإن .........", "o": ["يمكن استخدام حمض الكبريتيك للتعرف على أنيون الملح A ومحلول كلوريد الباريوم للتعرف على كاتيون الملح A", "الحمض المشتق منه أنيون A أثبت من الحمض المشتق منه أنيون B", "الحمض المشتق منه أنيون B أثبت من الحمض المشتق منه أنيون A", "يستخدم حمض الكبريتيك المركز في الكشف عن أنيوني الملحين"], "a": 2, "t": null}, {"q": "تتكون سحب بيضاء عند تعريض ساق مبللة بمحلول النشادر للغاز المتصاعد من تفاعل حمض الكبريتيك المركز مع ملح، ما هذا الملح؟ يعطي محلوله مع محلول نترات الفضة راسب لونه .......", "o": ["أبيض مصفر يذوب ببطء في محلول النشادر المركز", "أبيض لا يذوب في محلول النشادر المركز", "أبيض يذوب في حمض HCl", "أبيض يذوب في محلول النشادر المركز"], "a": 4, "t": null}, {"q": "في التفاعل الآتي: NaX(aq) + AgNO3(aq) → AgX(s) + NaNO3(aq) أي من العبارات التالية يحتمل أن تعبر عن التفاعل الحادث تعبيراً صحيحا :", "o": ["الراسب الأبيض والأنيون كبريتيد", "الراسب أسود والأنيون كلوريد", "الراسب أصفر والأنيون كبريتيت", "الراسب أصفر والأنيون يوديد"], "a": 4, "t": null}, {"q": "من خلال التفاعلين التاليين: H2SO4(e) + 2HBr(g) → X(e) + Z(v) + Y(g) ، و H2SO4(e) + 2HI(g) → W(v) + Y(g) + X(e). ما هي المواد X(e) , Y(g) , Z(v) , W(v) ..........", "o": ["①", "②", "③", "④"], "a": 4, "t": {"h": ["الإجابة", "X(e)", "Y(g)", "Z(v)", "W(v)"], "r": [["①", "سائل عديم اللون", "غاز برتقالي أحمر", "أبخرة نفاذة الرائحة", "أبخرة نفاذة الرائحة"], ["②", "سائل عديم اللون", "غاز بنفسجي", "أبخرة نفاذة الرائحة", "أبخرة نفاذة الرائحة"], ["③", "مذيب قطبي", "غاز نفاذ الرائحة", "أبخرة بنفسجية", "أبخرة برتقالية حمراء"], ["④", "مذيب قطبي", "غاز نفاذ الرائحة", "أبخرة برتقالية حمراء", "أبخرة بنفسجية"]]}}, {"q": "سائل (X) عديم اللون أجريت عليه التجربتين التاليتين: التجربة (1): أضيف إليه قطعة من الماغنسيوم فتصاعد غاز يشتعل بفرقعة. التجربة (2): أضيف إليه قطرات من نترات الفضة فتكون راسب أبيض.", "o": ["هيدروكسيد الكالسيوم", "حمض الهيدروكلوريك", "كربونات الحديد (II)", "هيدروكسيد الخارصين"], "a": 2, "t": null}, {"q": "عند إضافة وفرة من حمض الكبريتيك المركز إلى ملحين A , B تصاعد 3 غازات مختلفة من الملح A ولم تتصاعد أية غازات من الملح B فإن A , B هما ........", "o": ["①", "②", "③", "④"], "a": 3, "t": {"h": ["الاختيار", "A", "B"], "r": [["①", "بروميد الصوديوم", "بيكربونات البوتاسيوم"], ["②", "يوديد البوتاسيوم", "كلوريد الصوديوم"], ["③", "يوديد الفضة", "كبريتات الكالسيوم"], ["④", "بروميد البوتاسيوم", "كربونات الكالسيوم"]]}}, {"q": "أي مما يلي لا يعبر عن خواص الغازات الناتجة من إمرار غاز بروميد الهيدروجين في حمض الكبريتيك المركز الساخن ؟", "o": ["تزيل لون ورقة مبللة بمحلول برمنجنات البوتاسيوم البنفسجية المحمضة", "تحول لون ورقة مبللة بمحلول النشا إلى اللون الأصفر", "تحمر لون ورقة مبللة بمحلول ثاني كرومات البوتاسيوم المحمضة", "تزداد كثافة الأبخرة البنية المحمراء بإضافة خراطة النحاس"], "a": 3, "t": null}, {"q": "في التفاعل الآتي عند تعرض ورقة مبللة بمحلول النشا لوحظ تحولها للون الأصفر: X2(g) + SO2(g) + 2H2O(l) ← H2SO4(l) + 2HX(g) أي من العبارات التالية صحيحة ؟", "o": ["X2 عبارة عن أبخرة البروم البنفسجية", "غاز SO2 هو المسئول عن إصفرار ورقة النشا", "X2 عبارة عن أبخرة اليود البرتقالية", "الغاز HX عديم اللون عند ذوبانه في الماء يعطي محلول يحمر ورقة عباد الشمس الزرقاء"], "a": 4, "t": null}, {"q": "عند إضافة حمض HCl المخفف إلي كل من الأملاح الصلبة A , B , C , D كل علي حدة تحدث المشاهدات الموضحة بالجدول التالي. أي مما يلي يعد صحيحا ؟", "o": ["(B) ملح كربونات، (C) ملح نيتريت، (A) ملح ثيوكبريتات", "(B) ملح كبريتيت، (C) ملح بيكربونات، (A) ملح كبريتات", "(B) ملح نترات، (C) ملح ثيوكبريتات، (A) ملح كبريتيد", "(B) ملح كربونات، (C) ملح كبريتيد، (A) ملح ثيوكبريتات"], "a": 4, "t": {"h": ["الملح", "المشاهدة"], "r": [["A", "يتصاعد غاز نفاذ الرائحة مع تكون راسب"], ["B", "يتصاعد غاز حامضي يعكر ماء الجير الرائق"], ["C", "يتصاعد غاز كريه الرائحة يسود ورقة مبللة بـ(CH3COO)2Pb"]]}}, {"q": "الجدول التالي يوضح نتائج إضافة محلول نترات الفضة إلى أربعة محاليل مختلفة لأنيونات تتبع مجموعة حمض الهيدروكلوريك المخفف. ادرسه ثم أجب: أي المحاليل يحتمل أن يكون كربونات .........", "o": ["المحلول A , B , D", "المحلول C , B", "المحلول A , D", "المحلول C , A"], "a": 2, "t": {"h": ["المحلول", "A", "B", "C", "D"], "r": [["إضافة AgNO3", "يتكون راسب", "يتكون راسب", "يتكون راسب", "لا يتكون راسب"]]}}, {"q": "من المخطط التالي: (A)(aq) --dil.HCl--> (B)(g) --Cr2O7-2/H+--> (C)(aq) محلول أخضر اللون. أي مما يلي يعبر عن كل من أنيون المحلول (A) والغاز (B) والصيغة الكيميائية للمحلول (C) والكاتيون الذي يمكنه ترسيب أنيون المحلول (C)؟", "o": ["①", "②", "③", "④"], "a": 4, "t": {"h": ["الاختيارات", "أنيون المحلول (A)", "الغاز (B)", "صيغة المحلول (C)", "الكاتيون الذي يرسّب الأنيون (C)"], "r": [["①", "الكبريتيت", "ثاني أكسيد الكبريت", "Cr2(SO4)3", "Mg+2"], ["②", "الكبريتيد", "كبريتيد الهيدروجين", "Cr2S3", "Ba+2"], ["③", "الكبريتيد", "كبريتيد الهيدروجين", "Cr2S3", "Mg+2"], ["④", "الكبريتيت", "ثاني أكسيد الكبريت", "Cr2(SO4)3", "Ba+2"]]}}, {"q": "يمكن التمييز بين محلول نترات الفضة ومحلول كربونات الأمونيوم باستخدام :", "o": ["NaBr", "CaCl2", "KNO3", "NH4NO3"], "a": 1, "t": null}, {"q": "لديك محاليل المركبات التالية: 1- كلوريد الحديد III ، 2- فوسفات الصوديوم ، 3- بيكربونات الماغنسيوم ، 4- كبريتيد الأمونيوم. أي منها يكون راسب عند إضافة وفرة من محلول نترات الفضة إليه :", "o": ["1 , 2 , 3", "1 , 3 , 4", "2 , 3 , 4", "1 , 2 , 4"], "a": 4, "t": null}, {"q": "ثلاث أحماض A , B , C: الحمض A يكون راسب أبيض مع محلول BaCl2 ، والحمض B يكون راسب أبيض مع محلول AgNO3 ، والحمض C يتفكك بالتسخين مكوناً غاز بني محمر. فتكون الأحماض الثلاثة هي :", "o": ["A=HCl - B=H2SO4 - C=HNO3", "A=HNO3 - B=HCl - C=H2SO4", "A=H2SO4 - B=HCl - C=HNO3", "A=HCl - B=HNO3 - C=H2SO4"], "a": 3, "t": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "الباب الثاني - الدرس الثاني", TOTAL = 67;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='سجّل دخولك الأول';
+      rh.textContent='نتيجتك بتتسجل على حسابك، وتقدر ترجع تشوفها في أي وقت.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='جاهز يا '+uname+'؟';
+    rh.textContent=LESSON+' — نتيجتك هتتسجل على حسابك.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['أ','ب','ج','د'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'تصحيح فوري';
+    var m=Math.floor(left/60),s=left%60;
+    return 'الوقت المتبقي '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='لسه فيه '+(TOTAL-answered)+' سؤال بدون إجابة. تحب تسلّم برضه؟';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(j===correct)b.classList.add('right');
+        if(picked[i]===j&&j!==correct)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='لم تُجب — الإجابة الصحيحة: '+LET[correct];box.classList.add('no');lines.push((i+1)+')—')}
+      else if(picked[i]===correct){score++;ans.textContent='✔ إجابتك صحيحة ('+LET[correct]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[correct]+'✓')}
+      else{ans.textContent='✘ إجابتك: '+LET[picked[i]]+' — الصحيحة: '+LET[correct];box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+LET[correct]+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='نتيجتك يا '+st.name;
+    var m=pct>=90?'ممتاز!':pct>=75?'جيد جدًا، راجع الأخطاء البسيطة.':pct>=50?'محتاج مراجعة للدرس تاني.':'راجع الدرس تاني وحاول مرة أخرى.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' سؤال بدون إجابة · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'امتحان حصة':'واجب')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'رقم التسليم':uid,
+      from_name:'منصة ذا بروفيسور',
+      'اسم الطالب':st.name,'اسم المستخدم':st.name,'الدرس':LESSON,
+      'النوع':KIND==='quiz'?'امتحان حصة':'واجب',
+      'الدرجة':score+' من '+TOTAL,'النسبة':pct+'%','الأسئلة المُجابة':(TOTAL-blank)+' من '+TOTAL,
+      'الإجابات':lines.join(' '),'وقت التسليم':new Date().toLocaleString('ar-EG')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='جارٍ إرسال نتيجتك للأستاذ…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ تم إرسال نتيجتك للأستاذ على الإيميل.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>لم نتأكد من وصول النتيجة للأستاذ.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">إعادة إرسال النتيجة</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('السلام عليكم أ. أحمد، أنا '+st.name+'. نتيجتي في '+LESSON+': '+score+' من '+TOTAL+'.')+'">أو ابعت النتيجة واتساب</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='جارٍ الإرسال…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'إخفاء الإجابة النموذجية':'اعرض الإجابة النموذجية'})
+  });
+})();
+</script>
+</body></html>
