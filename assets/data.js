@@ -17,8 +17,16 @@ window.PROF = {
     // due: YYYY-MM-DD
     { track: "ar", chapter: "1", title: "الدرس الأول: الأهمية الاقتصادية لعناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "69 سؤال اختيار من متعدد + 5 أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l1.html" },
     { track: "ar", chapter: "1", title: "الدرس الأول: واجب استرشادي وأسئلة سنوات سابقة (الأهمية الاقتصادية والسبائك)", level: "ثانوية عامة", due: "", note: "12 سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة، كلها عن الأهمية الاقتصادية واستخدامات الفلزات والسبائك. تصحيح فوري.", link: "hw-ch1-l1-guide.html" },
+    { track: "ar", chapter: "1", title: "الدرس الثاني: التوزيع الإلكتروني وأعداد تأكسد عناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "92 سؤال اختيار من متعدد + 3 أسئلة مقالية. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l2.html" },
+    { track: "ar", chapter: "1", title: "الدرس الثالث: الخواص العامة لعناصر السلسلة الانتقالية الأولى", level: "ثانوية عامة", due: "", note: "65 سؤال اختيار من متعدد + سؤالان مقاليان. تصحيح فوري ودرجة في الآخر.", link: "hw-ch1-l3.html" },
+    { track: "ar", chapter: "1", title: "الدرس الثالث: واجب استرشادي وأسئلة سنوات سابقة (الخواص العامة)", level: "ثانوية عامة", due: "", note: "29 سؤال اختيار من متعدد + 8 أسئلة مقالية من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch1-l3-guide.html" },
+    { track: "ar", chapter: "1", title: "الدرس الرابع: واجب استرشادي وأسئلة سنوات سابقة (استخلاص الحديد والسبائك)", level: "ثانوية عامة", due: "", note: "37 سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch1-l4-guide.html" },
     { track: "lang", chapter: "1", title: "Lesson 1: The economic importance of the first transition series elements", level: "General Secondary", due: "", note: "69 multiple-choice questions + 5 essay questions. Instant marking and a final score.", link: "hw-ch1-l1-en.html" },
     { track: "lang", chapter: "1", title: "Lesson 1: Guided homework and past-paper questions (economic importance and alloys)", level: "General Secondary", due: "", note: "12 multiple-choice questions from the guided and past-paper bank, all on economic importance, uses of the metals and alloys. Instant marking.", link: "hw-ch1-l1-guide-en.html" },
+    { track: "lang", chapter: "1", title: "Lesson 2: Electronic configuration and oxidation numbers of the first transition series elements", level: "General Secondary", due: "", note: "92 multiple-choice questions + 3 essay questions. Instant marking and a final score.", link: "hw-ch1-l2-en.html" },
+    { track: "lang", chapter: "1", title: "Lesson 3: General properties of the first transition series elements", level: "General Secondary", due: "", note: "65 multiple-choice questions + 2 essay questions. Instant marking and a final score.", link: "hw-ch1-l3-en.html" },
+    { track: "lang", chapter: "1", title: "Lesson 3: Guided homework and past-paper questions (general properties)", level: "General Secondary", due: "", note: "29 multiple-choice questions + 8 essay questions from the guided and past-paper bank. Instant marking.", link: "hw-ch1-l3-guide-en.html" },
+    { track: "lang", chapter: "1", title: "Lesson 4: Guided homework and past-paper questions (iron extraction and alloys)", level: "General Secondary", due: "", note: "37 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch1-l4-guide-en.html" }
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
@@ -32,8 +40,12 @@ window.PROF = {
     // Every Arabic item has a matching English item (track "lang") in the same chapter. Add both when you add one.
     // track: "ar" or "lang". chapter: "1" to "5". url: "" shows "قريبًا" (no link yet).
     { track: "ar", chapter: "1", title: "امتحان حصة: الدرس الأول والتوزيع الإلكتروني", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch1-l1.html" },
+    { track: "ar", chapter: "1", title: "امتحان حصة: الدرس الثاني", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch1-l2.html" },
+    { track: "ar", chapter: "1", title: "امتحان حصة: الدرس الثالث", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch1-l3.html" },
     { track: "ar", chapter: "1", title: "امتحان العناصر الانتقالية", level: "ثانوية عامة", note: "٢٥ سؤال اختيار من متعدد.", url: "exam-ch1-ar.html" },
     { track: "lang", chapter: "1", title: "Class quiz: Lesson 1 and the electronic distribution", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch1-l1-en.html" },
+    { track: "lang", chapter: "1", title: "Class quiz: Lesson 2", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch1-l2-en.html" },
+    { track: "lang", chapter: "1", title: "Class quiz: Lesson 3", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch1-l3-en.html" },
     { track: "lang", chapter: "1", title: "Transition Elements Exam", level: "General Secondary", note: "25 multiple-choice questions.", url: "" }
   ],
   reports: [
