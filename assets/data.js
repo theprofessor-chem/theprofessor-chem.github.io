@@ -44,7 +44,11 @@ window.PROF = {
     { track: "ar", chapter: "2", title: "الدرس الثالث: بداية مجموعة الكاتيونات (حتى نهاية التحليل الكيفي)", level: "ثانوية عامة", due: "", note: "٩٨ سؤال اختيار من متعدد + سؤالان مقاليان. تصحيح فوري ودرجة في الآخر.", link: "hw-ch2-l3.html" },
     { track: "ar", chapter: "2", title: "الدرس الثالث: واجب استرشادي وأسئلة سنوات سابقة (مجموعة الكاتيونات)", level: "ثانوية عامة", due: "", note: "٤٨ سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch2-l3-guide.html" },
     { track: "lang", chapter: "2", title: "Lesson 3: The beginning of the cation group (up to the end of qualitative analysis)", level: "General Secondary", due: "", note: "98 multiple-choice questions + 2 essay questions. Instant marking and a final score.", link: "hw-ch2-l3-en.html" },
-    { track: "lang", chapter: "2", title: "Lesson 3: Guided homework and past-paper questions (the cation group)", level: "General Secondary", due: "", note: "48 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch2-l3-guide-en.html" }
+    { track: "lang", chapter: "2", title: "Lesson 3: Guided homework and past-paper questions (the cation group)", level: "General Secondary", due: "", note: "48 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch2-l3-guide-en.html" },
+    { track: "ar", chapter: "2", title: "الدرس الرابع: التحليل الكمي (المعايرة والصيغ الكيميائية)", level: "ثانوية عامة", due: "", note: "٧١ سؤال اختيار من متعدد + ٢٣ سؤالاً مقالياً. تصحيح فوري ودرجة في الآخر.", link: "hw-ch2-l4.html" },
+    { track: "ar", chapter: "2", title: "الدرس الرابع: واجب استرشادي وأسئلة سنوات سابقة (التحليل الكمي)", level: "ثانوية عامة", due: "", note: "٥٣ سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch2-l4-guide.html" },
+    { track: "lang", chapter: "2", title: "Lesson 4: Quantitative analysis (titration and chemical formulae)", level: "General Secondary", due: "", note: "71 multiple-choice questions + 23 essay questions. Instant marking and a final score.", link: "hw-ch2-l4-en.html" },
+    { track: "lang", chapter: "2", title: "Lesson 4: Guided homework and past-paper questions (quantitative analysis)", level: "General Secondary", due: "", note: "53 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch2-l4-guide-en.html" }
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
@@ -74,7 +78,9 @@ window.PROF = {
     { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الثاني (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l2.html" },
     { track: "lang", chapter: "2", title: "Class quiz: Lesson 2 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l2-en.html" },
     { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الثالث (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l3.html" },
-    { track: "lang", chapter: "2", title: "Class quiz: Lesson 3 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l3-en.html" }
+    { track: "lang", chapter: "2", title: "Class quiz: Lesson 3 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l3-en.html" },
+    { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الرابع (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l4.html" },
+    { track: "lang", chapter: "2", title: "Class quiz: Lesson 4 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l4-en.html" }
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
