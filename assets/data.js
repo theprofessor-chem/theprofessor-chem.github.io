@@ -56,7 +56,7 @@ window.PROF = {
     { track: "lang", chapter: "1", title: "Class quiz: Lesson 3", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch1-l3-en.html" },
     { track: "lang", chapter: "1", title: "Class quiz: Lesson 4", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch1-l4-en.html" },
     { track: "lang", chapter: "1", title: "Class quiz: Lesson 5", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch1-l5-en.html" },
-    { track: "lang", chapter: "1", title: "Transition Elements Exam", level: "General Secondary", note: "25 multiple-choice questions.", url: "" }
+    { track: "lang", chapter: "1", title: "Transition Elements Exam", level: "General Secondary", note: "25 multiple-choice questions.", url: "exam-ch1-en.html" }
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
