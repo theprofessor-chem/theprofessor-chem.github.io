@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>Class quiz: Lesson 1 and the electronic distribution | The Professor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>The Professor</span></a><nav><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="exams.html" class="on">Homework</a><a href="exams.html">Exams</a><a href="reports.html">Results</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="exams.html">← All exams</a></div>
+<div class="examh"><h1>Class quiz: Lesson 1 and the electronic distribution</h1><p>Chapter One · 20 multiple-choice questions · 10 from the exercises + 10 from the past-paper bank</p><div class="pills"><span>20 questions</span><span>Class quiz</span><span>Class quiz · timed and graded</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">Student account</h2><p class="hint" id="reghint">Sign in, then the 20-minute timer starts when you begin and your score appears at the end.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">Sign in / Create account</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">Start quiz</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span><b id="prog">0</b> of 20 done</span><div class="pb"><i id="pfill"></i></div><span id="clock">Time left 20:00</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">Some questions are still unanswered. Submit anyway?<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">Yes, submit</button></div>
+<button id="go" class="btn big">Submit the quiz</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">Your result</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>out of 20</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">Sending your result to the teacher…</div>
+<p class="muted">Under each question: your answer and the correct one.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">Try again</button>
+</div>
+</div>
+
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">The Professor · Ahmed Gamal · Secondary Chemistry</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "Transition elements first appear in the periodic table ....................", "o": ["in the fourth period, starting from calcium", "when the (4f) sublevel begins to fill with electrons.", "when the (3d) sublevel begins to fill with electrons.", "when the (4d) sublevel begins to fill with electrons."], "a": 3, "t": null}, {"q": "The elements that come directly after strontium (Sr) in the same period show successive filling of the sublevel", "o": ["(6d)", "(5d)", "(4d)", "(3d)"], "a": 3, "t": null}, {"q": "Elements of the d-block lie between the two groups ....................", "o": ["(IIB , IIA)", "(IB , IIA)", "(IB , IIB)", "(IIIA , IIA)"], "a": 4, "t": null}, {"q": "Elements of group IIB have the outer electronic configuration ....................", "o": ["(ns²) , (n − 1)d²", "(ns²) , (n − 1)d¹⁰", "(n)s¹ , (n − 1)d¹", "(n)s¹ , (n − 1)d¹⁰"], "a": 2, "t": null}, {"q": "The group of elements whose electronic configuration ends with (ns¹ , (n − 1)d¹⁰) ....................", "o": ["are the elements of the first column of the d-block", "number ten elements", "lie in group IB", "all lie in the fourth period"], "a": 3, "t": null}, {"q": "The element whose configuration is (4f¹⁴ , 5d³ , 6s²) belongs to", "o": ["the first transition series.", "the third transition series.", "the lanthanides.", "the actinides."], "a": 2, "t": null}, {"q": "The electronic configuration of element ₈₀Hg ends with :", "o": ["6S² , 5d¹⁰", "4S² , 3d¹⁰", "5S² , 4d¹⁰", "6S¹ , 5d¹⁰"], "a": 1, "t": null}, {"q": "An element whose electrons are distributed over 4 principal energy levels, where the last principal level contains the same number of electrons as the first principal level; this element lies in .........", "o": ["the second period and group 2B", "the fourth period and group 2A or 2", "the second period and group 1B", "the fourth period and group 2A or 2B"], "a": 4, "t": null}, {"q": "All the following properties characterise chromium except ...........", "o": ["the highest degree of chemical activity", "it forms with nickel an alloy characterised by resistance to corrosion", "it has radioactive isotopes that emit gamma particles", "it rusts with a desirable rust"], "a": 3, "t": null}, {"q": "The elements ......... are used, in order, in making heating coils and magnets, aircraft, and plating of metals", "o": ["nickel - iron - titanium - copper", "chromium - iron - scandium - copper", "nickel - cobalt - manganese - zinc", "chromium - cobalt - titanium - zinc"], "a": 4, "t": null}, {"q": "If X , Y , Z , L represent four transition elements whose oxides are X₂O₅ , Y₂O₃ , ZO₂ , L₂O, the correct order of their oxidation numbers in these oxides is ...........", "o": ["Y < L < Z < X", "L < Y < Z < X", "L < Y < X < Z", "L < Z < Y < X"], "a": 2, "t": null}, {"q": "Three successive elements Z-Y-X lie in the first transition series; element X is used in making rechargeable batteries. Which of the following expresses the electronic structure of those elements in the oxides ZO-Y₂O₃-XO₂ ?", "o": ["XO₂: 3d⁶ | Y₂O₃: 3d⁶ | ZO: 3d⁶", "XO₂: 3d⁸ | Y₂O₃: 3d⁶ | ZO: 3d⁸", "XO₂: 3d⁶ | Y₂O₃: 3d⁸ | ZO: 3d⁶", "XO₂: 3d⁸ | Y₂O₃: 3d⁸ | ZO: 3d⁶"], "a": 1, "t": null}, {"q": "The transition element used in the hydrogenation of oils has an M³⁺ ion whose electronic configuration is .........", "o": ["[₁₈Ar] 3d⁷", "[₁₈Ar] 3d⁸", "[₁₈Ar] 4s² , 3d⁷", "[₁₈Ar] 4s² , 3d⁸"], "a": 1, "t": null}, {"q": "A main transition element (X) is characterised by a single oxidation number. The chemical formula of the chloride of the element is .........", "o": ["XCl", "XCl₂", "XCl₃", "XCl₄"], "a": 3, "t": null}, {"q": "Element (X) is one of the first transition series; the electronic configuration of one of its ions is [₁₈Ar] 3d², so the element is .........", "o": ["Zn", "V", "Sc", "Fe"], "a": 2, "t": null}, {"q": "A transition element X lies in the fourth period and has its highest oxidation state; it can form all the following compounds except", "o": ["XCl", "XCl₂", "XCl₃", "XCl₄"], "a": 1, "t": null}, {"q": "Two successive elements (X , Y) of the first transition series each have their last sublevel (3d) half-filled; the two elements are :-", "o": ["X copper , Y zinc", "X manganese , Y iron", "X chromium , Y manganese", "X vanadium , Y chromium"], "a": 3, "t": {"h": ["Choices", "①", "②", "③", "④"], "r": [["Element X", "copper", "manganese", "chromium", "vanadium"], ["Element Y", "zinc", "iron", "manganese", "chromium"]]}}, {"q": "The ratio between the number of unpaired electrons in element (A), which is used as a catalyst in the manufacture of ammonia, and that in element (B), which is used as a catalyst in the hydrogenation of oils, equals", "o": ["A = 2 , B = 1", "A = 1 , B = 2", "A = 3 , B = 1", "A = 1 , B = 3"], "a": 1, "t": {"h": ["Choices", "①", "②", "③", "④"], "r": [["Element A", "2", "1", "3", "1"], ["Element B", "1", "2", "1", "3"]]}}, {"q": "Element X is one of the first transition series and is difficult to reduce from X³⁺ to X²⁺ under ordinary conditions; element (X) is ...........", "o": ["Fe", "Mn", "Cr", "Co"], "a": 3, "t": {"h": ["①", "②", "③", "④"], "r": [["Fe", "Mn", "Cr", "Co"]]}}, {"q": "Which of the following elements has the largest first ionisation potential ?", "o": ["Ti → Ti⁺", "Sc → Sc⁺", "V → V⁺", "Ni → Ni⁺"], "a": 4, "t": null}];
+var KIND = "quiz", MINUTES = 20, LESSON = "Chapter One - Class quiz (Lesson One)", TOTAL = 20;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='Sign in first';
+      rh.textContent='Your result is saved to your account, and you can come back to it any time.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='Ready, '+uname+'?';
+    rh.textContent=LESSON+' — your result is saved to your account.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['A','B','C','D'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'Instant marking';
+    var m=Math.floor(left/60),s=left%60;
+    return 'Time left '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='Still '+(TOTAL-answered)+' question(s) unanswered. Submit anyway?';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(j===correct)b.classList.add('right');
+        if(picked[i]===j&&j!==correct)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='Not answered — correct answer: '+LET[correct];box.classList.add('no');lines.push((i+1)+')—')}
+      else if(picked[i]===correct){score++;ans.textContent='✔ Correct ('+LET[correct]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[correct]+'✓')}
+      else{ans.textContent='✘ Your answer: '+LET[picked[i]]+' — correct: '+LET[correct];box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+LET[correct]+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='Your result, '+st.name;
+    var m=pct>=90?'Excellent!':pct>=75?'Very good. Review the small mistakes.':pct>=50?'You need to revise this lesson again.':'Revise the lesson and try again.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' unanswered · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'Class quiz':'Homework')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'Submission ID':uid,
+      from_name:'The Professor platform',
+      'Student name':st.name,'Username':st.name,'Lesson':LESSON,
+      'Type':KIND==='quiz'?'Class quiz':'Homework',
+      'Score':score+' of '+TOTAL,'Percentage':pct+'%','Answered':(TOTAL-blank)+' of '+TOTAL,
+      'Answers':lines.join(' '),'Submitted at':new Date().toLocaleString('en-GB')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='Sending your result to the teacher…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ Your result was sent to the teacher by email.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>We could not confirm that your result reached the teacher.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">Resend the result</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('Hello Mr. Ahmed, I am '+st.name+'. My result in '+LESSON+': '+score+' of '+TOTAL+'.')+'">Or send the result on WhatsApp</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='Sending…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'Hide the model answer':'Show the model answer'})
+  });
+})();
+</script>
+</body></html>
