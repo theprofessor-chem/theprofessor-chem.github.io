@@ -43,7 +43,10 @@ tr:hover td{background:#faf8f3}
   #cards{display:block}
   .bar select{flex:1}
 }
-</style></head><body>
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/gate.js?v=1"></script>
+</head><body>
 <header><span class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg>لوحة الأستاذ</span><a href="homework.html">← الموقع</a></header>
 <main>
   <div class="card">
@@ -63,10 +66,9 @@ tr:hover td{background:#faf8f3}
     <div id="cards"></div>
   </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
-var sb=window.supabase.createClient(SB_URL,SB_KEY),ROWS=[];
+var sb=(window.PB||window.supabase.createClient(SB_URL,SB_KEY)),ROWS=[];
 function msg(k,t){var m=document.getElementById('msg');m.className='msg '+k;m.textContent=t}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function load(){

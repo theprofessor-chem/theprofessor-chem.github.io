@@ -1,97 +1,190 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14263b"><title>دخول الطلاب | ذا بروفيسور</title>
+<meta name="theme-color" content="#ffffff"><title>الدخول | ذا بروفيسور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 <style>
-:root{--ink:#14263b;--gold:#c08a2b;--teal:#12756a;--bg:#f6f3ec;--line:#e3ddd0;--muted:#6b7280}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
-header{background:var(--ink);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-header .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px}
-header .brand svg{width:32px;height:32px}
-header a.back{color:#fff;text-decoration:none;font-weight:600;opacity:.85;font-size:15px}
-.hero{background:linear-gradient(160deg,var(--ink),#1d4a5c 65%,var(--teal));color:#fff;padding:26px 18px 54px;text-align:center}
-.hero h1{margin:0;font-size:24px;line-height:1.4}
-.hero p{margin:8px 0 0;color:#dbe6ee;font-size:15px;line-height:1.7}
-main{max-width:520px;margin:-36px auto 0;padding:0 16px 30px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 10px 30px rgba(20,38,59,.10)}
-label{display:block;font-size:14px;margin:14px 0 6px;color:#33415c;font-weight:600}
-input{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;font-size:17px;background:#fbfaf7}
-input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
-.row{display:flex;gap:10px;margin-top:20px}
-button{flex:1;padding:15px;border:0;border-radius:14px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
-.primary{background:var(--teal);color:#fff}
-.ghost{background:#eef2f1;color:var(--ink)}
-button:disabled{opacity:.6;cursor:default}
-.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.6;display:none}
+body{background:
+  radial-gradient(720px 340px at 88% -18%, #d9eef3 0%, rgba(217,238,243,0) 62%),
+  radial-gradient(560px 300px at 4% -10%, #e9f3ec 0%, rgba(233,243,236,0) 58%),
+  #f6f8fa}
+main.auth{max-width:460px;margin:0 auto;padding:26px 18px 40px}
+.auth-h{text-align:center;margin:10px 0 18px}
+.auth-h .tag{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.auth-h .tag i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:block}
+.auth-h h1{margin:14px 0 6px;font-size:26px;line-height:1.35;font-weight:800;letter-spacing:-.4px}
+.auth-h p{margin:0;color:var(--muted);font-size:15px;line-height:1.85}
+.acard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 18px;box-shadow:0 1px 2px rgba(18,35,46,.04),0 18px 40px -30px rgba(18,35,46,.5)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f4f6;border:1px solid var(--line-2);border-radius:14px;padding:5px;margin:0 0 18px}
+.tabs button{border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);padding:10px 6px;border-radius:10px;cursor:pointer;line-height:1.5}
+.tabs button.on{background:#fff;color:var(--teal2);box-shadow:0 1px 2px rgba(18,35,46,.08)}
+.fld{margin:0 0 14px}
+.fld label{display:block;font-size:14px;font-weight:700;color:#33415c;margin:0 0 6px}
+.fld input{width:100%;font-family:inherit;font-size:17px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;color:var(--ink);line-height:1.5}
+.fld input:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal);background:#fff}
+.fld .hint{margin:6px 0 0;font-size:12.5px;color:var(--muted-2);line-height:1.7}
+.submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;background:var(--teal);color:#fff;font-family:inherit;font-size:17px;font-weight:800;padding:14px;cursor:pointer;margin-top:4px}
+.submit:hover{background:var(--teal2)}
+.submit:disabled{opacity:.65;cursor:default}
+.msg{display:none;margin:14px 0 0;padding:11px 14px;border-radius:12px;font-size:14.5px;line-height:1.75}
 .msg.ok{display:block;background:#e9f5f1;border:1px solid #b9ded3;color:#0f5c50}
 .msg.err{display:block;background:#fbeae7;border:1px solid #e5a9a2;color:#8d3b2e}
-.who{margin-top:16px;padding:16px;border-radius:14px;background:#f7f4ec;border:1px solid var(--line);font-size:16px;line-height:2;display:none}
-.who b{color:var(--teal)}
-.who .links a{color:var(--teal);font-weight:700;margin-inline-end:10px}
-footer{text-align:center;color:var(--muted);font-size:13px;margin:22px 0 0}
-@media(max-width:420px){.row{flex-direction:column}button{width:100%}}
+.who{display:none;margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f7fafb;font-size:15px;line-height:2}
+.who b{color:var(--teal2)}
+.who .badge{background:var(--gold-soft);color:#7a5410;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700}
+.who .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.who .acts .btn{padding:9px 18px;font-size:15px}
+.alt{margin:16px 0 0;text-align:center;font-size:13.5px;color:var(--muted-2);line-height:1.9}
+.note{margin:18px 0 0;padding:13px 15px;border:1px dashed var(--line);border-radius:14px;background:#fff;color:var(--muted);font-size:13.5px;line-height:1.85}
+.note b{color:var(--ink)}
+@media(min-width:760px){main.auth{padding:40px 18px 60px}.auth-h h1{font-size:30px}.acard{padding:26px 24px}}
 </style></head><body>
-<header><span class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg>ذا بروفيسور</span><a class="back" href="homework.html">← الواجبات</a></header>
-<div class="hero"><h1>حسابك في ذا بروفيسور</h1><p>اسم مستخدم وكلمة سر مرة واحدة، وكل نتيجة بتتسجل على حسابك وترجع تشوفها في أي وقت.</p></div>
-<main>
-  <div class="card">
-    <label for="u">اسم المستخدم</label>
-    <input id="u" autocomplete="username" placeholder="مثال: ahmed2010">
-    <label for="p">كلمة السر</label>
-    <input id="p" type="password" autocomplete="current-password" placeholder="٦ حروف على الأقل">
-    <div class="row">
-      <button id="in" class="primary">تسجيل الدخول</button>
-      <button id="up" class="ghost">إنشاء حساب</button>
-    </div>
-    <div id="msg" class="msg"></div>
-    <div id="who" class="who"></div>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#16232e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#16232e" stroke-width="2.6" stroke-linecap="round"/></svg><span class="tx"><span>ذا بروفيسور</span><span class="mark-sub">كيمياء الثانوية العامة</span></span></a></div></header>
+
+<main class="auth">
+  <div class="auth-h">
+    <span class="tag"><i></i>دخول الطلاب</span>
+    <h1>ادخل على حسابك</h1>
+    <p>المنصة للطلاب المسجلين. اسم مستخدم وكلمة سر، وكل نتيجة وواجب بيتسجل على حسابك.</p>
   </div>
-  <footer>ذا بروفيسور · أحمد جمال · كيمياء الثانوية العامة</footer>
+
+  <div class="acard">
+    <div class="who" id="who"></div>
+
+    <div class="tabs" id="tabs">
+      <button type="button" id="tabin" class="on">تسجيل الدخول</button>
+      <button type="button" id="tabup">حساب جديد</button>
+    </div>
+
+    <div class="fld">
+      <label for="u">اسم المستخدم</label>
+      <input id="u" autocomplete="username" inputmode="latin" dir="ltr" placeholder="ahmed2010">
+      <p class="hint" id="uhint">حروف إنجليزي وأرقام، من غير مسافات.</p>
+    </div>
+    <div class="fld">
+      <label for="p">كلمة السر</label>
+      <input id="p" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••">
+      <p class="hint" id="phint">٦ حروف أو أرقام على الأقل.</p>
+    </div>
+
+    <button type="button" class="submit" id="go">دخول</button>
+    <div class="msg" id="msg"></div>
+
+    <p class="alt" id="alt">معندكش حساب؟ اضغط «حساب جديد» فوق واعمله في ثانية.</p>
+  </div>
+
+  <div class="note"><b>ليه الحساب؟</b> عشان نتايجك وواجباتك تتحفظ باسمك، وتقدر ترجع تشوفها من أي موبايل في أي وقت.</div>
 </main>
+
+<footer><div class="wrap"><span class="fbrand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#16232e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#16232e" stroke-width="2.6" stroke-linecap="round"/></svg>ذا بروفيسور · أحمد جمال</span><span>كيمياء الثانوية العامة · جميع الحقوق محفوظة</span></div></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var DOMAIN="@students.theprofessor.local";
-function show(kind,text){var m=document.getElementById('msg');m.className='msg '+kind;m.textContent=text}
-function raw(u){return (u||'').trim().replace(/\s+/g,'')}
-function mail(u){return raw(u).toLowerCase()+DOMAIN}
-function busy(b){document.getElementById('in').disabled=b;document.getElementById('up').disabled=b}
-function render(session){
-  var who=document.getElementById('who');
-  if(!session){who.style.display='none';who.innerHTML='';return}
-  var meta=(session.user.user_metadata&&session.user.user_metadata.username)||session.user.email.split('@')[0];
-  who.style.display='block';
-  who.innerHTML='أنت داخل باسم <b>'+meta+'</b><br><span class="links"><a href="homework.html">روح للواجبات</a><a href="#" id="out">خروج</a></span>';
-  document.getElementById('out').onclick=function(e){e.preventDefault();sb.auth.signOut().then(function(){show('ok','تم الخروج.');render(null)})};
-  sb.from('profiles').select('username,role').eq('id',session.user.id).single().then(function(r){
-    if(!r||!r.data)return;
-    var name=r.data.username||meta, admin=r.data.role==='admin';
-    who.innerHTML='أنت داخل باسم <b>'+name+'</b>'+(admin?' <span style="background:#f6ead0;color:#7a5410;border-radius:99px;padding:1px 10px;font-size:13px">أستاذ</span>':'')
-      +'<br><span class="links"><a href="homework.html">روح للواجبات</a>'+(admin?'<a href="admin.html">لوحة الأستاذ</a>':'')+'<a href="#" id="out">خروج</a></span>';
-    document.getElementById('out').onclick=function(e){e.preventDefault();sb.auth.signOut().then(function(){show('ok','تم الخروج.');render(null)})};
+var HOME="home.html", mode="in", busy=false;
+
+function q(id){return document.getElementById(id)}
+function safeNext(v){
+  if(!v) return "";
+  try{ v=decodeURIComponent(v) }catch(e){}
+  if(!/^[a-z0-9._-]+\.html(\?[^#]*)?(#.*)?$/i.test(v)) return "";
+  if(/^auth\.html/i.test(v)) return "";
+  return v;
+}
+var NEXT = safeNext(new URLSearchParams(location.search).get("next"));
+
+function show(kind,text){var m=q("msg"); m.className="msg "+(kind||""); m.textContent=text||""}
+function setBusy(b){busy=b; q("go").disabled=b; q("tabin").disabled=b; q("tabup").disabled=b; q("go").textContent=b?(mode==="in"?"بندخّلك…":"بنعمل الحساب…"):(mode==="in"?"دخول":"إنشاء الحساب")}
+function clean(u){return (u||"").replace(/\s+/g,"")}
+function mail(u){return clean(u).toLowerCase()+DOMAIN}
+function arabicErr(e){
+  var m=((e&&(e.message||e.error_description||e.msg))||"").toLowerCase();
+  if(m.indexOf("invalid login credentials")>-1) return "اسم المستخدم أو كلمة السر غلط.";
+  if(m.indexOf("email not confirmed")>-1) return "الحساب محتاج تأكيد. كلّم الأستاذ.";
+  if(m.indexOf("already registered")>-1||m.indexOf("already been registered")>-1) return "الاسم ده محجوز. جرّب اسم تاني، أو ادخل بيه لو هو حسابك.";
+  if(m.indexOf("password should be at least")>-1) return "كلمة السر قصيرة، لازم ٦ حروف على الأقل.";
+  if(m.indexOf("rate limit")>-1||m.indexOf("too many")>-1) return "محاولات كتير في وقت قصير. استنى شوية وجرّب تاني.";
+  if(m.indexOf("unable to validate email")>-1||m.indexOf("invalid email")>-1) return "اسم المستخدم فيه حروف مش مسموحة. استخدم حروف إنجليزي وأرقام بس.";
+  if(m.indexOf("signups not allowed")>-1||m.indexOf("signup is disabled")>-1) return "فتح الحسابات الجديدة مقفول حاليًا. كلّم الأستاذ.";
+  if(m.indexOf("fetch")>-1||m.indexOf("network")>-1) return "مفيش اتصال. اتأكد من النت وجرّب تاني.";
+  return "حصلت مشكلة: "+((e&&e.message)||"حاول تاني.");
+}
+
+function setMode(m){
+  mode=m;
+  q("tabin").className = m==="in"?"on":"";
+  q("tabup").className = m==="up"?"on":"";
+  q("go").textContent = m==="in"?"دخول":"إنشاء الحساب";
+  q("p").setAttribute("autocomplete", m==="in"?"current-password":"new-password");
+  q("phint").textContent = m==="in"?"كلمة السر بتاعتك.":"٦ حروف أو أرقام على الأقل.";
+  q("alt").textContent = m==="in"?"معندكش حساب؟ اضغط «حساب جديد» فوق واعمله في ثانية.":"عندك حساب خلاص؟ اضغط «تسجيل الدخول» فوق.";
+  show("","");
+}
+
+function go(){
+  if(busy) return;
+  var u=clean(q("u").value), p=q("p").value;
+  if(!u){ show("err","اكتب اسم المستخدم الأول."); q("u").focus(); return }
+  if(mode==="up" && !/^[a-zA-Z0-9._]{3,20}$/.test(u)){ show("err","اسم المستخدم: حروف إنجليزي وأرقام (ونقطة أو شرطة سفلية)، من ٣ لـ ٢٠ حرف."); return }
+  if(!p){ show("err","اكتب كلمة السر."); q("p").focus(); return }
+  if(mode==="up" && p.length<6){ show("err","كلمة السر لازم ٦ حروف على الأقل."); return }
+
+  setBusy(true); show("ok", mode==="in"?"بندخّلك…":"بنعمل الحساب…");
+  var req = mode==="in"
+    ? sb.auth.signInWithPassword({email:mail(u),password:p})
+    : sb.auth.signUp({email:mail(u),password:p,options:{data:{username:clean(u)}}});
+
+  req.then(function(r){
+    setBusy(false);
+    if(r.error){ show("err", arabicErr(r.error)); return }
+    var s=r.data&&r.data.session;
+    if(mode==="up" && !s){
+      show("err","الحساب اتعمل، بس محتاج تأكيد من إعدادات المنصة. كلّم الأستاذ.");
+      return;
+    }
+    var name=(s&&s.user&&s.user.user_metadata&&s.user.user_metadata.username)||clean(u);
+    show("ok",(mode==="in"?"تم الدخول. ":"تم إنشاء الحساب. ")+"أهلاً "+name+" — بنوديك على المنصة…");
+    setTimeout(function(){ location.replace(NEXT||HOME) }, 500);
+  }, function(e){
+    setBusy(false); show("err", arabicErr(e));
   });
 }
-sb.auth.getSession().then(function(r){render(r.data.session)});
-document.getElementById('in').onclick=function(){
-  var u=raw(document.getElementById('u').value),p=document.getElementById('p').value;
-  if(!u||!p){show('err','اكتب اسم المستخدم وكلمة السر.');return}
-  busy(true);show('ok','بنحاول ندخّلك...');
-  sb.auth.signInWithPassword({email:mail(u),password:p}).then(function(r){
-    busy(false);
-    if(r.error){show('err','مش عارفين ندخّلك: '+r.error.message);return}
-    show('ok','تم الدخول.');render(r.data.session);
+
+function panel(session){
+  var u=session.user||{}, meta=u.user_metadata||{};
+  var name=meta.username||(u.email||"").split("@")[0];
+  q("tabs").style.display="none";
+  document.querySelectorAll(".fld").forEach(function(el){el.style.display="none"});
+  q("go").style.display="none";
+  q("alt").style.display="none";
+  var w=q("who");
+  w.style.display="block";
+  w.innerHTML='<div>أنت داخل باسم <b>'+name+'</b> <span class="badge" id="badge">طالب</span></div>'
+    +'<div class="acts"><a class="btn" href="'+(NEXT||HOME)+'">ادخل على المنصة</a><button type="button" class="btn ghost" id="out">خروج</button></div>';
+  q("out").onclick=function(){
+    this.disabled=true; this.textContent="بنخرج…";
+    sb.auth.signOut().then(function(){ location.replace("auth.html"); }, function(){ location.replace("auth.html"); });
+  };
+  sb.from("profiles").select("username,role").eq("id",u.id).single().then(function(r){
+    if(!r||!r.data) return;
+    if(r.data.username) w.querySelector("b").textContent=r.data.username;
+    if(r.data.role==="admin"){ var b=q("badge"); if(b){ b.textContent="أستاذ"; } }
   });
-};
-document.getElementById('up').onclick=function(){
-  var u=raw(document.getElementById('u').value),p=document.getElementById('p').value;
-  if(!u||p.length<6){show('err','اسم المستخدم مطلوب وكلمة السر ٦ حروف على الأقل.');return}
-  busy(true);show('ok','بنعمل الحساب...');
-  sb.auth.signUp({email:mail(u),password:p,options:{data:{username:u}}}).then(function(r){
-    busy(false);
-    if(r.error){show('err','مش عارفين نعمل الحساب: '+r.error.message);return}
-    if(!r.data.session){show('err','الحساب اتعمل بس محتاج تأكيد الإيميل من إعدادات المشروع.');return}
-    show('ok','تم إنشاء الحساب، أنت داخل دلوقتي.');render(r.data.session);
-  });
-};
+}
+
+sb.auth.getSession().then(function(r){
+  var s=r&&r.data&&r.data.session;
+  if(!s) return;
+  if(NEXT){ location.replace(NEXT); return; }
+  panel(s);
+});
+
+q("tabin").onclick=function(){ setMode("in") };
+q("tabup").onclick=function(){ setMode("up") };
+q("go").onclick=go;
+q("p").addEventListener("keydown",function(e){ if(e.key==="Enter") go() });
+q("u").addEventListener("keydown",function(e){ if(e.key==="Enter") q("p").focus() });
 </script></body></html>
