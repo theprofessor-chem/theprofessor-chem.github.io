@@ -62,6 +62,10 @@
       ".pb-pass .pb-cancel{background:#eef2f5;color:#24384a}",
       ".pb-pass .pb-pw-result{font-weight:700;margin:10px 0 0;color:#0a5f68}",
       ".pb-pass .pb-pw-result[data-error]{color:#a33226}",
+      ".pb-greet{background:#eef7f7;border-bottom:1px solid #dbe6ea;color:#0a5f68;font-size:15px;font-weight:700;line-height:1.6;padding:9px 0;text-align:center}",
+      ".pb-greet .wrap{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}",
+      ".pb-greet .who{color:#16232e;font-weight:800;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      "@media(min-width:760px){.pb-greet{text-align:start}.pb-greet .wrap{justify-content:flex-start}}",
       "@media(max-width:900px){.pb-user{padding:0;border:0;background:transparent}.pb-user .nm,.pb-user .av{display:none}}"
 
     ].join("\n");
@@ -110,6 +114,7 @@
       root.className = root.className.replace(/\bpb-check\b/, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
       window.PB_SESSION = session;
       addChip(session);
+      addGreeting(session);
       try { doc.dispatchEvent(new CustomEvent("pb-auth", {detail: session})); } catch(e) {}
     }
 
@@ -136,6 +141,28 @@
           catch(e){ pending[id](null); }
         }catch(e){ resolve(null); }
       });
+    }
+
+    function addGreeting(session){
+      var hdr = doc.querySelector("header.top") || doc.querySelector("header");
+      if(!hdr){
+        if(doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", function(){ addGreeting(session); });
+        return;
+      }
+      if(doc.querySelector(".pb-greet")) return;
+      var u = session.user || {}, meta = u.user_metadata || {};
+      var name = meta.username || (u.email || "").split("@")[0];
+      if(!name) return;
+      var en = root.lang === "en" || new URLSearchParams(location.search).get("t") === "lang";
+      var t = function(ar, eng){ return en ? eng : ar; };
+      var bar = doc.createElement("div");
+      bar.className = "pb-greet";
+      bar.setAttribute("role", "status");
+      bar.innerHTML = '<div class="wrap"><span class="hi">' + t("أهلاً يا", "Welcome,") + '</span>'
+        + '<bdi class="who">' + esc(name) + '</bdi></div>';
+      var anchor = hdr;
+      if(anchor.nextElementSibling && anchor.nextElementSibling.className.indexOf("trackbar") > -1) anchor = anchor.nextElementSibling;
+      anchor.parentNode.insertBefore(bar, anchor.nextSibling);
     }
 
     function addChip(session){
