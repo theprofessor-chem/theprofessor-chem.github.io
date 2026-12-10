@@ -72,7 +72,7 @@
       var tt=$('ch-title'),ss=$('ch-sec');
       if(tt)tt.textContent=ct(c);
       if(ss)ss.textContent=NAMES[s2];
-      document.title=ct(c)+' | '+NAMES[s2]+' | '+t('ذا بروفيسور','The Professor');
+      document.title=ct(c)+' | '+NAMES[s2]+' | '+'The Professor';
       var bk=$('ch-back');if(bk){bk.setAttribute('href',s2+'.html');bk.textContent=(L?'← All chapters':'← كل الأبواب')}
       var cr=$('ch-crumb');if(cr)cr.textContent=NAMES[s2];
       var list=items(s2,id);
@@ -99,7 +99,7 @@
 
   /* English branch: translate the shell */
   var DICT={
-    'ذا بروفيسور':'The Professor','ذا بروفيسور · أحمد جمال':'The Professor · Ahmed Gamal','أحمد جمال':'Ahmed Gamal',
+    'The Professor · أحمد جمال':'The Professor · Ahmed Gamal','أحمد جمال':'Ahmed Gamal',
     'كيمياء الثانوية العامة':'Secondary Chemistry','كيمياء · الثانوية العامة':'Chemistry · Secondary',
     'فيديوهات':'Videos','مذكرات':'Notes','واجبات':'Homework','امتحانات':'Exams','نتائج':'Results',
     'مذكرات وملخصات':'Notes & Summaries','نتائج وتقارير':'Results & Reports',
@@ -114,7 +114,7 @@
     'اختر مسارك لتبدأ.':'Choose your track to begin.',
     'ابدأ من هنا':'Start here','كل الأقسام':'All sections','الأقسام':'Sections',
     'شرح كيمياء الثانوية العامة بطريقة مرتبة وواضحة: فيديوهات ومذكرات وواجبات وامتحانات في مكان واحد.':'Secondary chemistry explained clearly and in order: videos, notes, homework and exams in one place.',
-    'ذا بروفيسور · أحمد جمال · كيمياء الثانوية العامة':'The Professor · Ahmed Gamal · Secondary Chemistry',
+    'The Professor · أحمد جمال · كيمياء الثانوية العامة':'The Professor · Ahmed Gamal · Secondary Chemistry',
     'أبواب':'Chapters','عناصر':'items','أقسام':'sections',
     'ابدأ من الامتحانات':'Start with the exams','الواجبات':'Homework','الرئيسية':'Home',
     'خمسة أقسام · خمسة أبواب':'Five sections · five chapters','نفس المحتوى · نفس الترتيب':'Same content · same order',
@@ -129,7 +129,6 @@
     while(n=w.nextNode())nodes.push(n);
     nodes.forEach(function(x){var k=x.nodeValue.trim();if(DICT[k])x.nodeValue=DICT[k]});
     Array.prototype.forEach.call(document.querySelectorAll('[data-en]'),function(el){el.textContent=el.getAttribute('data-en')});
-    document.title=document.title.replace(/ذا بروفيسور/g,'The Professor');
   }
 
   if(D.tracks[T]){
