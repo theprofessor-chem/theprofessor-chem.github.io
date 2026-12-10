@@ -203,3 +203,12 @@ footer .fbrand svg{width:24px;height:24px;border-radius:8px}
 .hero-art{position:absolute;inset-inline-end:0;top:0;bottom:0;width:48%;pointer-events:none;display:none}
 .hero-art svg{position:absolute;inset-inline-end:4%;top:50%;transform:translateY(-50%);width:min(360px,80%);height:auto;opacity:.85}
 @media(min-width:960px){.hero-art{display:block}}
+
+/* ---------- chooser cards ---------- */
+.card.lg{padding:20px;gap:16px}
+.card.lg .ic{width:52px;height:52px;border-radius:15px}
+.card.lg .ic svg{width:27px;height:27px}
+.card.lg h3{font-size:19px}
+.card.lg p{font-size:15px}
+.card.lg .cta-line{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--teal2);font-size:14px;font-weight:700}
+@media(min-width:760px){.card.lg{padding:26px;gap:18px}.card.lg .ic{width:58px;height:58px}.card.lg h3{font-size:21px}}
