@@ -49,6 +49,8 @@ window.PROF = {
     { track: "ar", chapter: "2", title: "الدرس الرابع: واجب استرشادي وأسئلة سنوات سابقة (التحليل الكمي)", level: "ثانوية عامة", due: "", note: "٥٣ سؤال اختيار من متعدد من الأسئلة الاسترشادية وسنوات سابقة. تصحيح فوري.", link: "hw-ch2-l4-guide.html" },
     { track: "lang", chapter: "2", title: "Lesson 4: Quantitative analysis (titration and chemical formulae)", level: "General Secondary", due: "", note: "30 multiple-choice questions + 23 essay questions. Instant marking and a final score.", link: "hw-ch2-l4-en.html" },
     { track: "lang", chapter: "2", title: "Lesson 4: Guided homework and past-paper questions (quantitative analysis)", level: "General Secondary", due: "", note: "53 multiple-choice questions from the guided and past-paper bank. Instant marking.", link: "hw-ch2-l4-guide-en.html" }
+    { track: "ar", chapter: "3", title: "الدرس الأول: الاتزان الكيميائي ومعدل التفاعل", level: "ثانوية عامة", due: "", note: "٣٠ سؤال اختيار من متعدد + ٣ أسئلة مقالية من تدريبات الدرس، مع الأشكال البيانية من الكتاب. تصحيح فوري ودرجة في الآخر.", link: "hw-ch3-l1.html" },
+    { track: "lang", chapter: "3", title: "Lesson 1: Chemical equilibrium and the rate of reaction", level: "General Secondary", due: "", note: "30 multiple-choice questions + 3 essay questions from the lesson exercises, with the book's figures. Instant marking and a final score.", link: "hw-ch3-l1-en.html" },
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
