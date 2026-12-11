@@ -84,7 +84,9 @@ window.PROF = {
     { track: "ar", chapter: "2", title: "امتحان حصة: الدرس الرابع (الباب الثاني)", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من التدريبات + ١٠ من الاسترشادي) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch2-l4.html" },
     { track: "lang", chapter: "2", title: "Class quiz: Lesson 4 (Chapter Two)", level: "General Secondary", note: "20 multiple-choice questions (10 from the exercises + 10 from the past papers) · 20 minutes · instant score.", url: "quiz-ch2-l4-en.html" },
     { track: "ar", chapter: "2", title: "امتحان شامل: الباب الثاني (التحليل الكيميائي)", level: "ثانوية عامة", note: "٤٥ سؤال اختيار من متعدد موزعة على دروس الباب الأربعة · ٤٥ دقيقة · درجة فورية.", url: "exam-ch2.html" },
-    { track: "lang", chapter: "2", title: "Comprehensive exam: Chapter Two (chemical analysis)", level: "General Secondary", note: "45 multiple-choice questions across the four lessons of the chapter · 45 minutes · instant score.", url: "exam-ch2-en.html" }
+    { track: "lang", chapter: "2", title: "Comprehensive exam: Chapter Two (chemical analysis)", level: "General Secondary", note: "45 multiple-choice questions across the four lessons of the chapter · 45 minutes · instant score.", url: "exam-ch2-en.html" },
+    { track: "ar", chapter: "3", title: "امتحان حصة: الدرس الأول - الاتزان الكيميائي ومعدل التفاعل", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد (١٠ من تدريبات الدرس + ١٠ من أسئلة الشاملين) · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch3-l1.html" },
+    { track: "lang", chapter: "3", title: "Class quiz: Lesson 1 - chemical equilibrium and the rate of reaction", level: "General Secondary", note: "20 multiple-choice questions (10 from the lesson exercises + 10 from the chapter exams) · 20 minutes · instant score.", url: "quiz-ch3-l1-en.html" }
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
