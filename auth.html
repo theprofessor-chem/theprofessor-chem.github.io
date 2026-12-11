@@ -38,6 +38,17 @@ main.auth{max-width:460px;margin:0 auto;padding:26px 18px 40px}
 .newbtn.ghost{border-color:var(--line);color:var(--muted);font-size:14.5px;padding:11px}
 .showp{display:inline-flex;align-items:center;gap:9px;margin:2px 0 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;line-height:1.6}
 .showp span{white-space:nowrap}
+.showp.remember{margin:2px 0 6px;color:var(--ink);font-weight:700}
+#rememberHint{margin:0 0 14px}
+.sug{margin:-4px 0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 10px 26px -14px rgba(18,35,46,.5);overflow:hidden}
+.sug[hidden]{display:none}
+.sug-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;font-family:inherit;text-align:start;padding:10px 12px;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.5}
+.sug-row + .sug-row{border-top:1px solid var(--line-2)}
+.sug-row:hover,.sug-row:focus-visible{background:#f2f9f9;outline:none}
+.sug-ic{width:30px;height:30px;border-radius:9px;background:#e7f4f5;color:#0a5f68;display:grid;place-items:center;flex:0 0 auto;font-weight:800;font-size:14px}
+.sug-tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.sug-tx small{color:var(--muted-2);letter-spacing:3px;font-size:13px}
+.sug-go{flex:0 0 auto;background:#e7f4f5;color:#0a5f68;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:800}
 .showp input{width:18px;height:18px;accent-color:var(--teal);flex:0 0 auto;margin:0}
 #signup{margin-top:18px;scroll-margin-top:14px}
 .who{display:none;margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f7fafb;font-size:15px;line-height:2}
@@ -75,6 +86,12 @@ main.auth{max-width:460px;margin:0 auto;padding:26px 18px 40px}
           <input id="p" name="password" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••">
           <p class="ferr" id="e-p" role="alert"></p>
         </div>
+        <div class="sug" id="sug" hidden>
+          <button type="button" class="sug-row" id="sugRowU"><span class="sug-ic" id="sugAv">؟</span><span class="sug-tx" id="sugU"></span><span class="sug-go">استخدم</span></button>
+          <button type="button" class="sug-row" id="sugRowP"><span class="sug-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="sug-tx"><small>••••••</small></span><span class="sug-go">استخدم</span></button>
+        </div>
+        <label class="showp remember" for="remember"><input type="checkbox" id="remember" checked><span>تذكرني</span></label>
+        <p class="hint" id="rememberHint">لو علّمت «تذكرني»، الجهاز هيفتكر اسم المستخدم وكلمة المرور، وأي حد يفتح التطبيق هيلاقيهم متعبّيين.</p>
         <button type="submit" class="submit" id="go">دخول</button>
       </form>
       <div class="msg" id="msg"></div>
@@ -134,7 +151,10 @@ main.auth{max-width:460px;margin:0 auto;padding:26px 18px 40px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
-var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{
+  persistSession:true, autoRefreshToken:true, detectSessionInUrl:false,
+  storage:(function(){try{return window.localStorage}catch(e){return undefined}})()
+}});
 var DOMAIN="@students.theprofessor.local";
 var HOME="home.html", busyIn=false, busyUp=false;
 var FIELDS=["name","phone","guardian","user","pass","pass2"];
@@ -148,6 +168,33 @@ function safeNext(v){
   return v;
 }
 var NEXT = safeNext(new URLSearchParams(location.search).get("next"));
+
+/* ---------- تذكرني ---------- */
+var REM_KEY="prof_remember", LAST_KEY="prof_last_user", ON_KEY="prof_remember_on";
+function store(){ try{ return window.localStorage }catch(e){ return null } }
+function loadRemembered(){
+  var s=store(); if(!s) return;
+  var rec=null;
+  try{ rec=JSON.parse(s.getItem(REM_KEY)||"null") }catch(e){ rec=null }
+  if(rec && rec.u){
+    q("u").value=rec.u;
+    if(rec.p) q("p").value=rec.p;
+    q("remember").checked=true;
+    return;
+  }
+  var last=s.getItem(LAST_KEY);
+  if(last) q("u").value=last;
+  if(s.getItem(ON_KEY)==="0") q("remember").checked=false;
+}
+function saveRemembered(u,p,on){
+  var s=store(); if(!s) return;
+  try{
+    s.setItem(LAST_KEY,u||"");
+    s.setItem(ON_KEY,on?"1":"0");
+    if(on && u && p) s.setItem(REM_KEY,JSON.stringify({u:u,p:p}));
+    else s.removeItem(REM_KEY);
+  }catch(e){}
+}
 
 function showMsg(box,kind,text){var m=q(box); if(!m) return; m.className="msg "+(kind||""); m.textContent=text||""}
 function clean(u){return (u||"").replace(/\s+/g,"")}
@@ -235,6 +282,27 @@ function arabicErr(e){
   return "حصلت مشكلة: "+((e&&e.message)||"حاول تاني.");
 }
 
+/* ---------- اقتراح الحساب المحفوظ (زي autofill) ---------- */
+function savedCreds(){
+  var s=store(); if(!s) return null;
+  var r=null; try{ r=JSON.parse(s.getItem(REM_KEY)||"null") }catch(e){ return null }
+  return (r && r.u && r.p) ? r : null;
+}
+function hideSug(){ var el=q("sug"); if(el) el.hidden=true }
+function showSug(){
+  var r=savedCreds(); if(!r) return;
+  if(q("u").value || q("p").value) return;
+  q("sugU").textContent=r.u;
+  q("sugAv").textContent=(r.u.charAt(0)||"؟").toUpperCase();
+  q("sug").hidden=false;
+}
+function useSaved(){
+  var r=savedCreds(); if(!r) return;
+  q("u").value=r.u; q("p").value=r.p;
+  hideSug();
+  try{ q("go").focus() }catch(e){}
+}
+
 /* ---------- دخول ---------- */
 function doLogin(e){
   if(e) e.preventDefault();
@@ -255,6 +323,7 @@ function doLogin(e){
     }
     var s=r.data&&r.data.session;
     var name=(s&&s.user&&s.user.user_metadata&&s.user.user_metadata.username)||clean(u);
+    saveRemembered(clean(u).toLowerCase(),p,q("remember").checked);
     showMsg("msg","ok","تم الدخول. أهلاً يا "+name+" — بنوديك على المنصة…");
     setTimeout(function(){ location.replace(NEXT||HOME) }, 500);
   }, function(err){
@@ -341,6 +410,8 @@ function doSignup(e){
       return;
     }
     q("pass").value=""; q("pass2").value="";
+    saveRemembered(un,"",false);
+    q("u").value=un;
     showMsg("msg2","ok","تم إنشاء الحساب. أهلاً يا "+(name.split(" ")[0]||un)+" — بنوديك على المنصة…");
     setTimeout(function(){ location.replace(NEXT||HOME) }, 700);
   }, function(err){
@@ -384,6 +455,8 @@ function panel(session){
   });
 }
 
+loadRemembered();
+
 sb.auth.getSession().then(function(r){
   var s=r&&r.data&&r.data.session;
   if(!s) return;
@@ -392,6 +465,16 @@ sb.auth.getSession().then(function(r){
 });
 
 q("loginForm").addEventListener("submit",doLogin);
+q("u").addEventListener("focus",showSug);
+q("p").addEventListener("focus",showSug);
+q("u").addEventListener("input",hideSug);
+q("p").addEventListener("input",hideSug);
+q("sugRowU").addEventListener("click",useSaved);
+q("sugRowP").addEventListener("click",useSaved);
+document.addEventListener("click",function(e){
+  var box=q("sug");
+  if(box && !box.hidden && !box.contains(e.target) && e.target!==q("u") && e.target!==q("p")) hideSug();
+});
 q("signupForm").addEventListener("submit",doSignup);
 q("toSignup").onclick=function(){
   setTimeout(function(){ try{ q("name").focus({preventScroll:true}) }catch(_){} },300);

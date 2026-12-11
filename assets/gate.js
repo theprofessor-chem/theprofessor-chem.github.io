@@ -74,7 +74,10 @@
     st.appendChild(doc.createTextNode(CSS));
     (doc.head || root).appendChild(st);
 
-    var sb = window.PB || (window.supabase ? (window.PB = window.supabase.createClient(SB_URL, SB_KEY)) : null);
+    var sb = window.PB || (window.supabase ? (window.PB = window.supabase.createClient(SB_URL, SB_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
+              storage: (function(){ try { return window.localStorage } catch(e){ return undefined } })() }
+    })) : null);
     var splash = null, settled = false;
 
     function esc(s){
