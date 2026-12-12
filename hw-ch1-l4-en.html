@@ -245,17 +245,23 @@ var sb=(window.PB||window.supabase.createClient(SB_URL,SB_KEY)), USER=null;
   });
 })();
 </script>
-<!--onepage-v1-->
+
+<!--onepage-v5-->
 <style id="onepage-css">
 #qs .q{display:none}
 #qs .q.cur{display:block}
+#qs .q{scroll-margin-top:70px}
 body.op-review #qs .q{display:block}
 #qs .q.locked .opt{pointer-events:none}
-.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding-bottom:28px}
+@media (max-width:520px){.qnav{flex-direction:column-reverse;gap:12px}.qnav .navbtn{width:100%;text-align:center}}
 .qnav .navbtn{padding:11px 18px;border-radius:13px;font-size:16px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--teal2);cursor:pointer}
 .qnav .navbtn[disabled]{opacity:.35;cursor:default}
 .qnav .navbtn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
 .qcnt{font-size:15px;color:#5a6b73;font-weight:600}
+.qsub{display:block;width:100%;margin:12px 0 2px;padding:12px 16px;border-radius:13px;border:1px solid var(--line);background:#eef1f2;color:#8a949a;font-size:17px;font-weight:700;cursor:not-allowed}
+.qsub.on{background:var(--teal);color:#fff;border-color:var(--teal);cursor:pointer}
+.qsub.done{background:#e4f1f0;color:var(--teal2);border-color:#bcdcd8;cursor:default}
 .fb{margin:10px 0 2px;font-size:17px;font-weight:700;border-radius:12px;padding:9px 13px;line-height:1.7}
 .fb-ok{background:#eaf7ec;color:#2f7d43;border:1px solid #9dd3a8}
 .fb-no{background:#fbeae7;color:#b23c2e;border:1px solid #e5a9a2}
@@ -267,28 +273,30 @@ body.op-review #qs .q{display:block}
 (function(){
   var EN = (document.documentElement.lang||'').slice(0,2).toLowerCase()==='en';
   var T = EN
-    ? {q:'Question', of:'of', prev:'← Previous', next:'Next →', ok:'Correct', no:'Wrong', ans:'The correct answer is', submit:'Submit my answers'}
-    : {q:'السؤال', of:'من', prev:'→ السابق', next:'التالي ←', ok:'صح', no:'غلط', ans:'الإجابة الصحيحة', submit:'صحح إجاباتي'};
+    ? {q:'Question', of:'of', prev:'← Previous', next:'Next →', ok:'Correct', no:'Wrong', ans:'The correct answer is', submit:'Submit', done:'Answered'}
+    : {q:'السؤال', of:'من', prev:'→ السابق', next:'التالي ←', ok:'صح', no:'غلط', ans:'الإجابة الصحيحة', submit:'تسليم', done:'تم التسليم'};
   var sheet=document.getElementById('sheet'), qsBox=document.getElementById('qs');
   if(!sheet||!qsBox) return;
   var Q=[].slice.call(qsBox.querySelectorAll('.q'));
   if(Q.length<2) return;
   var KIND=(typeof window.KIND!=='undefined')?window.KIND:'hw';
-  var instant = (KIND!=='quiz');
-  function letterOf(box,j){ var o=box.querySelector('.opt[data-j="'+j+'"] .mk'); return o?o.textContent:String(j+1); }
-  var cur=0, done={}, review=false, autoT=null;
+  var instant=(KIND!=='quiz');
+  var cur=0, revealed={}, review=false;
 
   var bar=sheet.querySelector('.qbar');
-  if(bar){
-    var sp=bar.querySelector('span');
-    if(sp) sp.innerHTML=T.q+' <b id="op-cur">1</b> '+T.of+' '+Q.length;
-  }
+  if(bar){ var sp=bar.querySelector('span'); if(sp) sp.innerHTML=T.q+' <b id="op-cur">1</b> '+T.of+' '+Q.length; }
+
   var nav=document.createElement('div'); nav.className='qnav';
   nav.innerHTML='<button type="button" class="navbtn" id="op-pv">'+T.prev+'</button>'+
-                '<span class="qcnt" id="op-qc"></span>'+
                 '<button type="button" class="navbtn primary" id="op-nx">'+T.next+'</button>';
   qsBox.parentNode.insertBefore(nav, qsBox.nextSibling);
-  var pv=nav.querySelector('#op-pv'), nx=nav.querySelector('#op-nx'), qc=nav.querySelector('#op-qc');
+  var pv=nav.querySelector('#op-pv'), nx=nav.querySelector('#op-nx');
+
+  Q.forEach(function(box,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='qsub'; b.textContent=T.submit; b.disabled=true; b.dataset.qi=i;
+    box.appendChild(b);
+  });
 
   function goEl(){ return document.getElementById('go'); }
   function show(i,scroll){
@@ -296,12 +304,11 @@ body.op-review #qs .q{display:block}
     cur=Math.max(0,Math.min(Q.length-1,i));
     for(var k=0;k<Q.length;k++) Q[k].classList.toggle('cur', k===cur);
     var c=document.getElementById('op-cur'); if(c) c.textContent=cur+1;
-    qc.textContent=T.q+' '+(cur+1)+' '+T.of+' '+Q.length;
     pv.disabled=(cur===0);
     var last=(cur===Q.length-1);
     nx.style.display = last ? 'none' : '';
     var g=goEl(); if(g) g.style.display = (last || !instant) ? '' : 'none';
-    if(scroll) window.scrollTo({top:0,behavior:'smooth'});
+    if(scroll){ var box=Q[cur]; if(box&&box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'start'}); }
   }
   pv.addEventListener('click',function(){ show(cur-1,true); });
   nx.addEventListener('click',function(){ show(cur+1,true); });
@@ -311,28 +318,40 @@ body.op-review #qs .q{display:block}
     var k=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
     return k.length?k:null;
   }
-  if(instant){
-    qsBox.addEventListener('click',function(e){
-      if(review) return;
-      var b=e.target.closest?e.target.closest('.opt'):null; if(!b) return;
-      var i=+b.dataset.i; if(done[i]) return;
-      var key=keyOf(i); if(!key) return;
-      var box=document.getElementById('q'+i); if(!box) return;
-      done[i]=true; box.classList.add('locked');
-      var opts=box.querySelectorAll('.opt'), jj=+b.dataset.j, ok=(key.indexOf(jj)>=0);
-      for(var k=0;k<opts.length;k++){ if(key.indexOf(+opts[k].dataset.j)>=0) opts[k].classList.add('right'); }
-      if(!ok) b.classList.add('wrong');
-      box.classList.add(ok?'ok':'no');
-      var fb=document.createElement('p'); fb.className='fb '+(ok?'fb-ok':'fb-no');
-      fb.textContent = ok ? ('✔ '+T.ok) : ('✘ '+T.no+' — '+T.ans+': '+key.map(function(x){return letterOf(box,x)}).join(' / '));
-      box.appendChild(fb);
-      if(!ok){ var c=document.getElementById('op-cur'); if(c) c.textContent=cur+1; }
-      clearTimeout(autoT);
-      if(i===cur && cur<Q.length-1){
-        autoT=setTimeout(function(){ if(!review && i===cur) show(cur+1,true); }, 1900);
-      }
-    }, false);
+  function letterOf(box,j){ var o=box.querySelector('.opt[data-j="'+j+'"] .mk'); return o?o.textContent:String(j+1); }
+
+  function reveal(i,picked){
+    var box=Q[i], key=keyOf(i); if(!key||revealed[i]) return;
+    revealed[i]=true;
+    var opts=box.querySelectorAll('.opt'), ok=(key.indexOf(picked)>=0);
+    for(var k=0;k<opts.length;k++){ if(key.indexOf(+opts[k].dataset.j)>=0) opts[k].classList.add('right'); }
+    if(!ok){ var sel=box.querySelector('.opt[data-j="'+picked+'"]'); if(sel) sel.classList.add('wrong'); }
+    box.classList.add('locked'); box.classList.add(ok?'ok':'no');
+    var fb=document.createElement('p'); fb.className='fb '+(ok?'fb-ok':'fb-no');
+    fb.textContent = ok ? ('✔ '+T.ok) : ('✘ '+T.no+' — '+T.ans+': '+key.map(function(x){return letterOf(box,x)}).join(' / '));
+    box.appendChild(fb);
+    var sb=box.querySelector('.qsub');
+    if(sb){ sb.disabled=true; sb.classList.remove('on'); sb.classList.add('done'); sb.textContent=T.done; }
   }
+
+  qsBox.addEventListener('click',function(e){
+    if(review) return;
+    var opt=e.target.closest?e.target.closest('.opt'):null;
+    if(opt){
+      var i=+opt.dataset.i;
+      var sb=Q[i].querySelector('.qsub');
+      if(sb && !revealed[i] && sb.disabled){ sb.disabled=false; sb.classList.add('on'); }
+      return;
+    }
+    var sub=e.target.closest?e.target.closest('.qsub'):null;
+    if(!sub || sub.disabled) return;
+    var j=+sub.dataset.qi;
+    var sel=Q[j].querySelector('.opt.pick');
+    if(!sel) return;
+    var pj=+sel.dataset.j;
+    if(instant){ reveal(j,pj); }
+    else { sub.disabled=true; sub.classList.remove('on'); if(cur<Q.length-1) show(cur+1,true); }
+  },false);
 
   var start=document.getElementById('start');
   if(start) start.addEventListener('click',function(){ setTimeout(function(){ show(0,false); },60); });
@@ -341,7 +360,7 @@ body.op-review #qs .q{display:block}
   if(res && window.MutationObserver){
     new MutationObserver(function(){
       if(!res.hidden && !review){
-        review=true; clearTimeout(autoT);
+        review=true;
         document.body.classList.add('op-review');
         nav.style.display='none';
         var g=goEl(); if(g) g.style.display='';
