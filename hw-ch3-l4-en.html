@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>Homework: Lesson 4 - from ionic equilibrium to the end of the chapter | The Professor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+.fig{margin:12px 0 6px;text-align:center}
+.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+.eimg{margin:10px 0 4px;text-align:center}
+.eimg img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>The Professor</span></a><nav><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="homework.html" class="on">Homework</a><a href="exams.html">Exams</a><a href="reports.html">Results</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← All homework</a></div>
+<div class="examh"><h1>Homework: Lesson 4 - from ionic equilibrium to the end of the chapter</h1><p>Chapter Three · 30 multiple-choice questions + essay questions · Lesson Four exercises</p><div class="pills"><span>30 questions</span><span>Lesson Four</span><span>Instant marking</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">Start the homework</h2><p class="hint" id="reghint">Choose one answer for each question, then press “Check my answers” to see your score and the correct answer for every question.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">Sign in / Create account</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">Start homework</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span><b id="prog">0</b> of 30 done</span><div class="pb"><i id="pfill"></i></div><span id="clock">Instant marking</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">Some questions are still unanswered. Submit anyway?<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">Yes, submit</button></div>
+<button id="go" class="btn big">Check my answers</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">Your result</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>out of 30</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">Sending your result to the teacher…</div>
+<p class="muted">Under each question: your answer and the correct one.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">Try again</button>
+</div>
+</div>
+<h2 style="font-size:22px;margin:34px 0 0">Essay questions</h2>
+<p class="muted">These questions are not marked automatically. Write your answer in your notebook.</p><div class="essay"><h3>Question 1</h3><div dir="auto" style="font-size:17px;line-height:1.9">The following table shows the value of pOH for three solutions of different weak monoprotic acids (X, Y, Z) of the same concentration at a temperature of 25°C: (solution X: pOH = 11 | solution Y: pOH = 8 | solution Z: pOH = 13) - what is the correct order of these solutions according to the value of Ka?</div></div><div class="essay"><h3>Question 2</h3><div dir="auto" style="font-size:17px;line-height:1.9">100 mL of a solution of nitrous acid HNO2 of concentration 0.5M was diluted by adding 400 mL of distilled water - what is the degree of dissociation (α) of the solution after dilution? (Ka = 4.5×10-4)</div></div><div class="essay"><h3>Question 3</h3><div dir="auto" style="font-size:17px;line-height:1.9">Four aqueous solutions have the same concentration 0.1M: (1) sulphuric acid H2SO4 (2) potassium hydroxide KOH (3) nitrous acid HNO2 (4) ammonia solution NH4OH - what is the correct order of these solutions in ascending order according to the concentration of the hydroxide ion?</div></div><div class="essay"><h3>Question 4</h3><div dir="auto" style="font-size:17px;line-height:1.9">0.01 mol of MgF2 was added to one litre of distilled water and stirred. If you know that its solubility product = 4×10-9 - calculate the number of moles of MgF2 that precipitate.</div></div><div class="essay"><h3>Question 5</h3><div dir="auto" style="font-size:17px;line-height:1.9">At a temperature of 25°C the value of the solubility product of a sparingly soluble salt of the hypothetical formula AB was 1×10-21: what is the greatest mass that can be dissolved on making a saturated solution of one litre volume of this salt? [AB = 97 g/mol]</div></div><div class="essay"><h3>Question 6</h3><div dir="auto" style="font-size:17px;line-height:1.9">A solution of the nitrate of an unknown element (X) of volume 50 mL and concentration 0.1M reacted with 40 mL of sodium chloride solution 0.25M, and a sparingly soluble precipitate was formed. (1) Deduce the chemical formula of the precipitate. (2) Deduce the relation from which the solubility of this salt in its saturated solution is calculated? (in terms of the solubility product)</div></div>
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">The Professor · Ahmed Gamal · Secondary Chemistry</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "Which of the following substances dissolves in water and forms a solution that conducts electricity well?", "o": ["acetic acid", "glucose sugar", "barium phosphate", "sodium hydroxide"], "a": 4, "t": null, "img": null}, {"q": "Which of the following shows how the following substances conduct electric current? (Table: molten NaCl | NaCl solution | HCl gas in benzene)", "o": ["movement of free ions | does not conduct | movement of free ions", "movement of free ions | movement of hydrated ions | does not conduct", "does not conduct | movement of free ions | does not conduct", "movement of free ions | movement of hydrated ions | movement of hydrated ions"], "a": 2, "t": null, "img": null}, {"q": "Using the following substances (sodium chloride salt - hydrogen chloride gas - acetic acid - cane sugar); which of the following choices describes the behaviour of these substances on dissolving in water? (Table: sodium chloride salt | HCl gas | acetic acid | cane sugar)", "o": ["dissociates | ionizes completely | ionizes weakly | does not ionize", "ionizes weakly | ionizes weakly | does not ionize | ionizes weakly", "dissociates | ionizes completely | ionizes completely | does not ionize", "ionizes completely | ionizes completely | does not ionize | does not ionize"], "a": 1, "t": null, "img": null}, {"q": "Study the following reaction: HA(aq) + H2O(l) = A-(aq) + H3O+(aq). If you know that the aqueous solution of the acid HA has [HA] > [A-] = [H3O+]; which of the following is correct?", "o": ["HA is a weak acid, [A-] > [H3O+]", "HA is a weak acid, [H3O+] = [A-]", "HA is a strong acid, [H3O+] > [A-]", "HA is a strong acid, [H3O+] = [A-]"], "a": 2, "t": null, "img": null}, {"q": "(X) a solution resulting from dissolving hydrogen chloride gas in benzene, (Y) a solution resulting from dissolving acetic acid in water, (Z) a solution resulting from dissolving table sugar in water. On testing the electrical conductivity of each of the solutions (X), (Y), (Z); then .........", "o": ["the lamp lights in (X) and (Y) and does not light in (Z)", "the lamp lights in (X) more strongly than in (Y) and does not light in (Z)", "the lamp does not light in the three solutions", "the lamp lights in (Y) only, with weak light"], "a": 4, "t": null, "img": null}, {"q": "Which of the following graphical relations is correct between the ionization constant of a weak acid and its degree of ionization when it is diluted with water at room temperature?", "o": ["figure (1) (a constant horizontal line)", "figure (2) (a vertical line)", "figure (3) (a decreasing line)", "figure (4) (an increasing line)"], "a": 1, "t": null, "img": null}, {"q": "The following equation expresses the dissolving of ammonia gas in a quantity of water: NH3(g) + H2O(l) ⇌ NH4+(aq) + OH-(aq). Which of the following is expected to happen on adding a quantity of water to the system? (Table: number of moles of OH- | Kb | degree of ionization | [OH-])", "o": ["does not change | increases | increases | decreases", "decreases | does not change | decreases | increases", "increases | does not change | increases | increases", "increases | does not change | increases | decreases"], "a": 4, "t": null, "img": null}, {"q": "The acid HA is monoprotic and ionizes in water according to the following equation: HA(aq) + H2O(l) ⇌ H3O+(aq) + A-(aq). Which of the following is expected to happen on adding a quantity of water to this system? (Table: number of moles of H3O+ | [A-] | Ka | electrical conductivity of the solution)", "o": ["increases | decreases | does not change | decreases", "decreases | increases | increases | increases", "increases | decreases | does not change | increases", "decreases | increases | decreases | decreases"], "a": 1, "t": null, "img": null}, {"q": "Which of the following is correct when more water is added to an acetic acid solution and its electrical conductivity is then tested?", "o": ["a decrease in the concentration of the solution and a decrease in the brightness of the lamp", "an increase in the number of ions in the solution and an increase in the brightness of the lamp", "an increase in the number of ions in the solution and a decrease in the brightness of the lamp", "no change in the number of the acid's ions or in the brightness of the lamp"], "a": 3, "t": null, "img": null}, {"q": "Which of the following acids is the strongest if these acids are equal in concentration and at a temperature of 25°C?", "o": ["HF (Ka = 6.6×10-4)", "HCOOH (Ka = 1.8×10-4)", "HNO2 (Ka = 7.2×10-4)", "HCN (Ka = 6.2×10-10)"], "a": 3, "t": null, "img": null}, {"q": "Which solution has the greatest percentage of ionization?", "o": ["a solution of C3H5N of concentration 1.5M (Kb = 1.7×10-9)", "a solution of C6H5NH2 of concentration 1M (Kb = 3.8×10-10)", "a solution of CH3CH2COOH of concentration 0.5M (Ka = 1.34×10-5)", "a solution of C6H5OH of concentration 2M (Ka = 1×10-10)"], "a": 3, "t": null, "img": null}, {"q": "The following table shows the values of the ionization constant Ka of several acids equal in concentration: (acid W: Ka = 1.8×10-5 | acid X: Ka = 7×10-11 | acid Y: Ka = 6×10-4 | acid Z: Ka = 5×10-4). Which of the previous solutions contains the largest concentration of molecules?", "o": ["W", "Y", "X", "Z"], "a": 3, "t": null, "img": null}, {"q": "On changing the concentration of the following solutions from 0.1M to 0.05M with equal numbers of moles as in the table: (A nitric acid | B nitrous acid | C hydrochloric acid | D acetic acid), the solutions in which the degree of electrical conductivity increases are .........", "o": ["A, B", "C, D", "B, D", "C, A"], "a": 3, "t": null, "img": null}, {"q": "A solution of a weak acid whose degree of ionization is 1.3×10-2 and whose volume is 100 mL; three times its volume of water was added to it at constant temperature, so its percentage of ionization becomes equal to .........", "o": ["26%", "0.026%", "2.6%", "0.26%"], "a": 3, "t": null, "img": null}, {"q": "If the ionization constant of boric acid H3BO3 equals 5.8×10-10 and the concentration of [H3O+] ions equals 1.319×10-6M; then the mass dissolved in one litre of the solution equals ......... (H3BO3 = 61.8 g/mol)", "o": ["0.185 g", "0.370 g", "0.09 g", "0.54 g"], "a": 1, "t": null, "img": null}, {"q": "1.41 g of an acid (A) was dissolved in water so the volume of the solution became 500 mL, its degree of ionization equals 0.08756 and its ionization constant equals 4.6×10-4. Which of the following represents the acid (A)? [H = 1, N = 14, O = 16, C = 12]", "o": ["HNO2", "HCN", "CH3COOH", "HCOOH"], "a": 1, "t": null, "img": null}, {"q": "One litre of a solution contains 0.04 mol of hydrocyanic acid HCN, its percentage of ionization is 0.1%. Which of the following is the volume of pure water added to the solution so that the percentage of ionization doubles?", "o": ["4L", "3L", "2L", "1L"], "a": 2, "t": null, "img": null}, {"q": "A solution of nitrous acid HNO2 of concentration 0.06M and whose ionization constant Ka equals 4.6×10-4 (at 25°C); then the concentration of H3O+ ions in the solution equals .........", "o": ["0.06M", "2.76×10-5M", "5.25×10-3M", "8.76×10-2M"], "a": 3, "t": null, "img": null}, {"q": "What is the concentration of H3O+ ions in a solution of volume 200 mL of Ba(OH)2 of concentration 0.05M (at 25°C)?", "o": ["10-13M", "2×10-13M", "10-8M", "10-2M"], "a": 1, "t": null, "img": null}, {"q": "Three solutions of acids A, B, C equal in concentration, and the degree of ionization of each is as in the table: (A: 0.023 | B: 0.03 | C: 0.002). Then the order of the solutions A, B, C according to [OH-] is .........", "o": ["B > A > C", "C > A > B", "A > C > B", "A > B > C"], "a": 2, "t": null, "img": null}, {"q": "The following table represents the concentration of hydrogen cations in solutions of some acids and bases, the concentration of each being 0.1M at 25°C: (HW: [H+] = 10-1M | HX: 1.34×10-3M | YOH: 10-13M | ZOH: 7.45×10-12M). Which of the following is correct?", "o": ["ZOH is a weak base, and HX and YOH obey the law of mass action", "HX is a weak acid, and HW and ZOH do not obey the law of mass action", "HW is a strong acid, and HX and ZOH obey the law of mass action", "YOH is a strong acid, and HX and ZOH do not obey the law of mass action"], "a": 3, "t": null, "img": null}, {"q": "0.5L of an acid (HA) of concentration 0.1M and the concentration of its unionized molecules equals 0.096M. Which of the following represents the value of the ionization constant of the acid?", "o": ["1.6×10-4", "2.5×10-5", "2.8×10-6", "2.3×10-8"], "a": 1, "t": null, "img": null}, {"q": "Two solutions (X) and (Y) have the same volume and concentration 0.1M: solution (X): a solution of hydrofluoric acid - solution (Y): a solution of ammonia. On adding an equal quantity of distilled water to each of them, which of the following expresses what happens to the value of pH? (Table: in solution (X) | in solution (Y))", "o": ["decreases | increases", "increases | decreases", "increases | increases", "decreases | decreases"], "a": 2, "t": null, "img": null}, {"q": "If you know that at a temperature of 100°C the pH of pure water equals 6.14 and at a temperature of 10°C it equals 7.26; this indicates that .........", "o": ["the ionization of water is exothermic and [H+] at 100°C is greater", "the ionization of water is endothermic and [OH-] at 10°C is greater", "the ionization of water is endothermic and [H+] at 100°C is greater", "the ionization of water is endothermic and [OH-] at 10°C is smaller"], "a": 3, "t": null, "img": null}, {"q": "From the following table which shows the ionization constant of some base solutions: (NH3: Kb = 1.8×10-5 | CH3NH2: Kb = 3.7×10-4 | N2H4: Kb = 1×10-6 | NH2OH: Kb = 1.1×10-8). Then the correct order of the pOH values (given that they are equal in concentration) is .........", "o": ["NH2OH < N2H4 < NH3 < CH3NH2", "CH3NH2 < NH3 < N2H4 < NH2OH", "NH2OH < N2H4 < CH3NH2 < NH3", "CH3NH2 < NH3 < NH2OH < N2H4"], "a": 2, "t": null, "img": null}, {"q": "On adding drops of silver nitrate solution to the following equilibrium reaction: H2S(g) + 2H2O(l) ⇌ 2H3O+(aq) + S2-(aq). Which of the following is correct?", "o": ["the ionization constant of H2S acid increases and the concentration of sulphide ions in the solution decreases", "the concentration of sulphide ions in the solution decreases and the dissociation of the acid decreases", "the degree of dissociation of H2S acid increases and the pOH value of the solution increases", "the degree of dissociation of H2S acid does not change and the pH value of the solution increases"], "a": 3, "t": null, "img": null}, {"q": "A monohydroxide basic solution contains 0.01 mol in a volume of (V) litre; if Kb = 1.8×10-5 and the number of dissociated moles in it is 0.0001 mol at 25°C, then the value of pH equals .........", "o": ["11.255", "10.2", "8.544", "2.7447"], "a": 1, "t": null, "img": null}, {"q": "If you know that the solubility product of the sparingly soluble salt calcium fluoride CaF2 in water at 25°C equals Ksp = 4×10-11, which of the following expresses the volume of the saturated solution that contains 0.00234 g of the salt? (Given that the molar mass of CaF2 = 78 g/mol)", "o": ["139 mL", "200 mL", "50 mL", "400 mL"], "a": 1, "t": null, "img": null}, {"q": "The smallest volume of water that can be used to dissolve 0.3 g of magnesium oxalate Mg(COO)2, if you know that its solubility product equals 8.65×10-5, is ......... [Mg = 24, C = 12, O = 16]", "o": ["177 mL", "288 mL", "566 mL", "344 mL"], "a": 2, "t": null, "img": null}, {"q": "What is the value of the solubility product of the compound Mn(OH)2 for a saturated solution of it whose pH value equals 10?", "o": ["1×10-12", "5×10-13", "1×10-30", "1×10-31"], "a": 2, "t": null, "img": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "Chapter Three - Lesson Four (Homework)", TOTAL = 30;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='Sign in first';
+      rh.textContent='Your result is saved to your account, and you can come back to it any time.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='Ready, '+uname+'?';
+    rh.textContent=LESSON+' — your result is saved to your account.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['A','B','C','D'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function fig(s){return s?'<div class="fig"><img src="'+s+'" alt=""></div>':''}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'Instant marking';
+    var m=Math.floor(left/60),s=left%60;
+    return 'Time left '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+fig(q.img)+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='Still '+(TOTAL-answered)+' question(s) unanswered. Submit anyway?';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      var okList=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+      var okTxt=okList.map(function(x){return LET[x]}).join(' / ');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(okList.indexOf(j)>=0)b.classList.add('right');
+        if(picked[i]===j&&okList.indexOf(j)<0)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='Not answered — correct answer: '+okTxt;box.classList.add('no');lines.push((i+1)+')—')}
+      else if(okList.indexOf(picked[i])>=0){score++;ans.textContent='✔ Correct ('+LET[picked[i]]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[picked[i]]+'✓')}
+      else{ans.textContent='✘ Your answer: '+LET[picked[i]]+' — correct: '+okTxt;box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+okTxt+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='Your result, '+st.name;
+    var m=pct>=90?'Excellent!':pct>=75?'Very good. Review the small mistakes.':pct>=50?'You need to revise this lesson again.':'Revise the lesson and try again.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' unanswered · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'Class quiz':'Homework')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'Submission ID':uid,
+      from_name:'The Professor platform',
+      'Student name':st.name,'Username':st.name,'Lesson':LESSON,
+      'Type':KIND==='quiz'?'Class quiz':'Homework',
+      'Score':score+' of '+TOTAL,'Percentage':pct+'%','Answered':(TOTAL-blank)+' of '+TOTAL,
+      'Answers':lines.join(' '),'Submitted at':new Date().toLocaleString('en-GB')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='Sending your result to the teacher…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ Your result was sent to the teacher by email.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>We could not confirm that your result reached the teacher.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">Resend the result</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('Hello Mr. Ahmed, I am '+st.name+'. My result in '+LESSON+': '+score+' of '+TOTAL+'.')+'">Or send the result on WhatsApp</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='Sending…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'Hide the model answer':'Show the model answer'})
+  });
+})();
+</script>
+</body></html>
