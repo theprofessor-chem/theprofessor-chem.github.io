@@ -253,14 +253,15 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
 </script>
 
 
-<!--onepage-v4-->
+<!--onepage-v5-->
 <style id="onepage-css">
 #qs .q{display:none}
 #qs .q.cur{display:block}
-#qs .q{scroll-margin-top:76px}
+#qs .q{scroll-margin-top:70px}
 body.op-review #qs .q{display:block}
 #qs .q.locked .opt{pointer-events:none}
-.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding-bottom:28px}
+@media (max-width:520px){.qnav{flex-direction:column-reverse;gap:12px}.qnav .navbtn{width:100%;text-align:center}}
 .qnav .navbtn{padding:11px 18px;border-radius:13px;font-size:16px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--teal2);cursor:pointer}
 .qnav .navbtn[disabled]{opacity:.35;cursor:default}
 .qnav .navbtn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -294,10 +295,9 @@ body.op-review #qs .q{display:block}
 
   var nav=document.createElement('div'); nav.className='qnav';
   nav.innerHTML='<button type="button" class="navbtn" id="op-pv">'+T.prev+'</button>'+
-                '<span class="qcnt" id="op-qc"></span>'+
                 '<button type="button" class="navbtn primary" id="op-nx">'+T.next+'</button>';
   qsBox.parentNode.insertBefore(nav, qsBox.nextSibling);
-  var pv=nav.querySelector('#op-pv'), nx=nav.querySelector('#op-nx'), qc=nav.querySelector('#op-qc');
+  var pv=nav.querySelector('#op-pv'), nx=nav.querySelector('#op-nx');
 
   Q.forEach(function(box,i){
     var b=document.createElement('button');
@@ -311,7 +311,6 @@ body.op-review #qs .q{display:block}
     cur=Math.max(0,Math.min(Q.length-1,i));
     for(var k=0;k<Q.length;k++) Q[k].classList.toggle('cur', k===cur);
     var c=document.getElementById('op-cur'); if(c) c.textContent=cur+1;
-    qc.textContent=T.q+' '+(cur+1)+' '+T.of+' '+Q.length;
     pv.disabled=(cur===0);
     var last=(cur===Q.length-1);
     nx.style.display = last ? 'none' : '';
