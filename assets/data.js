@@ -98,7 +98,9 @@ window.PROF = {
     { track: "ar", chapter: "3", title: "امتحان حصة: الدرس الثالث - تأثير درجة الحرارة على معدل التفاعل الكيميائي", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد · ٢٠ دقيقة · أسئلة مختلفة عن الواجب · درجة فورية.", url: "quiz-ch3-l3.html" },
     { track: "lang", chapter: "3", title: "Class quiz: Lesson 3 - the effect of temperature on the rate of a chemical reaction", level: "General Secondary", note: "20 multiple-choice questions \u00b7 20 minutes \u00b7 different from the homework \u00b7 instant score.", url: "quiz-ch3-l3-en.html" },
     { track: "ar", chapter: "3", title: "امتحان حصة: الدرس الرابع - من الاتزان الأيوني إلى نهاية الباب", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد · ٢٠ دقيقة · أسئلة مختلفة عن الواجب · درجة فورية.", url: "quiz-ch3-l4.html" },
-    { track: "lang", chapter: "3", title: "Class quiz: Lesson 4 - from ionic equilibrium to the end of the chapter", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch3-l4-en.html" }
+    { track: "lang", chapter: "3", title: "Class quiz: Lesson 4 - from ionic equilibrium to the end of the chapter", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch3-l4-en.html" },
+    { track: "ar", chapter: "3", title: "امتحان شامل: الباب الثالث (الاتزان الكيميائي)", level: "ثانوية عامة", note: "٤٥ سؤال اختيار من متعدد موزعة على دروس الباب الأربعة · ٤٥ دقيقة · درجة فورية.", url: "exam-ch3-ar.html" },
+    { track: "lang", chapter: "3", title: "Comprehensive exam: Chapter Three (chemical equilibrium)", level: "General Secondary", note: "45 multiple-choice questions across the four lessons of the chapter · 45 minutes · instant score.", url: "exam-ch3-en.html" }
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
