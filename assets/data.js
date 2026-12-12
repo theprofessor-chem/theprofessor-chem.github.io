@@ -55,6 +55,8 @@ window.PROF = {
     { track: "lang", chapter: "3", title: "Lesson 2: The effect of the concentration of the reactants on the rate of a chemical reaction", level: "General Secondary", due: "", note: "30 multiple-choice questions + 3 essay questions from the lesson exercises, with the book figures. Instant marking and a score at the end.", link: "hw-ch3-l2-en.html" },
     { track: "ar", chapter: "3", title: "الدرس الثالث: تأثير درجة الحرارة على معدل التفاعل الكيميائي", level: "ثانوية عامة", due: "", note: "٣٠ سؤال اختيار من متعدد + ٣ أسئلة مقالية من تدريبات الدرس الثالث. تصحيح فوري ودرجة في الآخر.", link: "hw-ch3-l3.html" },
     { track: "lang", chapter: "3", title: "Lesson 3: The effect of temperature on the rate of a chemical reaction", level: "General Secondary", due: "", note: "30 multiple-choice questions + 3 essay questions from the Lesson Three exercises. Instant marking and a score at the end.", link: "hw-ch3-l3-en.html" },
+    { track: "ar", chapter: "3", title: "واجب الدرس الرابع: من الاتزان الأيوني إلى نهاية الباب", level: "ثانوية عامة", note: "٣٠ سؤال اختيار من متعدد + أسئلة مقالية · تصحيح فوري.", due: "", link: "hw-ch3-l4.html" },
+    { track: "lang", chapter: "3", title: "Homework: Lesson 4 - from ionic equilibrium to the end of the chapter", level: "General Secondary", note: "30 multiple-choice questions + essay questions · instant score.", due: "", link: "hw-ch3-l4-en.html" },
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
