@@ -253,10 +253,11 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
 </script>
 
 
-<!--onepage-v3-->
+<!--onepage-v4-->
 <style id="onepage-css">
 #qs .q{display:none}
 #qs .q.cur{display:block}
+#qs .q{scroll-margin-top:76px}
 body.op-review #qs .q{display:block}
 #qs .q.locked .opt{pointer-events:none}
 .qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0}
@@ -315,7 +316,7 @@ body.op-review #qs .q{display:block}
     var last=(cur===Q.length-1);
     nx.style.display = last ? 'none' : '';
     var g=goEl(); if(g) g.style.display = (last || !instant) ? '' : 'none';
-    if(scroll) window.scrollTo({top:0,behavior:'smooth'});
+    if(scroll){ var box=Q[cur]; if(box&&box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'start'}); }
   }
   pv.addEventListener('click',function(){ show(cur-1,true); });
   nx.addEventListener('click',function(){ show(cur+1,true); });
