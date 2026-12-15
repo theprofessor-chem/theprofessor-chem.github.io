@@ -59,6 +59,8 @@ window.PROF = {
     { track: "lang", chapter: "3", title: "Homework: Lesson 4 - from ionic equilibrium to the end of the chapter", level: "General Secondary", note: "30 multiple-choice questions + essay questions · instant score.", due: "", link: "hw-ch3-l4-en.html" },
     { track: "ar", chapter: "4", title: "واجب الدرس الثاني: الخلايا الجلفانية وإنتاج الطاقة الكهربية", level: "ثانوية عامة", note: "٣٠ سؤال اختيار من متعدد + سؤال مقالي من تدريبات الدرس (ص٢٣٧–٢٤٦) · تصحيح فوري.", due: "", link: "hw-ch4-l2.html" },
     { track: "lang", chapter: "4", title: "Homework: Lesson 2 - galvanic cells and the production of electrical energy", level: "General Secondary", note: "30 multiple-choice questions + 1 essay question from the lesson exercises (pp. 237-246) · instant score.", due: "", link: "hw-ch4-l2-en.html" },
+    { track: "ar", chapter: "4", title: "واجب الدرس الثالث: تآكل المعادن وحمايتها", level: "ثانوية عامة", note: "٣٠ سؤال اختيار من متعدد + ٤ أسئلة مقالية من تدريبات الدرس (ص٢٤٨–٢٥٧) · تصحيح فوري.", due: "", link: "hw-ch4-l3.html" },
+    { track: "lang", chapter: "4", title: "Homework: Lesson 3 - corrosion of metals and their protection", level: "General Secondary", note: "30 multiple-choice questions + 4 essay questions from the lesson exercises (pp. 248-257) · instant score.", due: "", link: "hw-ch4-l3-en.html" },
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
@@ -104,7 +106,9 @@ window.PROF = {
     { track: "ar", chapter: "3", title: "امتحان شامل: الباب الثالث (الاتزان الكيميائي)", level: "ثانوية عامة", note: "٤٥ سؤال اختيار من متعدد موزعة على دروس الباب الأربعة · ٤٥ دقيقة · درجة فورية.", url: "exam-ch3-ar.html" },
     { track: "lang", chapter: "3", title: "Comprehensive exam: Chapter Three (chemical equilibrium)", level: "General Secondary", note: "45 multiple-choice questions across the four lessons of the chapter · 45 minutes · instant score.", url: "exam-ch3-en.html" },
     { track: "ar", chapter: "4", title: "امتحان حصة: الدرس الثاني - الخلايا الجلفانية وإنتاج الطاقة الكهربية", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد · ٢٠ دقيقة · أسئلة مختلفة عن الواجب · درجة فورية.", url: "quiz-ch4-l2.html" },
-    { track: "lang", chapter: "4", title: "Class quiz: Lesson 2 - galvanic cells and the production of electrical energy", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch4-l2-en.html" }
+    { track: "lang", chapter: "4", title: "Class quiz: Lesson 2 - galvanic cells and the production of electrical energy", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch4-l2-en.html" },
+    { track: "ar", chapter: "4", title: "امتحان حصة: الدرس الثالث - تآكل المعادن وحمايتها", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch4-l3.html" },
+    { track: "lang", chapter: "4", title: "Class quiz: Lesson 3 - corrosion of metals and their protection", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · instant score.", url: "quiz-ch4-l3-en.html" },
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
