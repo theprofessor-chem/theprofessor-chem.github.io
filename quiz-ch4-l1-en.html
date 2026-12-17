@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>Class quiz, Lesson 1: from the beginning of the chapter to before galvanic cells and the production of electrical energy | The Professor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+.fig{margin:12px 0 6px;text-align:center}
+.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+.eimg{margin:10px 0 4px;text-align:center}
+.eimg img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>The Professor</span></a><nav><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="exams.html" class="on">Homework</a><a href="exams.html">Exams</a><a href="reports.html">Results</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="exams.html">← All exams</a></div>
+<div class="examh"><h1>Class quiz, Lesson 1: from the beginning of the chapter to before galvanic cells and the production of electrical energy</h1><p>Chapter Four · 20 multiple-choice questions · 20 minutes · from the lesson exercises</p><div class="pills"><span>20 questions</span><span>Class quiz</span><span>Class quiz · timed and graded</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">Student account</h2><p class="hint" id="reghint">Sign in, then the 20-minute timer starts when you begin and your score appears at the end.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">Sign in / Create account</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">Start quiz</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span><b id="prog">0</b> of 20 done</span><div class="pb"><i id="pfill"></i></div><span id="clock">Time left 20:00</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">Some questions are still unanswered. Submit anyway?<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">Yes, submit</button></div>
+<button id="go" class="btn big">Submit the quiz</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">Your result</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>out of 20</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">Sending your result to the teacher…</div>
+<p class="muted">Under each question: your answer and the correct one.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">Try again</button>
+</div>
+</div>
+
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">The Professor · Ahmed Gamal · Secondary Chemistry</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "Zinc is extracted from the sphalerite ore according to the reactions: (1) 2ZnS + 3O2 → 2ZnO + 2SO2 and (2) ZnO + C → Zn + CO. Which of the following statements is not correct?", "o": ["In reaction (1) the oxidation number of sulphur increases because it is oxidised", "In reaction (2) the oxidation number of zinc decreases because it is oxidised", "In reaction (1) oxygen acts as an oxidising agent because it is reduced", "In reaction (2) carbon acts as a reducing agent because it is oxidised"], "a": 2, "t": null, "img": null}, {"q": "In the galvanic cell represented by the following reaction: Zn(s) + Pb²⁺(aq) → Zn²⁺(aq) + Pb(s), when drops of HCl(aq) are added to each of the two half-cells, which of the following is correct?", "o": ["The concentration of Pb²⁺(aq) ions increases", "The consumption time of the battery decreases", "The mass of the cathode increases to a greater extent", "The concentration of Zn²⁺(aq) ions decreases"], "a": 2, "t": null, "img": null}, {"q": "A rod of the metal Z is placed in solutions containing the ions of the metals M, Y, X. (Table: metal X reduction potential −2.375 | Y: +0.34 | Z: −0.126 | M: +1.2). Which of the following is the symbol of the metal (or metals) that are deposited?", "o": ["X, M only", "Y, M only", "Y only", "X, Y, M only"], "a": 2, "t": null, "img": null}, {"q": "The opposite figure represents part of the electrochemical series (from top to bottom: Q, X, Y, W, Z). In the galvanic cell made of the two elements X and W, the emf of the cell can be increased without changing the direction of the current by .........", "o": ["replacing (X) by (Y)", "replacing (X) by (Z)", "replacing (W) by (Q)", "replacing (W) by (Z)"], "a": 4, "t": null, "img": null}, {"q": "When the zinc half-cell in the Daniell cell is replaced by the half-cell of element (X), the emf increases while the direction of the electric current is kept; whereas when the copper half-cell in the Daniell cell is replaced by the half-cell of element (Y), the emf decreases while the direction of the electric current is kept. Which of the following is correct?", "o": ["H2 > X > Y according to the standard oxidation potentials", "H⁺ > X²⁺ > Y²⁺ according to the standard reduction potentials", "X is a stronger reducing agent than Y and H2", "X²⁺ is a stronger oxidising agent than H⁺ and Y²⁺"], "a": 3, "t": null, "img": null}, {"q": "A rod of the metal M is placed in a solution containing the ions of the divalent metals X, Y, Z and the concentrations changed as shown in the table: (element M: initial concentration 0, after a period 0.6M | X: 1M then 0.6M | Y: 1M then 0.8M | Z: 1M then 1M). Then the order of the four metals according to their oxidation potentials is .........", "o": ["X<Y<M<Z", "M<Z<X<Y", "Y<X<M<Z", "Z<M<Y<X"], "a": 1, "t": null, "img": null}, {"q": "The following two reactions take place in two galvanic cells under standard conditions: (1) X²⁺ + H2 → X + 2H⁺, emf = +0.28 V (2) 2Y⁺ + H2 → 2Y + 2H⁺, emf = +0.8 V. Which of the following is the anode of cell (1) and the cathode of cell (2)? (Table: anode of cell (1) | cathode of cell (2))", "o": ["hydrogen | element Y", "element X | element Y", "hydrogen | hydrogen", "element X | hydrogen"], "a": 1, "t": null, "img": null}, {"q": "In the following spontaneous oxidation-reduction reaction: Hg²⁺(aq) + Cu(s) → Hg(l) + Cu²⁺(aq), which of the following is correct about Hg²⁺?", "o": ["a weaker reducing agent than Cu²⁺", "a weaker oxidising agent than Cu²⁺", "a stronger reducing agent than Cu²⁺", "a stronger oxidising agent than Cu²⁺"], "a": 4, "t": null, "img": null}, {"q": "The opposite table shows the reduction potentials of the ions of some elements: A = −0.4 V, B = −0.76 V, C = +0.34 V, D = −0.23 V. Which of the following is correct?", "o": ["C is the strongest reducing agent", "A²⁺ can oxidise D", "C and D can be distinguished by dilute HCl", "A and D can be distinguished by dilute HCl"], "a": 3, "t": null, "img": null}, {"q": "You have the following potentials: F2 + 2e⁻ → 2F⁻, E° = +2.87 V; Li → Li⁺ + e⁻, E° = +3.04 V. Which of the following represents the potential of the following reaction and its type? 2F⁻ + 2Li⁺ → F2 + 2Li (Table: potential of the reaction | type of the reaction)", "o": ["−5.91 V | non-spontaneous", "+5.91 V | spontaneous", "−0.17 V | non-spontaneous", "+0.17 V | spontaneous"], "a": 1, "t": null, "img": null}, {"q": "Study the following oxidation-reduction reactions: (1) 2X(s) + Z²⁺(aq) → 2X⁺(aq) + Z(s) (2) Y(s) + 2X⁺(aq) → Y²⁺(aq) + 2X(s). If you know that the order of these elements according to their strength as reducing agents is X > Y > Z, which of the following is correct? (Table: reaction (1) | reaction (2))", "o": ["spontaneous | spontaneous", "non-spontaneous | non-spontaneous", "spontaneous | non-spontaneous", "non-spontaneous | spontaneous"], "a": 3, "t": null, "img": null}, {"q": "The following equations represent some spontaneous oxidation-reduction reactions: Cd(s) + Pb(NO3)2(aq) → Cd(NO3)2(aq) + Pb(s); 2Cr(s) + 3Cd(NO3)2(aq) → 2Cr(NO3)3(aq) + 3Cd(s); Pb(s) + 2AgNO3(aq) → Pb(NO3)2(aq) + 2Ag(s); 3Mg(s) + 2Cr(NO3)3(aq) → 3Mg(NO3)2(aq) + 2Cr(s). All the following statements are correct except .........", "o": ["A magnesium nitrate solution can be kept in a vessel made of silver", "A silver nitrate solution can be kept in a vessel made of cadmium", "The cadmium rod corrodes when it is dipped in a lead(II) nitrate solution", "The lead rod corrodes when it is dipped in a silver nitrate solution"], "a": 2, "t": null, "img": null}, {"q": "Which of the following equations represents a reduction half-reaction?", "o": ["Fe²⁺ + e⁻ → Fe³⁺", "Fe³⁺ + e⁻ → Fe²⁺", "Fe²⁺ → Fe³⁺ + e⁻", "Fe³⁺ → Fe²⁺ + e⁻"], "a": 2, "t": null, "img": null}, {"q": "Which of the following is correct about the Daniell cell after it has been operated?", "o": ["Zinc is the negative electrode and acts as a reducing agent", "Copper is the positive electrode and acts as an oxidising agent", "The concentration of the copper(II) sulphate solution increases and the mass of the zinc plate increases", "The concentration of the zinc sulphate solution increases and the mass of the copper plate decreases"], "a": 1, "t": null, "img": null}, {"q": "In the galvanic cell whose two electrodes are magnesium and lead, if the mass of magnesium consumed equals 7.2 g, then the mass of lead deposited equals ......... (Mg = 24, Pb = 207)", "o": ["62.1 g, and it is deposited on the positive electrode", "124.2 g, and it is deposited on the negative electrode", "31.05 g, and it is deposited on the anode", "207 g, and it is deposited on the cathode"], "a": 1, "t": null, "img": null}, {"q": "A galvanic cell is made of the two electrodes aluminium and cadmium: if you know that Al(s) → Al³⁺(aq) + 3e⁻, E° = +1.67 V and Cd²⁺(aq) + 2e⁻ → Cd(s), E° = −0.402 V, which of the following expresses the anode or the cathode, and the value of the emf of the cell?", "o": ["The aluminium electrode is the anode, emf = +1.268 V", "The cadmium electrode is the anode, emf = +0.268 V", "The cadmium electrode is the cathode, emf = −1.268 V", "The aluminium electrode is the cathode, emf = −1.268 V"], "a": 1, "t": null, "img": null}, {"q": "A galvanic cell is made of the two electrodes B and A and the voltmeter reading was 1.39 V. If the oxidation potential of electrode B equals +0.28 V and the electrons move from electrode A to electrode B, which of the following equals the reduction potential of A³⁺?", "o": ["−0.28 V", "+1.67 V", "−1.67 V", "+1.11 V"], "a": 3, "t": null, "img": null}, {"q": "Two galvanic cells: the first is made of the two metals X and Y, and the second of the two metals Z and W. If you know that: X²⁺ + 2e⁻ → X, E° = −0.44 V; Y²⁺ + 2e⁻ → Y, E° = +0.34 V; Z²⁺ + 2e⁻ → Z, E° = −0.76 V; W²⁺ + 2e⁻ → W, E° = −0.13 V, which of the following is correct? (Table: the direction of the electrons in the first cell | the electrode whose mass decreases in the second cell)", "o": ["from X to Y | W", "from Y to X | W", "from X to Y | Z", "from Y to X | Z"], "a": 3, "t": null, "img": null}, {"q": "A galvanic cell is made of an iron electrode and the standard hydrogen electrode; then all the following are correct except .........", "o": ["the emf value of the cell represents the reduction potential of iron", "the concentration of the iron cations in the iron half-cell increases", "the pH value at the standard hydrogen electrode increases", "the mass of the iron electrode in the iron half-cell decreases"], "a": 1, "t": null, "img": null}, {"q": "The following equation: Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H2(g) represents the overall reaction of a galvanic cell, from which we conclude that .........", "o": ["zinc is a stronger reducing agent than hydrogen", "zinc is a stronger oxidising agent than hydrogen", "the reduction potential of zinc is greater than the reduction potential of hydrogen", "zinc comes after hydrogen in the electrochemical series"], "a": 1, "t": null, "img": null}];
+var KIND = "quiz", MINUTES = 20, LESSON = "Chapter Four - Lesson One class quiz", TOTAL = 20;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='Sign in first';
+      rh.textContent='Your result is saved to your account, and you can come back to it any time.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='Ready, '+uname+'?';
+    rh.textContent=LESSON+' — your result is saved to your account.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['A','B','C','D'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function fig(s){return s?'<div class="fig"><img src="'+s+'" alt=""></div>':''}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'Instant marking';
+    var m=Math.floor(left/60),s=left%60;
+    return 'Time left '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+fig(q.img)+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='Still '+(TOTAL-answered)+' question(s) unanswered. Submit anyway?';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      var okList=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+      var okTxt=okList.map(function(x){return LET[x]}).join(' / ');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(okList.indexOf(j)>=0)b.classList.add('right');
+        if(picked[i]===j&&okList.indexOf(j)<0)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='Not answered — correct answer: '+okTxt;box.classList.add('no');lines.push((i+1)+')—')}
+      else if(okList.indexOf(picked[i])>=0){score++;ans.textContent='✔ Correct ('+LET[picked[i]]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[picked[i]]+'✓')}
+      else{ans.textContent='✘ Your answer: '+LET[picked[i]]+' — correct: '+okTxt;box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+okTxt+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='Your result, '+st.name;
+    var m=pct>=90?'Excellent!':pct>=75?'Very good. Review the small mistakes.':pct>=50?'You need to revise this lesson again.':'Revise the lesson and try again.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' unanswered · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'Class quiz':'Homework')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'Submission ID':uid,
+      from_name:'The Professor platform',
+      'Student name':st.name,'Username':st.name,'Lesson':LESSON,
+      'Type':KIND==='quiz'?'Class quiz':'Homework',
+      'Score':score+' of '+TOTAL,'Percentage':pct+'%','Answered':(TOTAL-blank)+' of '+TOTAL,
+      'Answers':lines.join(' '),'Submitted at':new Date().toLocaleString('en-GB')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='Sending your result to the teacher…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ Your result was sent to the teacher by email.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>We could not confirm that your result reached the teacher.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">Resend the result</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('Hello Mr. Ahmed, I am '+st.name+'. My result in '+LESSON+': '+score+' of '+TOTAL+'.')+'">Or send the result on WhatsApp</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='Sending…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'Hide the model answer':'Show the model answer'})
+  });
+})();
+</script>
+<!--onepage-v5-->
+<style id="onepage-css">
+#qs .q{display:none}
+#qs .q.cur{display:block}
+#qs .q{scroll-margin-top:70px}
+body.op-review #qs .q{display:block}
+#qs .q.locked .opt{pointer-events:none}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding-bottom:28px}
+@media (max-width:520px){.qnav{flex-direction:column-reverse;gap:12px}.qnav .navbtn{width:100%;text-align:center}}
+.qnav .navbtn{padding:11px 18px;border-radius:13px;font-size:16px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--teal2);cursor:pointer}
+.qnav .navbtn[disabled]{opacity:.35;cursor:default}
+.qnav .navbtn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.qcnt{font-size:15px;color:#5a6b73;font-weight:600}
+.qsub{display:block;width:100%;margin:12px 0 2px;padding:12px 16px;border-radius:13px;border:1px solid var(--line);background:#eef1f2;color:#8a949a;font-size:17px;font-weight:700;cursor:not-allowed}
+.qsub.on{background:var(--teal);color:#fff;border-color:var(--teal);cursor:pointer}
+.qsub.done{background:#e4f1f0;color:var(--teal2);border-color:#bcdcd8;cursor:default}
+.fb{margin:10px 0 2px;font-size:17px;font-weight:700;border-radius:12px;padding:9px 13px;line-height:1.7}
+.fb-ok{background:#eaf7ec;color:#2f7d43;border:1px solid #9dd3a8}
+.fb-no{background:#fbeae7;color:#b23c2e;border:1px solid #e5a9a2}
+#qs .q.ok{border-color:#9dd3a8}
+#qs .q.no{border-color:#e5a9a2}
+</style>
+
+<script id="onepage-js">
+(function(){
+  var EN = (document.documentElement.lang||'').slice(0,2).toLowerCase()==='en';
+  var T = EN
+    ? {q:'Question', of:'of', prev:'← Previous', next:'Next →', ok:'Correct', no:'Wrong', ans:'The correct answer is', submit:'Submit', done:'Answered'}
+    : {q:'السؤال', of:'من', prev:'→ السابق', next:'التالي ←', ok:'صح', no:'غلط', ans:'الإجابة الصحيحة', submit:'تسليم', done:'تم التسليم'};
+  var sheet=document.getElementById('sheet'), qsBox=document.getElementById('qs');
+  if(!sheet||!qsBox) return;
+  var Q=[].slice.call(qsBox.querySelectorAll('.q'));
+  if(Q.length<2) return;
+  var KIND=(typeof window.KIND!=='undefined')?window.KIND:'hw';
+  var instant=(KIND!=='quiz');
+  var cur=0, revealed={}, review=false;
+
+  var bar=sheet.querySelector('.qbar');
+  if(bar){ var sp=bar.querySelector('span'); if(sp) sp.innerHTML=T.q+' <b id="op-cur">1</b> '+T.of+' '+Q.length; }
+
+  var nav=document.createElement('div'); nav.className='qnav';
+  nav.innerHTML='<button type="button" class="navbtn" id="op-pv">'+T.prev+'</button>'+
+                '<button type="button" class="navbtn primary" id="op-nx">'+T.next+'</button>';
+  qsBox.parentNode.insertBefore(nav, qsBox.nextSibling);
+  var pv=nav.querySelector('#op-pv'), nx=nav.querySelector('#op-nx');
+
+  Q.forEach(function(box,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='qsub'; b.textContent=T.submit; b.disabled=true; b.dataset.qi=i;
+    box.appendChild(b);
+  });
+
+  function goEl(){ return document.getElementById('go'); }
+  function show(i,scroll){
+    if(review) return;
+    cur=Math.max(0,Math.min(Q.length-1,i));
+    for(var k=0;k<Q.length;k++) Q[k].classList.toggle('cur', k===cur);
+    var c=document.getElementById('op-cur'); if(c) c.textContent=cur+1;
+    pv.disabled=(cur===0);
+    var last=(cur===Q.length-1);
+    nx.style.display = last ? 'none' : '';
+    var g=goEl(); if(g) g.style.display = (last || !instant) ? '' : 'none';
+    if(scroll){ var box=Q[cur]; if(box&&box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'start'}); }
+  }
+  pv.addEventListener('click',function(){ show(cur-1,true); });
+  nx.addEventListener('click',function(){ show(cur+1,true); });
+
+  function keyOf(i){
+    var q=window.QS&&window.QS[i]; if(!q) return null;
+    var k=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+    return k.length?k:null;
+  }
+  function letterOf(box,j){ var o=box.querySelector('.opt[data-j="'+j+'"] .mk'); return o?o.textContent:String(j+1); }
+
+  function reveal(i,picked){
+    var box=Q[i], key=keyOf(i); if(!key||revealed[i]) return;
+    revealed[i]=true;
+    var opts=box.querySelectorAll('.opt'), ok=(key.indexOf(picked)>=0);
+    for(var k=0;k<opts.length;k++){ if(key.indexOf(+opts[k].dataset.j)>=0) opts[k].classList.add('right'); }
+    if(!ok){ var sel=box.querySelector('.opt[data-j="'+picked+'"]'); if(sel) sel.classList.add('wrong'); }
+    box.classList.add('locked'); box.classList.add(ok?'ok':'no');
+    var fb=document.createElement('p'); fb.className='fb '+(ok?'fb-ok':'fb-no');
+    fb.textContent = ok ? ('✔ '+T.ok) : ('✘ '+T.no+' — '+T.ans+': '+key.map(function(x){return letterOf(box,x)}).join(' / '));
+    box.appendChild(fb);
+    var sb=box.querySelector('.qsub');
+    if(sb){ sb.disabled=true; sb.classList.remove('on'); sb.classList.add('done'); sb.textContent=T.done; }
+  }
+
+  qsBox.addEventListener('click',function(e){
+    if(review) return;
+    var opt=e.target.closest?e.target.closest('.opt'):null;
+    if(opt){
+      var i=+opt.dataset.i;
+      var sb=Q[i].querySelector('.qsub');
+      if(sb && !revealed[i] && sb.disabled){ sb.disabled=false; sb.classList.add('on'); }
+      return;
+    }
+    var sub=e.target.closest?e.target.closest('.qsub'):null;
+    if(!sub || sub.disabled) return;
+    var j=+sub.dataset.qi;
+    var sel=Q[j].querySelector('.opt.pick');
+    if(!sel) return;
+    var pj=+sel.dataset.j;
+    if(instant){ reveal(j,pj); }
+    else { sub.disabled=true; sub.classList.remove('on'); if(cur<Q.length-1) show(cur+1,true); }
+  },false);
+
+  var start=document.getElementById('start');
+  if(start) start.addEventListener('click',function(){ setTimeout(function(){ show(0,false); },60); });
+
+  var res=document.getElementById('res');
+  if(res && window.MutationObserver){
+    new MutationObserver(function(){
+      if(!res.hidden && !review){
+        review=true;
+        document.body.classList.add('op-review');
+        nav.style.display='none';
+        var g=goEl(); if(g) g.style.display='';
+        var c=document.getElementById('op-cur'); if(c) c.textContent=Q.length;
+      }
+    }).observe(res,{attributes:true,attributeFilter:['hidden']});
+  }
+  show(0,false);
+})();
+</script>
+</body></html>
