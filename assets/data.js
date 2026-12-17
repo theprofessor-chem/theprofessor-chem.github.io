@@ -63,6 +63,8 @@ window.PROF = {
     { track: "lang", chapter: "4", title: "Homework: Lesson 2 - galvanic cells and the production of electrical energy", level: "General Secondary", note: "30 multiple-choice questions + 5 essay questions from the lesson exercises (pp. 237-247) · instant score.", due: "", link: "hw-ch4-l2-en.html" },
     { track: "ar", chapter: "4", title: "واجب الدرس الثالث: تآكل المعادن وحمايتها", level: "ثانوية عامة", note: "٣٠ سؤال اختيار من متعدد + ٤ أسئلة مقالية من تدريبات الدرس (ص٢٤٨–٢٥٧) · تصحيح فوري.", due: "", link: "hw-ch4-l3.html" },
     { track: "lang", chapter: "4", title: "Homework: Lesson 3 - corrosion of metals and their protection", level: "General Secondary", note: "30 multiple-choice questions + 4 essay questions from the lesson exercises (pp. 248-257) · instant score.", due: "", link: "hw-ch4-l3-en.html" },
+    { track: "ar", chapter: "4", title: "واجب الدرس الرابع: من الخلايا الإلكتروليتية إلى ما قبل تطبيقات التحليل الكهربي", level: "ثانوية عامة", note: "٣٠ سؤال اختيار من متعدد + ٤ أسئلة مقالية من تدريبات الدرس (ص٢٥٨–٢٧٢) · تصحيح فوري.", due: "", link: "hw-ch4-l4.html" },
+    { track: "lang", chapter: "4", title: "Homework: Lesson 4 - from electrolytic cells to before the applications of electrolysis", level: "General Secondary", note: "30 multiple-choice questions + 4 essay questions from the lesson exercises (pp. 258-272) · instant score.", due: "", link: "hw-ch4-l4-en.html" },
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
@@ -113,11 +115,14 @@ window.PROF = {
     { track: "lang", chapter: "4", title: "Class quiz: Lesson 2 - galvanic cells and the production of electrical energy", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch4-l2-en.html" },
     { track: "ar", chapter: "4", title: "امتحان حصة: الدرس الثالث - تآكل المعادن وحمايتها", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد · ٢٠ دقيقة · درجة فورية.", url: "quiz-ch4-l3.html" },
     { track: "lang", chapter: "4", title: "Class quiz: Lesson 3 - corrosion of metals and their protection", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · instant score.", url: "quiz-ch4-l3-en.html" },
+    { track: "ar", chapter: "4", title: "امتحان حصة: الدرس الرابع - من الخلايا الإلكتروليتية إلى ما قبل تطبيقات التحليل الكهربي", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد · ٢٠ دقيقة · أسئلة مختلفة عن الواجب · درجة فورية.", url: "quiz-ch4-l4.html" },
+    { track: "lang", chapter: "4", title: "Class quiz: Lesson 4 - from electrolytic cells to before the applications of electrolysis", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch4-l4-en.html" },
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
     // Example: { track: "ar", chapter: "1", title: "تقرير شهر يناير", date: "2027-02-01", note: "ملخص الأداء.", link: "https://..." }
   ]
 };
+
 
 
