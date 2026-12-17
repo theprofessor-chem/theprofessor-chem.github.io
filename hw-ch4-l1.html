@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>الدرس الأول: من بداية الباب إلى ما قبل الخلايا الجلفانية وإنتاج الطاقة الكهربية | ذا بروفيسور</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+.fig{margin:12px 0 6px;text-align:center}
+.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+.eimg{margin:10px 0 4px;text-align:center}
+.eimg img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>ذا بروفيسور</span></a><nav><a href="videos.html">فيديوهات</a><a href="notes.html">مذكرات</a><a href="homework.html" class="on">واجبات</a><a href="exams.html">امتحانات</a><a href="reports.html">نتائج</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← كل الواجبات</a></div>
+<div class="examh"><h1>الدرس الأول: من بداية الباب إلى ما قبل الخلايا الجلفانية وإنتاج الطاقة الكهربية</h1><p>الباب الرابع · ٣٠ سؤال اختيار من متعدد + ٥ أسئلة مقالية · من تدريبات الدرس (ص٢١٦–٢٣٦) · تصحيح فوري</p><div class="pills"><span>30 سؤال</span><span>واجب</span><span>تصحيح فوري</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">ابدأ الواجب</h2><p class="hint" id="reghint">اكتب بياناتك، اختر إجابة واحدة لكل سؤال، ثم اضغط «صحح إجاباتي» لتعرف درجتك والإجابة الصحيحة لكل سؤال.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">تسجيل الدخول / إنشاء حساب</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">ابدأ الواجب</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span>تمت <b id="prog">0</b> من 30</span><div class="pb"><i id="pfill"></i></div><span id="clock">تصحيح فوري</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">لسه فيه أسئلة بدون إجابة. تحب تسلّم برضه؟<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">أيوه، سلّم</button></div>
+<button id="go" class="btn big">صحح إجاباتي</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">نتيجتك</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>من 30</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">جارٍ إرسال نتيجتك للأستاذ…</div>
+<p class="muted">تحت كل سؤال: إجابتك، والإجابة الصحيحة.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">إعادة المحاولة</button>
+</div>
+</div>
+<h2 style="font-size:22px;margin:34px 0 0">أسئلة مقالية</h2>
+<p class="muted">هذه الأسئلة لا تُصحَّح آليًا. اكتب إجابتك في الكراسة.</p><div class="essay"><h3>سؤال 1</h3><div dir="auto" style="font-size:17px;line-height:1.9">الجدول التالي يبين جهد اختزال أيونات بعض العناصر: A = −0.4 V، B = +0.34 V، C = +0.8 V، D = −0.23 V. (أ) أي من هذه العناصر هو أقوى عامل مختزل؟ (ب) أي من هذه العناصر يكون مع قطب الهيدروجين خلية جلفانية لها أعلى e.m.f.؟</div></div><div class="essay"><h3>سؤال 2</h3><div dir="auto" style="font-size:17px;line-height:1.9">خلية جلفانية قطباها من الماغنسيوم والفضة كل منهما مغمور جزئيًا في أحد محاليل أملاحه. [Ag = 108، Mg = 24] (١) وضح بالمعادلة الكيميائية التفاعل الكلي الحادث في الخلية. (٢) احسب النسبة بين مقدار النقص في كتلة الأنود ومقدار الزيادة في كتلة الكاثود في الخلية.</div></div><div class="essay"><h3>سؤال 3</h3><div dir="auto" style="font-size:17px;line-height:1.9">ادرس الجهود التالية: X²⁺(aq) + 2e⁻ → X(s)، E° = −2.87 V ؛ Y²⁺(aq) + 2e⁻ → Y(s)، E° = −0.23 V. ثم حدد هل التفاعل التالي يتم تلقائيًا أم لا؟ مع التعليل واحسب قيمة ΔG° للتفاعل: X(s) + Y²⁺(aq) → X²⁺(aq) + Y(s)</div></div><div class="essay"><h3>سؤال 4</h3><div dir="auto" style="font-size:17px;line-height:1.9">خلية جلفانية تتكون من نصف خلية الفلز (X) ثنائي التكافؤ ونصف خلية الفلز (Y) ثلاثي التكافؤ، فإذا علمت أن تركيز أيونات العنصر Y تقل بمرور الزمن. (١) حدد العامل المؤكسد واتجاه سريان التيار الكهربي. (٢) اكتب التفاعل الكلي الحادث في هذه الخلية.</div></div><div class="essay"><h3>سؤال 5</h3><div dir="auto" style="font-size:17px;line-height:1.9">ادرس أنصاف تفاعلات الأكسدة والاختزال التالية: A → A²⁺ + 2e⁻، E° = 2.375V ؛ B²⁺ + 2e⁻ → B، E° = −0.76V ؛ C → C²⁺ + 2e⁻، E° = 0.23V. (١) حدد قطبين مما سبق لتكوين خلية جلفانية قيمة emf لها 0.53 V؟ (٢) ماذا يحدث لقيمة emf ولاتجاه التيار عند استبدال أنود الخلية السابقة بالقطب الثالث؟</div></div>
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">ذا بروفيسور · أحمد جمال · كيمياء الثانوية العامة</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "أي المعادلات التالية تعبر عن نصف تفاعل اختزال؟", "o": ["Fe²⁺ + e⁻ → Fe³⁺", "Fe³⁺ + e⁻ → Fe²⁺", "Fe²⁺ → Fe³⁺ + e⁻", "Fe³⁺ → Fe²⁺ + e⁻"], "a": 2, "t": null, "img": null}, {"q": "من التفاعل الآتي: 2I⁻(aq) + 2Fe³⁺(aq) → I2(s) + 2Fe²⁺(aq). أي مما يلي يُعد صحيحًا؟", "o": ["أيون اليوديد يُختزل باكتساب إلكترون", "أيون اليوديد يتأكسد بفقد إلكترون", "أيون الحديد III يتأكسد باكتساب إلكترون", "أيون الحديد III يُختزل بفقد إلكترون"], "a": 2, "t": null, "img": null}, {"q": "أي المعادلات التالية لا تعبر عن تفاعل أكسدة واختزال؟", "o": ["Mg + 2HCl → MgCl2 + H2", "Fe + CuSO4 → FeSO4 + Cu", "CH4 + 2O2 → CO2 + 2H2O", "CuO + 2HCl → CuCl2 + H2O"], "a": 4, "t": null, "img": null}, {"q": "أي المعادلات الآتية تمثل معادلة أكسدة واختزال موزونة بشكل صحيح؟", "o": ["Cr2O7²⁻ + Sn²⁺ + 14H⁺ → 2Cr³⁺ + 7H2O + Sn⁴⁺", "Cr2O7²⁻ + 3Sn²⁺ + 14H⁺ → 2Cr³⁺ + 7H2O + 3Sn⁴⁺", "Cr2O7²⁻ + 3Sn²⁺ + 14H⁺ → Cr³⁺ + 7H2O + 3Sn⁴⁺", "Cr2O7²⁻ + 3Sn²⁺ + 14H⁺ → 2Cr³⁺ + 7H2O + Sn⁴⁺"], "a": 2, "t": null, "img": null}, {"q": "عند غمر شريحة خارصين في محلول مائي من كبريتات النحاس II، تحدث جميع التغيرات التالية ما عدا .........", "o": ["تختزل كاتيونات النحاس II إلى ذرات النحاس", "يزداد تركيز كاتيونات الخارصين في المحلول", "يبهت لون المحلول الأزرق تدريجيًا حتى يختفي", "يمكن الحصول على طاقة كهربية"], "a": 4, "t": null, "img": null}, {"q": "أي مما يلي صحيح عن خلية دانيال بعد تشغيلها؟", "o": ["الخارصين هو القطب السالب ويعمل كعامل مختزل", "النحاس هو القطب الموجب ويعمل كعامل مؤكسد", "يزداد تركيز محلول كبريتات النحاس II وتزداد كتلة لوح الخارصين", "يزداد تركيز محلول كبريتات الخارصين وتقل كتلة لوح النحاس"], "a": 1, "t": null, "img": null}, {"q": "أي من المواد الآتية غير مناسبة لتكوين خلية جلفانية؟ (الجدول: محلول نصف خلية الأنود | محلول نصف خلية الكاثود | محلول القنطرة الملحية)", "o": ["كبريتات الألومنيوم | كبريتات النحاس II | كبريتات البوتاسيوم", "كبريتات الخارصين | كبريتات النحاس II | كلوريد البوتاسيوم", "كلوريد المنغنيز II | كلوريد النحاس II | نترات الفضة", "كلوريد الألومنيوم | كلوريد النحاس II | كبريتات الصوديوم"], "a": 3, "t": null, "img": null}, {"q": "في خلية جلفانية تتكون من القطبين A و B، إذا علمت أن القطب B يمثل القطب الموجب في الخلية أثناء تشغيلها، فأي مما يلي صحيح؟", "o": ["تسري الإلكترونات في السلك الخارجي من B إلى A", "تتحرك الكاتيونات عبر القنطرة الملحية باتجاه A", "كتلة القطب A تزداد بعد فترة من تشغيل الخلية", "تركيز أيونات A يزداد في محلول نصف خليته"], "a": 4, "t": null, "img": null}, {"q": "الشكل المقابل يُعبر عن أحد الخلايا الجلفانية، إذا علمت أن كتلة قطب الفضة تزداد بمرور الزمن، فإن المعادلة الأيونية الموزونة المُعبرة عن التفاعل الكلي بالخلية هي ......... (قطب Ni في Ni(NO3)2 1M وقطب Ag في AgNO3 1M)", "o": ["Ni⁺(aq) + Ag(s) → Ag⁺(aq) + Ni(s)", "Ni(s) + Ag⁺(aq) → Ag(s) + Ni⁺(aq)", "Ni²⁺(aq) + 2Ag(s) → 2Ag⁺(aq) + Ni(s)", "Ni(s) + 2Ag⁺(aq) → 2Ag(s) + Ni²⁺(aq)"], "a": 4, "t": null, "img": null}, {"q": "في خلية جلفانية مكونة من قطب مغنسيوم في محلول Mg²⁺ وقطب فضة في محلول Ag⁺، أي المعادلات التالية تمثل التفاعل الكلي للأكسدة والاختزال الحادث في الخلية؟", "o": ["Mg(s) + 2Ag⁺(aq) → Mg²⁺(aq) + 2Ag(s)", "Mg²⁺(aq) + 2Ag(s) → Mg(s) + 2Ag⁺(aq)", "2Mg(s) + Ag⁺(aq) → 2Mg²⁺(aq) + Ag(s)", "Mg(s) + Ag⁺(aq) → Mg²⁺(aq) + Ag(s)"], "a": 1, "t": null, "img": null}, {"q": "أي التغيرات التالية تؤدي لزيادة زمن استهلاك خلية دانيال؟", "o": ["إضافة قطرات من محلول كلوريد الباريوم إلى نصف خلية النحاس", "إضافة قطرات من محلول نترات الكالسيوم إلى نصف خلية الخارصين", "زيادة تركيز أيونات النحاس وزيادة كتلة قطب الخارصين", "زيادة كتلة قطب النحاس وزيادة تركيز أيونات الخارصين"], "a": 3, "t": null, "img": null}, {"q": "خلية جلفانية مكونة من قطبي الفضة والنحاس كل في محلول أيوناته، فأي الإجابات التالية تعبر عن تأثير إضافة قطرات من حمض الهيدروكلوريك في كل من نصفي الخلية؟ (الجدول: تركيز أيون الفضة | تركيز أيون النحاس II | زمن استهلاك البطارية)", "o": ["يزداد | يقل | يقل", "يقل | لا يتغير | يقل", "يقل | يزداد | لا يتغير", "يزداد | يقل | يزداد"], "a": 2, "t": null, "img": null}, {"q": "في الخلية الجلفانية التي قطباها الماغنسيوم والرصاص، إذا كانت كتلة الماغنسيوم المستهلكة تساوي 7.2 g، فإن كتلة الرصاص المترسبة تساوي ......... (Mg = 24، Pb = 207)", "o": ["62.1 g، وتترسب على القطب الموجب", "124.2 g، وتترسب على القطب السالب", "31.05 g، وتترسب على الأنود", "207 g، وتترسب على الكاثود"], "a": 1, "t": null, "img": null}, {"q": "باستخدام الجدول التالي: (Cr³⁺ + 3e⁻ → Cr، E° = −0.74 V) و (Cu²⁺ + 2e⁻ → Cu، E° = +0.34 V). أي مما يلي يُعد صحيحًا عند تشغيل الخلية الجلفانية المكونة من عنصري النحاس والكروم؟ (Cu = 63.5، Cr = 52)", "o": ["النقص في كتلة الأنود < الزيادة في كتلة الكاثود، يزداد تركيز أيونات الكروم III", "النقص في كتلة الأنود < الزيادة في كتلة الكاثود، يزداد تركيز أيونات النحاس II", "النقص في كتلة الأنود < الزيادة في كتلة الكاثود، يقل تركيز أيونات الكروم III", "النقص في كتلة الأنود > الزيادة في كتلة الكاثود، يقل تركيز أيونات النحاس II"], "a": 1, "t": null, "img": null}, {"q": "خلية جلفانية مكونة من عنصرين هما (X)، (Y) جهد تأكسدهما على الترتيب (0.4 V)، (−0.6 V)؛ فإن emf لها تساوي ......... والعامل المؤكسد هو .........", "o": ["−1 V / أيونات X", "1 V / أيونات Y", "1 V / أيونات X", "−1 V / ذرات Y"], "a": 2, "t": null, "img": null}, {"q": "إذا علمت أن معادلات أنصاف التفاعلات القياسية لكل من القطبين A و B هي كما يلي: A²⁺(aq) + 2e⁻ → A(s)، E° = −0.40 V و B³⁺(aq) + 3e⁻ → B(s)، E° = −0.74 V. أي مما يلي يُعد صحيحًا عند تكوين خلية جلفانية من هذين القطبين؟", "o": ["الأنود هو A، و emf = +0.34 V", "الأنود هو B، و emf = +0.34 V", "الأنود هو A، و emf = +1.14 V", "الأنود هو B، و emf = +1.14 V"], "a": 2, "t": null, "img": null}, {"q": "خلية جلفانية قطباها هما X، Y، لوحظ سريان الأنيونات عبر القنطرة في اتجاه نصف خلية القطب Y أثناء عمل الخلية. أي مما يلي غير صحيح؟", "o": ["جهد اختزال X⁺ أصغر من جهد اختزال Y⁺", "جهد أكسدة X أصغر من جهد أكسدة Y", "القطب X يمثل القطب الموجب للخلية", "تسري الإلكترونات نحو القطب X"], "a": 1, "t": null, "img": null}, {"q": "خلية جلفانية مكونة من قطبي الألومنيوم والكادميوم: إذا علمت أن: Al(s) → Al³⁺(aq) + 3e⁻، E° = +1.67 V و Cd²⁺(aq) + 2e⁻ → Cd(s)، E° = −0.402 V. أي مما يلي يعبر عن الأنود أو الكاثود، وقيمة emf للخلية؟", "o": ["قطب الألومنيوم أنود، emf = +1.268 V", "قطب الكادميوم أنود، emf = +0.268 V", "قطب الكادميوم كاثود، emf = −1.268 V", "قطب الألومنيوم كاثود، emf = −1.268 V"], "a": 1, "t": null, "img": null}, {"q": "ادرس الشكل التالي الذي يمثل إحدى الخلايا الجلفانية: (قطب Ni في Ni(NO3)2 1M وقطب Zn في Zn(NO3)2 1M؛ Zn²⁺ + 2e⁻ → Zn، E° = −0.76 V و Ni²⁺ + 2e⁻ → Ni، E° = −0.25 V). أي مما يلي صحيح عن هذه الخلية؟ (الجدول: emf | القطب الذي تقل كتلته)", "o": ["+0.51 V | الخارصين", "+0.51 V | النيكل", "+1.01 V | الخارصين", "+1.01 V | النيكل"], "a": 1, "t": null, "img": null}, {"q": "خلية جلفانية مكونة من القطبين B، A وكانت قراءة الفولتميتر 1.39 V، إذا كان جهد أكسدة القطب B يساوي +0.28 V، والإلكترونات تنتقل من القطب A إلى القطب B. أي مما يلي يساوي جهد اختزال A³⁺؟", "o": ["−0.28 V", "+1.67 V", "−1.67 V", "+1.11 V"], "a": 3, "t": null, "img": null}, {"q": "المعادلات التالية تعبر عن تفاعلي نصفي خلية كهربية: A²⁺(aq) + 2e⁻ → A⁰(s)، E° = −0.409 V و 2B⁺(aq) + 2e⁻ → 2B⁰(s)، E° = +0.8 V. أي مما يلي صحيح في الخلية الجلفانية المكونة من العنصرين (A)، (B)؟", "o": ["(A): كاثود، وعدد مولات (A) المترسبة نصف عدد مولات (B) الذائبة في نفس الزمن", "(A): أنود، وعدد مولات (A) المترسبة ضعف عدد مولات (B) الذائبة في نفس الزمن", "(B): كاثود، وعدد مولات (A) الذائبة نصف عدد مولات (B) المترسبة في نفس الزمن", "(B): أنود، وعدد مولات (A) الذائبة ضعف عدد مولات (B) المترسبة في نفس الزمن"], "a": 3, "t": null, "img": null}, {"q": "اثنان من الخلايا الجلفانية، الأولى من فلزين X و Y، والثانية من فلزين Z و W. إذا علمت أن: X²⁺ + 2e⁻ → X، E° = −0.44 V؛ Y²⁺ + 2e⁻ → Y، E° = +0.34 V؛ Z²⁺ + 2e⁻ → Z، E° = −0.76 V؛ W²⁺ + 2e⁻ → W، E° = −0.13 V. أي مما يلي يُعد صحيحًا؟ (الجدول: اتجاه حركة الإلكترونات في الخلية الأولى | القطب الذي تقل كتلته في الخلية الثانية)", "o": ["من X إلى Y | W", "من Y إلى X | W", "من X إلى Y | Z", "من Y إلى X | Z"], "a": 3, "t": null, "img": null}, {"q": "أي مما يلي لا يتناسب مع قطب الهيدروجين القياسي عند الظروف القياسية؟", "o": ["قيمة جهد الاختزال القياسي له = Zero", "يمكن أن يستخدم كأنود أو ككاثود", "الضغط الجزئي للهيدروجين يساوي 1 atm", "تركيز حمض الكبريتيك المستخدم 1 M"], "a": 4, "t": null, "img": null}, {"q": "عند عمل خلية جلفانية من كاثود خلية دانيال وقطب الهيدروجين القياسي، فإن قيمة pH في قطب الهيدروجين القياسي ......... بمرور الزمن والعامل المؤكسد في الخلية هو .........", "o": ["تزداد / غاز الهيدروجين", "لا تتغير / أيونات الهيدروجين", "تقل / أيونات النحاس", "لا تتغير / ذرات النحاس"], "a": 3, "t": null, "img": null}, {"q": "اثنان من الخلايا الجلفانية: الخلية الأولى تتكون من فلز A وقطب الهيدروجين القياسي SHE الذي تزداد في محلوله قيمة pOH بعد تشغيلها؛ الخلية الثانية تتكون من فلز B وقطب الهيدروجين القياسي SHE الذي تقل في محلوله قيمة pOH بعد تشغيلها. أي مما يلي يُعد صحيحًا بعد تشغيل الخليتين؟ (الجدول: كتلة A | تركيز محلول B)", "o": ["تقل | يزداد", "تزداد | يقل", "تقل | يقل", "تزداد | يزداد"], "a": 3, "t": null, "img": null}, {"q": "خلية جلفانية مكونة من قطب الحديد وقطب الهيدروجين القياسي، فإن كل ما يلي صحيح ما عدا .........", "o": ["قيمة emf للخلية تمثل جهد اختزال الحديد", "يزداد تركيز كاتيونات الحديد في نصف خلية الحديد", "تزداد قيمة pH في قطب الهيدروجين القياسي", "تقل كتلة قطب الحديد في نصف خلية الحديد"], "a": 1, "t": null, "img": null}, {"q": "اثنان من الخلايا الجلفانية: الأولى تتكون من فلز X وقطب الهيدروجين القياسي SHE؛ الثانية تتكون من فلز Y وقطب الهيدروجين القياسي SHE. إذا علمت أن H⁺ عامل مؤكسد أضعف من Y²⁺، بينما H⁺ عامل مؤكسد أقوى من X²⁺. ماذا يحدث لقيمة pH للمحلول في نصف خلية الهيدروجين بعد تشغيل كلا الخليتين؟", "o": ["تقل في الأولى وتقل في الثانية", "تزداد في الأولى وتزداد في الثانية", "تزداد في الأولى وتقل في الثانية", "تقل في الأولى وتزداد في الثانية"], "a": 3, "t": null, "img": null}, {"q": "عند تكوين خلية جلفانية من عنصرين أحدهما متوسط النشاط الكيميائي (X) والآخر محدود النشاط (Y) واستخدم المحلول AB في القنطرة الملحية في الخلية؛ فإن كل العبارات التالية صحيحة ما عدا .........", "o": ["تقل كتلة القطب X وتتجه A⁺ نحو نصف خلية Y", "تزداد كتلة القطب Y وتتجه B⁻ نحو نصف خلية X", "تتحرك الإلكترونات من X إلى Y", "يمثل Y القطب السالب و X يمثل القطب الموجب"], "a": 4, "t": null, "img": null}, {"q": "أي مما يلي يحدث عند وضع ساق من كل من Zn، Fe، Ag، Al في محلول كبريتات نحاس II كل على حدة؟ علمًا بأن جهود الاختزال القياسية لأيونات الفلزات: Fe = −0.41 V، Cu = +0.34 V، Zn = −0.76 V، Ag = +0.8 V، Al = −1.67 V", "o": ["تتأكل الفضة أسرع من تأكل الخارصين", "يتغطى ساق الفضة بالنحاس", "يتأكل الخارصين أسرع من تأكل الحديد", "يتأكل الخارصين أسرع من تأكل الألومنيوم"], "a": 3, "t": null, "img": null}, {"q": "المعادلة التالية: Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H2(g) تمثل التفاعل الكلي لخلية جلفانية، ومنه نستدل على أن .........", "o": ["الخارصين عامل مختزل أقوى من الهيدروجين", "الخارصين عامل مؤكسد أقوى من الهيدروجين", "جهد اختزال الخارصين أكبر من جهد اختزال الهيدروجين", "الخارصين يلي الهيدروجين في السلسلة الكهروكيميائية"], "a": 1, "t": null, "img": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "الباب الرابع - واجب الدرس الأول", TOTAL = 30;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='سجّل دخولك الأول';
+      rh.textContent='نتيجتك بتتسجل على حسابك، وتقدر ترجع تشوفها في أي وقت.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='جاهز يا '+uname+'؟';
+    rh.textContent=LESSON+' — نتيجتك هتتسجل على حسابك.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['أ','ب','ج','د'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function fig(s){return s?'<div class="fig"><img src="'+s+'" alt=""></div>':''}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'تصحيح فوري';
+    var m=Math.floor(left/60),s=left%60;
+    return 'الوقت المتبقي '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+fig(q.img)+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='لسه فيه '+(TOTAL-answered)+' سؤال بدون إجابة. تحب تسلّم برضه؟';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      var okList=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+      var okTxt=okList.map(function(x){return LET[x]}).join(' / ');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(okList.indexOf(j)>=0)b.classList.add('right');
+        if(picked[i]===j&&okList.indexOf(j)<0)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='لم تُجب — الإجابة الصحيحة: '+okTxt;box.classList.add('no');lines.push((i+1)+')—')}
+      else if(okList.indexOf(picked[i])>=0){score++;ans.textContent='✔ إجابتك صحيحة ('+LET[picked[i]]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[picked[i]]+'✓')}
+      else{ans.textContent='✘ إجابتك: '+LET[picked[i]]+' — الصحيحة: '+okTxt;box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+okTxt+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='نتيجتك يا '+st.name;
+    var m=pct>=90?'ممتاز!':pct>=75?'جيد جدًا، راجع الأخطاء البسيطة.':pct>=50?'محتاج مراجعة للدرس تاني.':'راجع الدرس تاني وحاول مرة أخرى.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' سؤال بدون إجابة · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'امتحان حصة':'واجب')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'رقم التسليم':uid,
+      from_name:'منصة ذا بروفيسور',
+      'اسم الطالب':st.name,'اسم المستخدم':st.name,'الدرس':LESSON,
+      'النوع':KIND==='quiz'?'امتحان حصة':'واجب',
+      'الدرجة':score+' من '+TOTAL,'النسبة':pct+'%','الأسئلة المُجابة':(TOTAL-blank)+' من '+TOTAL,
+      'الإجابات':lines.join(' '),'وقت التسليم':new Date().toLocaleString('ar-EG')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='جارٍ إرسال نتيجتك للأستاذ…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ تم إرسال نتيجتك للأستاذ على الإيميل.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>لم نتأكد من وصول النتيجة للأستاذ.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">إعادة إرسال النتيجة</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('السلام عليكم أ. أحمد، أنا '+st.name+'. نتيجتي في '+LESSON+': '+score+' من '+TOTAL+'.')+'">أو ابعت النتيجة واتساب</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='جارٍ الإرسال…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'إخفاء الإجابة النموذجية':'اعرض الإجابة النموذجية'})
+  });
+})();
+</script>
+<!--onepage-v5-->
+<style id="onepage-css">
+#qs .q{display:none}
+#qs .q.cur{display:block}
+#qs .q{scroll-margin-top:70px}
+body.op-review #qs .q{display:block}
+#qs .q.locked .opt{pointer-events:none}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding-bottom:28px}
+@media (max-width:520px){.qnav{flex-direction:column-reverse;gap:12px}.qnav .navbtn{width:100%;text-align:center}}
+.qnav .navbtn{padding:11px 18px;border-radius:13px;font-size:16px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--teal2);cursor:pointer}
+.qnav .navbtn[disabled]{opacity:.35;cursor:default}
+.qnav .navbtn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.qcnt{font-size:15px;color:#5a6b73;font-weight:600}
+.qsub{display:block;width:100%;margin:12px 0 2px;padding:12px 16px;border-radius:13px;border:1px solid var(--line);background:#eef1f2;color:#8a949a;font-size:17px;font-weight:700;cursor:not-allowed}
+.qsub.on{background:var(--teal);color:#fff;border-color:var(--teal);cursor:pointer}
+.qsub.done{background:#e4f1f0;color:var(--teal2);border-color:#bcdcd8;cursor:default}
+.fb{margin:10px 0 2px;font-size:17px;font-weight:700;border-radius:12px;padding:9px 13px;line-height:1.7}
+.fb-ok{background:#eaf7ec;color:#2f7d43;border:1px solid #9dd3a8}
+.fb-no{background:#fbeae7;color:#b23c2e;border:1px solid #e5a9a2}
+#qs .q.ok{border-color:#9dd3a8}
+#qs .q.no{border-color:#e5a9a2}
+</style>
+
+<script id="onepage-js">
+(function(){
+  var EN = (document.documentElement.lang||'').slice(0,2).toLowerCase()==='en';
+  var T = EN
+    ? {q:'Question', of:'of', prev:'← Previous', next:'Next →', ok:'Correct', no:'Wrong', ans:'The correct answer is', submit:'Submit', done:'Answered'}
+    : {q:'السؤال', of:'من', prev:'→ السابق', next:'التالي ←', ok:'صح', no:'غلط', ans:'الإجابة الصحيحة', submit:'تسليم', done:'تم التسليم'};
+  var sheet=document.getElementById('sheet'), qsBox=document.getElementById('qs');
+  if(!sheet||!qsBox) return;
+  var Q=[].slice.call(qsBox.querySelectorAll('.q'));
+  if(Q.length<2) return;
+  var KIND=(typeof window.KIND!=='undefined')?window.KIND:'hw';
+  var instant=(KIND!=='quiz');
+  var cur=0, revealed={}, review=false;
+
+  var bar=sheet.querySelector('.qbar');
+  if(bar){ var sp=bar.querySelector('span'); if(sp) sp.innerHTML=T.q+' <b id="op-cur">1</b> '+T.of+' '+Q.length; }
+
+  var nav=document.createElement('div'); nav.className='qnav';
+  nav.innerHTML='<button type="button" class="navbtn" id="op-pv">'+T.prev+'</button>'+
+                '<button type="button" class="navbtn primary" id="op-nx">'+T.next+'</button>';
+  qsBox.parentNode.insertBefore(nav, qsBox.nextSibling);
+  var pv=nav.querySelector('#op-pv'), nx=nav.querySelector('#op-nx');
+
+  Q.forEach(function(box,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='qsub'; b.textContent=T.submit; b.disabled=true; b.dataset.qi=i;
+    box.appendChild(b);
+  });
+
+  function goEl(){ return document.getElementById('go'); }
+  function show(i,scroll){
+    if(review) return;
+    cur=Math.max(0,Math.min(Q.length-1,i));
+    for(var k=0;k<Q.length;k++) Q[k].classList.toggle('cur', k===cur);
+    var c=document.getElementById('op-cur'); if(c) c.textContent=cur+1;
+    pv.disabled=(cur===0);
+    var last=(cur===Q.length-1);
+    nx.style.display = last ? 'none' : '';
+    var g=goEl(); if(g) g.style.display = (last || !instant) ? '' : 'none';
+    if(scroll){ var box=Q[cur]; if(box&&box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'start'}); }
+  }
+  pv.addEventListener('click',function(){ show(cur-1,true); });
+  nx.addEventListener('click',function(){ show(cur+1,true); });
+
+  function keyOf(i){
+    var q=window.QS&&window.QS[i]; if(!q) return null;
+    var k=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+    return k.length?k:null;
+  }
+  function letterOf(box,j){ var o=box.querySelector('.opt[data-j="'+j+'"] .mk'); return o?o.textContent:String(j+1); }
+
+  function reveal(i,picked){
+    var box=Q[i], key=keyOf(i); if(!key||revealed[i]) return;
+    revealed[i]=true;
+    var opts=box.querySelectorAll('.opt'), ok=(key.indexOf(picked)>=0);
+    for(var k=0;k<opts.length;k++){ if(key.indexOf(+opts[k].dataset.j)>=0) opts[k].classList.add('right'); }
+    if(!ok){ var sel=box.querySelector('.opt[data-j="'+picked+'"]'); if(sel) sel.classList.add('wrong'); }
+    box.classList.add('locked'); box.classList.add(ok?'ok':'no');
+    var fb=document.createElement('p'); fb.className='fb '+(ok?'fb-ok':'fb-no');
+    fb.textContent = ok ? ('✔ '+T.ok) : ('✘ '+T.no+' — '+T.ans+': '+key.map(function(x){return letterOf(box,x)}).join(' / '));
+    box.appendChild(fb);
+    var sb=box.querySelector('.qsub');
+    if(sb){ sb.disabled=true; sb.classList.remove('on'); sb.classList.add('done'); sb.textContent=T.done; }
+  }
+
+  qsBox.addEventListener('click',function(e){
+    if(review) return;
+    var opt=e.target.closest?e.target.closest('.opt'):null;
+    if(opt){
+      var i=+opt.dataset.i;
+      var sb=Q[i].querySelector('.qsub');
+      if(sb && !revealed[i] && sb.disabled){ sb.disabled=false; sb.classList.add('on'); }
+      return;
+    }
+    var sub=e.target.closest?e.target.closest('.qsub'):null;
+    if(!sub || sub.disabled) return;
+    var j=+sub.dataset.qi;
+    var sel=Q[j].querySelector('.opt.pick');
+    if(!sel) return;
+    var pj=+sel.dataset.j;
+    if(instant){ reveal(j,pj); }
+    else { sub.disabled=true; sub.classList.remove('on'); if(cur<Q.length-1) show(cur+1,true); }
+  },false);
+
+  var start=document.getElementById('start');
+  if(start) start.addEventListener('click',function(){ setTimeout(function(){ show(0,false); },60); });
+
+  var res=document.getElementById('res');
+  if(res && window.MutationObserver){
+    new MutationObserver(function(){
+      if(!res.hidden && !review){
+        review=true;
+        document.body.classList.add('op-review');
+        nav.style.display='none';
+        var g=goEl(); if(g) g.style.display='';
+        var c=document.getElementById('op-cur'); if(c) c.textContent=Q.length;
+      }
+    }).observe(res,{attributes:true,attributeFilter:['hidden']});
+  }
+  show(0,false);
+})();
+</script>
+</body></html>
