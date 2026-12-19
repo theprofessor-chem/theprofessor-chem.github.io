@@ -65,6 +65,8 @@ window.PROF = {
     { track: "lang", chapter: "4", title: "Homework: Lesson 3 - corrosion of metals and their protection", level: "General Secondary", note: "30 multiple-choice questions + 4 essay questions from the lesson exercises (pp. 248-257) · instant score.", due: "", link: "hw-ch4-l3-en.html" },
     { track: "ar", chapter: "4", title: "واجب الدرس الرابع: من الخلايا الإلكتروليتية إلى ما قبل تطبيقات التحليل الكهربي", level: "ثانوية عامة", note: "٣٠ سؤال اختيار من متعدد + ٤ أسئلة مقالية من تدريبات الدرس (ص٢٥٨–٢٧٢) · تصحيح فوري.", due: "", link: "hw-ch4-l4.html" },
     { track: "lang", chapter: "4", title: "Homework: Lesson 4 - from electrolytic cells to before the applications of electrolysis", level: "General Secondary", note: "30 multiple-choice questions + 4 essay questions from the lesson exercises (pp. 258-272) · instant score.", due: "", link: "hw-ch4-l4-en.html" },
+    { track: "ar", chapter: "4", title: "واجب الدرس الخامس: تطبيقات التحليل الكهربي", level: "ثانوية عامة", note: "٣٠ سؤال اختيار من متعدد + ٥ أسئلة مقالية من تدريبات الدرس (ص٢٧٣–٢٨٣) · تصحيح فوري.", due: "", link: "hw-ch4-l5.html" },
+    { track: "lang", chapter: "4", title: "Homework: Lesson 5 - applications of electrolysis", level: "General Secondary", note: "30 multiple-choice questions + 5 essay questions from the lesson exercises (pp. 273-283) · instant score.", due: "", link: "hw-ch4-l5-en.html" },
   ],
   chapters: [
     // Folders for the exams page. id is used in each exam's "chapter" field.
