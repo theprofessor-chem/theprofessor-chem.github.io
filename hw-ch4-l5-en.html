@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>Lesson 5: applications of electrolysis | The Professor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+.fig{margin:12px 0 6px;text-align:center}
+.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+.eimg{margin:10px 0 4px;text-align:center}
+.eimg img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>The Professor</span></a><nav><a href="videos.html">Videos</a><a href="notes.html">Notes</a><a href="homework.html" class="on">Homework</a><a href="exams.html">Exams</a><a href="reports.html">Results</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← All homework</a></div>
+<div class="examh"><h1>Lesson 5: applications of electrolysis</h1><p>Chapter Four · 30 multiple-choice questions + 5 essay questions · from the lesson exercises (pp. 273-283) · instant marking</p><div class="pills"><span>30 questions</span><span>Homework</span><span>Instant marking</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">Start the homework</h2><p class="hint" id="reghint">Choose one answer for each question, then press “Check my answers” to see your score and the correct answer for every question.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">Sign in / Create account</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">Start homework</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span><b id="prog">0</b> of 30 done</span><div class="pb"><i id="pfill"></i></div><span id="clock">Instant marking</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">Some questions are still unanswered. Submit anyway?<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">Yes, submit</button></div>
+<button id="go" class="btn big">Check my answers</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">Your result</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>out of 30</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">Sending your result to the teacher…</div>
+<p class="muted">Under each question: your answer and the correct one.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">Try again</button>
+</div>
+</div>
+<h2 style="font-size:22px;margin:34px 0 0">Essay questions</h2>
+<p class="muted">These questions are not marked automatically. Write your answer in your notebook.</p><div class="essay"><h3>Question 1</h3><div dir="auto" style="font-size:17px;line-height:1.9">The figure shows an electroplating cell: (1) Write the reaction taking place at the copper electrode. (2) Which is preferable to use as the electrolyte, copper(II) sulphide or copper(II) sulphate? Give the reason.</div></div><div class="essay"><h3>Question 2</h3><div dir="auto" style="font-size:17px;line-height:1.9">The figure shows two electrolytic cells connected in series through which the same quantity of electricity has passed. Study it carefully, then answer: (1) Cells 1 and 2 represent one of the applications of electrolysis; name this application with an explanation. (2) Calculate the ratio between the number of moles of copper deposited in cell (1) and the number of moles of nickel deposited in cell (2).</div></div><div class="essay"><h3>Question 3</h3><div dir="auto" style="font-size:17px;line-height:1.9">From the following figure: the mass of the electrode connected to the battery&#x27;s anode was 15g and the mass of the electrode connected to the battery&#x27;s cathode was 20g; after the electrolysis ended and the whole anode electrode was consumed, the mass of the impurities settled at the bottom of the cell was 9.2g. (Ag = 108) What happens to the concentration of silver ions in the electrolyte after the electrolysis ends? Deduce the quantity of electricity that passed through the cell.</div></div><div class="essay"><h3>Question 4</h3><div dir="auto" style="font-size:17px;line-height:1.9">In the industrial extraction of aluminium, if 4.5g of aluminium are obtained: (1) Calculate the number of moles of oxygen evolved at the anode during the same period. (2) Calculate the mass of carbon that was corroded from the graphite anode tubes during the same period. [Al = 27, O = 16, C = 12]</div></div><div class="essay"><h3>Question 5</h3><div dir="auto" style="font-size:17px;line-height:1.9">You have an impure silver rod containing impurities of zinc, iron and gold, and it is to be purified. Given the table of reduction potentials: Au = +1.4V, Fe = −0.409V, Zn = −0.76V, Ag = +0.8V. (1) Write the reaction(s) taking place at the cathode. (2) Determine the substance(s) that settle below the anode.</div></div>
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">The Professor · Ahmed Gamal · Secondary Chemistry</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "Which of the following reactions takes place at the positive electrode in an electrolytic plating cell used to coat an iron fork with a layer of silver?", "o": ["Ag(s) → Ag⁺(aq) + e⁻", "Ag⁺(aq) + e⁻ → Ag(s)", "Fe(s) → Fe²⁺(aq) + 2e⁻", "Fe²⁺(aq) + 2e⁻ → Fe(s)"], "a": 1, "t": null, "img": null}, {"q": "Which of the following is correct when a medal is plated with copper using copper(II) sulphate solution?", "o": ["Mass of the copper electrode: decreases — mass of the medal: increases — concentration of the solution: decreases", "Mass of the copper electrode: increases — mass of the medal: decreases — concentration of the solution: increases", "Mass of the copper electrode: decreases — mass of the medal: increases — concentration of the solution: stays constant", "Mass of the copper electrode: increases — mass of the medal: decreases — concentration of the solution: stays constant"], "a": 3, "t": null, "img": null}, {"q": "The figure shows an iron fork being plated with a layer of silver using a silver electrode, both dipped in silver nitrate solution AgNO₃(aq). Which of the following is correct after the electrolysis?", "o": ["Mass of the anode: decreases — mass of the cathode: increases — reaction at the anode: Ag⁺ + e⁻ → Ag", "Mass of the anode: decreases — mass of the cathode: increases — reaction at the anode: Ag → Ag⁺ + e⁻", "Mass of the anode: increases — mass of the cathode: decreases — reaction at the anode: Ag⁺ + e⁻ → Ag", "Mass of the anode: increases — mass of the cathode: decreases — reaction at the anode: Ag → Ag⁺ + e⁻"], "a": 2, "t": null, "img": null}, {"q": "To plate an iron key with a layer of silver electrolytically, an electrolytic cell containing silver nitrate solution (AgNO₃) is set up. Which of the following is correct about this process?", "o": ["The key is connected to the positive terminal of the battery, and the silver electrode to the negative terminal", "The key is connected to the negative terminal of the battery, and the silver electrode to the positive terminal", "The mass of the anode decreases and the concentration of the silver nitrate solution increases after some time of operation", "The mass of the cathode increases and the concentration of the silver nitrate solution decreases after some time of operation"], "a": 2, "t": null, "img": null}, {"q": "While plating an iron piece with chromium metal, using chromium(III) sulphate solution and a rod of pure chromium, which of the following is NOT correct?", "o": ["The iron piece must be connected to the negative terminal of the current source so that it becomes the cathode", "The oxidation reaction of the chromium electrode takes place, where chromium atoms are oxidised to Cr³⁺ ions", "The concentration of chromium ions in the solution decreases with time as a result of their reduction at the cathode", "The reduction half-reaction that takes place to plate the iron is Cr³⁺(aq) + 3e⁻ → Cr(s)"], "a": 3, "t": null, "img": null}, {"q": "When plating an iron spoon with a layer of nickel electrolytically using a rod of pure nickel, which of the following is correct?", "o": ["Positive electrode: iron — electrolyte: NiSO₄ — concentration of the electrolyte after plating: stays constant", "Positive electrode: iron — electrolyte: NiCO₃ — concentration of the electrolyte after plating: decreases", "Positive electrode: nickel — electrolyte: Ni(NO₃)₂ — concentration of the electrolyte after plating: increases", "Positive electrode: nickel — electrolyte: NiSO₄ — concentration of the electrolyte after plating: stays constant"], "a": 4, "t": null, "img": null}, {"q": "When metal (A) is plated electrolytically with a thin layer of metal (B), which of the following reactions takes place correctly?", "o": ["At the anode: A° → A²⁺ + 2e⁻", "At the cathode: A²⁺ + 2e⁻ → A°", "At the anode: B° → B²⁺ + 2e⁻", "At the cathode: B° + 2e⁻ → B²⁺"], "a": 3, "t": null, "img": null}, {"q": "When an aluminium jug is plated with a layer of gold using an electrolytic cell whose anode is a pure gold rod and whose electrolyte is gold(III) chloride solution of concentration 2M, which of the following is likely to be correct after the plating is finished?", "o": ["Mass of the gold rod: decreases by 10g — mass of the jug: increases by 5g — concentration of the electrolyte: 0.5M", "Mass of the gold rod: decreases by 5g — mass of the jug: increases by 5g — concentration of the electrolyte: 2M", "Mass of the gold rod: increases by 10g — mass of the jug: decreases by 5g — concentration of the electrolyte: 2M", "Mass of the gold rod: decreases by 5g — mass of the jug: increases by 10g — concentration of the electrolyte: 0.5M"], "a": 2, "t": null, "img": null}, {"q": "When an iron object is plated with a layer of chromium using an electrolytic cell, which of the following changes does NOT take place if the anode is made of pure chromium?", "o": ["The mass of the anode gradually decreases during the plating process", "The mass of the cathode increases by the mass of the deposited chromium", "The concentration of Cr³⁺ ions in the solution decreases with time", "The electrolyte solution stays electrically neutral"], "a": 3, "t": null, "img": null}, {"q": "All the following statements about electroplating are correct EXCEPT ........", "o": ["It is used to give the metal a decorative appearance and raise its economic value", "The object to be plated attracts the cations of the metal used for plating", "The ions of the metal used for plating act as a reducing agent in the cell", "The thickness of the plating layer depends on the quantity of electricity passing through the solution"], "a": 3, "t": null, "img": null}, {"q": "The figure shows the electroplating of a metal ring. Which of the following correctly expresses this figure?", "o": ["At the cathode: atoms of metal X are reduced — at the anode: ions of metal X are oxidised — concentration of the electrolyte: stays constant", "At the cathode: ions of metal X are reduced — at the anode: atoms of metal X are oxidised — concentration of the electrolyte: decreases", "At the cathode: ions of metal X are reduced — at the anode: atoms of metal X are oxidised — concentration of the electrolyte: stays constant", "At the cathode: atoms of the ring metal are reduced — at the anode: atoms of metal X are oxidised — concentration of the electrolyte: decreases"], "a": 3, "t": null, "img": null}, {"q": "In an experiment plating a jug with silver, the concentration of silver ions in the solution was 0.1M, and after some time of plating it was found to be 0.09M. Which of the following describes the plating cell in that experiment?", "o": ["Silver ions act as the reducing agent", "The anode contains impurities of zinc", "The anode contains impurities of gold", "The mass of silver dissolved = the mass of silver deposited"], "a": 2, "t": null, "img": null}, {"q": "An iron fork of mass 45g is plated with a layer of nickel using a cell containing nickel(II) sulphate solution and a pure nickel anode. A quantity of electricity of 0.04F is passed during the electrolysis. Which of the following is correct? (Ni = 58.7)", "o": ["Mass of the fork after plating: 47.348g — concentration of the nickel(II) sulphate solution: decreases", "Mass of the fork after plating: 47.348g — concentration of the nickel(II) sulphate solution: does not change", "Mass of the fork after plating: 46.174g — concentration of the nickel(II) sulphate solution: decreases", "Mass of the fork after plating: 46.174g — concentration of the nickel(II) sulphate solution: does not change"], "a": 4, "t": null, "img": null}, {"q": "A metal box is to be plated with a layer of chromium of mass 5.2g using a solution containing chromium(III) ions and a current of 10A. Which of the following is correct? [Cr = 52]", "o": ["Time needed for plating: 2895s — number of moles of electrons passing through the cell: 0.1mol", "Time needed for plating: 2895s — number of moles of electrons passing through the cell: 0.3mol", "Time needed for plating: 965s — number of moles of electrons passing through the cell: 0.1mol", "Time needed for plating: 965s — number of moles of electrons passing through the cell: 0.3mol"], "a": 2, "t": null, "img": null}, {"q": "An electroplating cell uses an electrolyte of volume 1L and concentration 1M, and a current of 2A is passed for one hour. Which of the following salt solutions deposits the largest mass of the plating metal? [W = 108, X = 52, Y = 196.96, Z = 63.5]", "o": ["WNO₃", "X(NO₃)₃", "YCl₃", "ZCl₂"], "a": 1, "t": null, "img": null}, {"q": "In a metal-plating factory, an iron spoon is plated with nickel using an electrolytic cell containing an acidic nickel(II) sulphate solution. Given that oxygen gas is evolved at the anode as a result of the oxidation of water, calculate the number of moles of oxygen gas evolved when the mass of the spoon increases by 88.05g of deposited nickel. [O = 16, Ni = 58.7]", "o": ["0.75mol", "1.50mol", "3mol", "2.25mol"], "a": 1, "t": null, "img": null}, {"q": "An iron sheet of area 150cm² was plated with a layer of nickel of thickness 0.002cm. Given that the cathode reaction is Ni²⁺(aq) + 2e⁻ → Ni(s), the density of nickel = 8.9g/cm³ and Ni = 59g/mol, the quantity of electricity needed for the plating is ........", "o": ["0.09F", "0.2F", "0.4F", "0.8F"], "a": 1, "t": null, "img": null}, {"q": "A direct current of 18A was passed for half an hour through silver nitrate solution to plate a copper sheet [given that the density of silver = 10.5g/cm³, the thickness of the silver layer = 0.05cm and Ag = 108]. The surface area of the silver plating is ........", "o": ["69cm²", "3.45cm²", "0.173cm²", "36.26cm²"], "a": 1, "t": null, "img": null}, {"q": "A metal was connected as the cathode of an electrolytic cell to be plated with manganese metal, using an acidic electrolyte solution containing permanganate ions MnO₄⁻. Given that oxygen gas is evolved at the anode of this cell, which of the following expresses the number of moles of gas evolved when the mass of the metal being plated increases by 110g? (Mn = 55, O = 16)", "o": ["3.5mol", "1.75mol", "7mol", "14mol"], "a": 1, "t": null, "img": null}, {"q": "What happens at the positive electrode in the electrolytic cell used for the industrial extraction of aluminium from bauxite ore?", "o": ["Oxygen ions are oxidised, then its molecules are reduced", "Oxygen molecules are oxidised, then its ions are reduced", "Oxygen ions are oxidised only", "Oxygen molecules are reduced only"], "a": 3, "t": null, "img": null}, {"q": "Which of the following is correct about the aluminium extraction cell?", "o": ["NaF / AlF₃ / CaF₂ is used because of its high density, which makes it easier to separate the molten aluminium", "The carbon connected to the negative electrode must be replaced continuously", "An oxidation process of oxygen gas takes place at the anode", "A reduction process of aluminium ions takes place at the cathode"], "a": 4, "t": null, "img": null}, {"q": "Study the following statements carefully, then determine which of them is correct regarding the extraction of aluminium from bauxite ore. (I) Fluorospar ions take part in both the oxidation and reduction processes in the cell. (II) The reduction of 1mol of aluminium ions corresponds to the oxidation of 1.5mol of oxide ions. (III) The evolution of 3mol of oxygen molecules corresponds to the combustion of 4mol of carbon atoms. (IV) During the operation of this cell, aluminium atoms are oxidised and oxygen molecules are reduced.", "o": ["(I) and (III) only", "(II) and (III) only", "(I) and (IV) only", "(II) and (IV) only"], "a": 2, "t": null, "img": null}, {"q": "Which of the following statements is correct for the electrolysis used to extract aluminium from bauxite dissolved in cryolite? [Al = 27, O = 16]", "o": ["289500C must be passed to obtain one mole of oxygen", "193000C must be passed to obtain one mole of aluminium", "4F must be passed to obtain one gram-equivalent mass of oxygen", "1F must be passed to obtain one gram-equivalent mass of aluminium"], "a": 4, "t": null, "img": null}, {"q": "When 12.04 × 10²³ electrons are used in an industrial aluminium extraction cell, the number of moles of aluminium produced at the end of the experiment is ........", "o": ["1mol", "1.5mol", "0.67mol", "0.75mol"], "a": 3, "t": null, "img": null}, {"q": "When a quantity of electricity is passed through the cell used to extract aluminium from bauxite ore, 144g of aluminium are deposited. The volume of oxygen evolved (at STP) = ........ [Al = 27]", "o": ["22.4L", "44.8L", "89.6L", "119.4L"], "a": 3, "t": null, "img": null}, {"q": "A sample of bauxite ore, when completely electrolysed, evolved 3.36L of oxygen gas (at STP). The mass of aluminium produced and the quantity of electricity needed to electrolyse that sample are ........ [Al = 27]", "o": ["Mass of aluminium produced: 5.4g — quantity of electricity needed: 6F", "Mass of aluminium produced: 10.8g — quantity of electricity needed: 57900C", "Mass of aluminium produced: 5.4g — quantity of electricity needed: 0.6F", "Mass of aluminium produced: 10.8g — quantity of electricity needed: 579000C"], "a": 3, "t": null, "img": null}, {"q": "During the electrolytic extraction of aluminium from bauxite ore it was observed that the total volume of carbon monoxide and carbon dioxide gases resulting from the corrosion of the anode equals 89.6L (at STP). The mass of aluminium formed at the cathode equals ........ [Al = 27]", "o": ["162g", "54g", "216g", "108g"], "a": 4, "t": null, "img": null}, {"q": "In the electrolytic cell for extracting aluminium from bauxite ore, oxygen gas is evolved at the anode, which corrodes the carbon electrodes. If the mass of carbon corroded is 1.8g, the mass of aluminium formed at the cathode equals: [Al = 27, C = 12, O = 16]", "o": ["10.8g", "4.5g", "7.2g", "4.05g"], "a": 4, "t": null, "img": null}, {"q": "In the electrolytic cell used to extract aluminium from bauxite, the anode is consumed and a gaseous mixture of carbon monoxide (CO) and carbon dioxide (CO₂) is evolved. The quantity of electricity in faradays (F) needed to evolve 0.4mol of the total gas mixture equals ........", "o": ["0.8F", "0.6F", "1.2F", "1.6F"], "a": 3, "t": null, "img": null}, {"q": "A current of 10 amperes is passed for half an hour through 20g of pure molten aluminium oxide. Which of the following is correct? [Al = 27, O = 16]", "o": ["The aluminium oxide is completely decomposed and 3.17g of aluminium are released", "The aluminium oxide is not completely decomposed and the mass of aluminium released is 1.68g", "The aluminium oxide is not completely decomposed and the mass of aluminium released is 3.17g", "The aluminium oxide is completely decomposed and 1.04L of oxygen are evolved"], "a": 2, "t": null, "img": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "Chapter Four - Lesson Five homework", TOTAL = 30;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='Sign in first';
+      rh.textContent='Your result is saved to your account, and you can come back to it any time.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='Ready, '+uname+'?';
+    rh.textContent=LESSON+' — your result is saved to your account.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['A','B','C','D'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function fig(s){return s?'<div class="fig"><img src="'+s+'" alt=""></div>':''}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'Instant marking';
+    var m=Math.floor(left/60),s=left%60;
+    return 'Time left '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+fig(q.img)+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='Still '+(TOTAL-answered)+' question(s) unanswered. Submit anyway?';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      var okList=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+      var okTxt=okList.map(function(x){return LET[x]}).join(' / ');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(okList.indexOf(j)>=0)b.classList.add('right');
+        if(picked[i]===j&&okList.indexOf(j)<0)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='Not answered — correct answer: '+okTxt;box.classList.add('no');lines.push((i+1)+')—')}
+      else if(okList.indexOf(picked[i])>=0){score++;ans.textContent='✔ Correct ('+LET[picked[i]]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[picked[i]]+'✓')}
+      else{ans.textContent='✘ Your answer: '+LET[picked[i]]+' — correct: '+okTxt;box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+okTxt+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='Your result, '+st.name;
+    var m=pct>=90?'Excellent!':pct>=75?'Very good. Review the small mistakes.':pct>=50?'You need to revise this lesson again.':'Revise the lesson and try again.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' unanswered · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'Class quiz':'Homework')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'Submission ID':uid,
+      from_name:'The Professor platform',
+      'Student name':st.name,'Username':st.name,'Lesson':LESSON,
+      'Type':KIND==='quiz'?'Class quiz':'Homework',
+      'Score':score+' of '+TOTAL,'Percentage':pct+'%','Answered':(TOTAL-blank)+' of '+TOTAL,
+      'Answers':lines.join(' '),'Submitted at':new Date().toLocaleString('en-GB')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='Sending your result to the teacher…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ Your result was sent to the teacher by email.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>We could not confirm that your result reached the teacher.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">Resend the result</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('Hello Mr. Ahmed, I am '+st.name+'. My result in '+LESSON+': '+score+' of '+TOTAL+'.')+'">Or send the result on WhatsApp</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='Sending…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'Hide the model answer':'Show the model answer'})
+  });
+})();
+</script>
+<!--onepage-v5-->
+<style id="onepage-css">
+#qs .q{display:none}
+#qs .q.cur{display:block}
+#qs .q{scroll-margin-top:70px}
+body.op-review #qs .q{display:block}
+#qs .q.locked .opt{pointer-events:none}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding-bottom:28px}
+@media (max-width:520px){.qnav{flex-direction:column-reverse;gap:12px}.qnav .navbtn{width:100%;text-align:center}}
+.qnav .navbtn{padding:11px 18px;border-radius:13px;font-size:16px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--teal2);cursor:pointer}
+.qnav .navbtn[disabled]{opacity:.35;cursor:default}
+.qnav .navbtn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.qcnt{font-size:15px;color:#5a6b73;font-weight:600}
+.qsub{display:block;width:100%;margin:12px 0 2px;padding:12px 16px;border-radius:13px;border:1px solid var(--line);background:#eef1f2;color:#8a949a;font-size:17px;font-weight:700;cursor:not-allowed}
+.qsub.on{background:var(--teal);color:#fff;border-color:var(--teal);cursor:pointer}
+.qsub.done{background:#e4f1f0;color:var(--teal2);border-color:#bcdcd8;cursor:default}
+.fb{margin:10px 0 2px;font-size:17px;font-weight:700;border-radius:12px;padding:9px 13px;line-height:1.7}
+.fb-ok{background:#eaf7ec;color:#2f7d43;border:1px solid #9dd3a8}
+.fb-no{background:#fbeae7;color:#b23c2e;border:1px solid #e5a9a2}
+#qs .q.ok{border-color:#9dd3a8}
+#qs .q.no{border-color:#e5a9a2}
+</style>
+
+<script id="onepage-js">
+(function(){
+  var EN = (document.documentElement.lang||'').slice(0,2).toLowerCase()==='en';
+  var T = EN
+    ? {q:'Question', of:'of', prev:'← Previous', next:'Next →', ok:'Correct', no:'Wrong', ans:'The correct answer is', submit:'Submit', done:'Answered'}
+    : {q:'السؤال', of:'من', prev:'→ السابق', next:'التالي ←', ok:'صح', no:'غلط', ans:'الإجابة الصحيحة', submit:'تسليم', done:'تم التسليم'};
+  var sheet=document.getElementById('sheet'), qsBox=document.getElementById('qs');
+  if(!sheet||!qsBox) return;
+  var Q=[].slice.call(qsBox.querySelectorAll('.q'));
+  if(Q.length<2) return;
+  var KIND=(typeof window.KIND!=='undefined')?window.KIND:'hw';
+  var instant=(KIND!=='quiz');
+  var cur=0, revealed={}, review=false;
+
+  var bar=sheet.querySelector('.qbar');
+  if(bar){ var sp=bar.querySelector('span'); if(sp) sp.innerHTML=T.q+' <b id="op-cur">1</b> '+T.of+' '+Q.length; }
+
+  var nav=document.createElement('div'); nav.className='qnav';
+  nav.innerHTML='<button type="button" class="navbtn" id="op-pv">'+T.prev+'</button>'+
+                '<button type="button" class="navbtn primary" id="op-nx">'+T.next+'</button>';
+  qsBox.parentNode.insertBefore(nav, qsBox.nextSibling);
+  var pv=nav.querySelector('#op-pv'), nx=nav.querySelector('#op-nx');
+
+  Q.forEach(function(box,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='qsub'; b.textContent=T.submit; b.disabled=true; b.dataset.qi=i;
+    box.appendChild(b);
+  });
+
+  function goEl(){ return document.getElementById('go'); }
+  function show(i,scroll){
+    if(review) return;
+    cur=Math.max(0,Math.min(Q.length-1,i));
+    for(var k=0;k<Q.length;k++) Q[k].classList.toggle('cur', k===cur);
+    var c=document.getElementById('op-cur'); if(c) c.textContent=cur+1;
+    pv.disabled=(cur===0);
+    var last=(cur===Q.length-1);
+    nx.style.display = last ? 'none' : '';
+    var g=goEl(); if(g) g.style.display = (last || !instant) ? '' : 'none';
+    if(scroll){ var box=Q[cur]; if(box&&box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'start'}); }
+  }
+  pv.addEventListener('click',function(){ show(cur-1,true); });
+  nx.addEventListener('click',function(){ show(cur+1,true); });
+
+  function keyOf(i){
+    var q=window.QS&&window.QS[i]; if(!q) return null;
+    var k=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+    return k.length?k:null;
+  }
+  function letterOf(box,j){ var o=box.querySelector('.opt[data-j="'+j+'"] .mk'); return o?o.textContent:String(j+1); }
+
+  function reveal(i,picked){
+    var box=Q[i], key=keyOf(i); if(!key||revealed[i]) return;
+    revealed[i]=true;
+    var opts=box.querySelectorAll('.opt'), ok=(key.indexOf(picked)>=0);
+    for(var k=0;k<opts.length;k++){ if(key.indexOf(+opts[k].dataset.j)>=0) opts[k].classList.add('right'); }
+    if(!ok){ var sel=box.querySelector('.opt[data-j="'+picked+'"]'); if(sel) sel.classList.add('wrong'); }
+    box.classList.add('locked'); box.classList.add(ok?'ok':'no');
+    var fb=document.createElement('p'); fb.className='fb '+(ok?'fb-ok':'fb-no');
+    fb.textContent = ok ? ('✔ '+T.ok) : ('✘ '+T.no+' — '+T.ans+': '+key.map(function(x){return letterOf(box,x)}).join(' / '));
+    box.appendChild(fb);
+    var sb=box.querySelector('.qsub');
+    if(sb){ sb.disabled=true; sb.classList.remove('on'); sb.classList.add('done'); sb.textContent=T.done; }
+  }
+
+  qsBox.addEventListener('click',function(e){
+    if(review) return;
+    var opt=e.target.closest?e.target.closest('.opt'):null;
+    if(opt){
+      var i=+opt.dataset.i;
+      var sb=Q[i].querySelector('.qsub');
+      if(sb && !revealed[i] && sb.disabled){ sb.disabled=false; sb.classList.add('on'); }
+      return;
+    }
+    var sub=e.target.closest?e.target.closest('.qsub'):null;
+    if(!sub || sub.disabled) return;
+    var j=+sub.dataset.qi;
+    var sel=Q[j].querySelector('.opt.pick');
+    if(!sel) return;
+    var pj=+sel.dataset.j;
+    if(instant){ reveal(j,pj); }
+    else { sub.disabled=true; sub.classList.remove('on'); if(cur<Q.length-1) show(cur+1,true); }
+  },false);
+
+  var start=document.getElementById('start');
+  if(start) start.addEventListener('click',function(){ setTimeout(function(){ show(0,false); },60); });
+
+  var res=document.getElementById('res');
+  if(res && window.MutationObserver){
+    new MutationObserver(function(){
+      if(!res.hidden && !review){
+        review=true;
+        document.body.classList.add('op-review');
+        nav.style.display='none';
+        var g=goEl(); if(g) g.style.display='';
+        var c=document.getElementById('op-cur'); if(c) c.textContent=Q.length;
+      }
+    }).observe(res,{attributes:true,attributeFilter:['hidden']});
+  }
+  show(0,false);
+})();
+</script>
+</body></html>
