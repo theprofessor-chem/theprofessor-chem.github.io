@@ -119,6 +119,8 @@ window.PROF = {
     { track: "lang", chapter: "4", title: "Class quiz: Lesson 3 - corrosion of metals and their protection", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · instant score.", url: "quiz-ch4-l3-en.html" },
     { track: "ar", chapter: "4", title: "امتحان حصة: الدرس الرابع - من الخلايا الإلكتروليتية إلى ما قبل تطبيقات التحليل الكهربي", level: "ثانوية عامة", note: "٢٠ سؤال اختيار من متعدد · ٢٠ دقيقة · أسئلة مختلفة عن الواجب · درجة فورية.", url: "quiz-ch4-l4.html" },
     { track: "lang", chapter: "4", title: "Class quiz: Lesson 4 - from electrolytic cells to before the applications of electrolysis", level: "General Secondary", note: "20 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch4-l4-en.html" },
+    { track: "ar", chapter: "4", title: "امتحان حصة: الدرس الخامس - تطبيقات التحليل الكهربي", level: "ثانوية عامة", note: "١٥ سؤال اختيار من متعدد · ٢٠ دقيقة · أسئلة مختلفة عن الواجب · درجة فورية.", url: "quiz-ch4-l5.html" },
+    { track: "lang", chapter: "4", title: "Class quiz: Lesson 5 - applications of electrolysis", level: "General Secondary", note: "15 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch4-l5-en.html" },
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
