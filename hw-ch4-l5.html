@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14263b"><title>الدرس الخامس: تطبيقات التحليل الكهربي | ذا بروفيسور</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:760px}
+.f{direction:ltr;unicode-bidi:isolate}
+table.qt{font-size:14px}
+.examh{background:linear-gradient(160deg,var(--ink),#1d4a5c 70%,var(--teal));color:#fff;border-radius:18px;padding:22px 22px;margin:18px 0 0}
+.examh h1{margin:0;font-size:25px;line-height:1.45}
+.examh p{margin:6px 0 0;color:#dbe6ee;font-size:16px}
+.examh .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examh .pills span{background:rgba(255,255,255,.14);border-radius:99px;padding:2px 12px;font-size:14px}
+.reg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0 0}
+.reg h2{margin:0 0 4px;font-size:21px}
+.reg p.hint{margin:0 0 12px;color:var(--muted);font-size:15px}
+.fld{margin:0 0 12px}
+.fld label{display:block;font-size:16px;margin-bottom:4px}
+.fld input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fdfcf9}
+.fld input.ltr{direction:ltr;text-align:left}
+.fld .err{color:#b3261e;font-size:14px;margin-top:4px;display:none}
+.btn.big{display:block;width:100%;text-align:center;border:0;font:inherit;font-size:19px;padding:12px;border-radius:12px;margin:18px 0 0;cursor:pointer}
+.qbar{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0 0;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.qbar b{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;margin:14px 0 0}
+.q.ok{border-color:#8fcf9a;box-shadow:0 0 0 2px #e2f5e5 inset}
+.q.no{border-color:#e5a9a2;box-shadow:0 0 0 2px #fbe9e6 inset}
+.qh{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#e4f1f0;color:var(--teal2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.qs{font-size:18px;line-height:1.95}
+.dt{margin:10px 0 4px;overflow-x:auto}
+.fig{margin:12px 0 6px;text-align:center}
+.fig img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+.eimg{margin:10px 0 4px;text-align:center}
+.eimg img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+table.qt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:16px}
+table.qt th{background:#e4f1f0;color:var(--teal2);font-weight:600;padding:6px 8px;border:1px solid #cfdcdb;white-space:nowrap}
+table.qt td{padding:6px 8px;border:1px solid #e3ddd0;text-align:center}
+.opts{margin:10px 0 4px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0 0;font:inherit;font-size:17px;line-height:1.85;cursor:pointer;color:inherit}
+.opt .mk{color:var(--teal2);flex:0 0 auto}
+.opt .tx{flex:1;min-width:0}
+.opt.pick{border-color:var(--teal);background:#eef7f6;box-shadow:0 0 0 2px #cfe9e7 inset}
+.opt.right{border-color:#4d9e5c;background:#eaf7ec}
+.opt.wrong{border-color:#c9584a;background:#fbeae7}
+.ans{margin:10px 0 0;font-size:16px;color:var(--teal2)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 0;scroll-margin-top:64px}
+.done h2{margin:0 0 6px;font-size:23px;color:var(--teal2)}
+.score{font-size:44px;font-weight:700;color:var(--ink);line-height:1.2}
+.score small{font-size:18px;color:var(--muted);font-weight:400}
+.bar{height:12px;border-radius:99px;background:#eceae4;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.muted{color:var(--muted);font-size:15px}
+.sent{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.wa{display:block;text-align:center;background:#25d366;color:#08321b;font-weight:700;border-radius:12px;padding:10px;margin-top:10px;font-size:17px}
+.essay{background:#fdfcf9;border:1px dashed #c9c2b0;border-radius:14px;padding:14px 16px;margin:12px 0 0}
+.essay h3{margin:0 0 6px;font-size:17px}
+.essay .mdl{margin-top:8px;font-size:16px;color:var(--teal2);display:none}
+.essay button{margin-top:8px;background:#e4f1f0;color:var(--teal2);border:1px solid #bcdcdb;border-radius:9px;padding:4px 14px;font:inherit;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}
+.qbar .pb{flex:1;height:8px;background:#e6e1d5;border-radius:99px;overflow:hidden;align-self:center;margin:0 8px;min-width:60px}
+.qbar .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#17a398);transition:width .25s}
+.ring{--p:0;--rc:var(--teal);width:140px;height:140px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--rc) calc(var(--p)*1%),#eceae4 0);display:grid;place-items:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+.ring .v{position:relative;z-index:1;text-align:center;line-height:1.2}
+.ring .v b{display:block;font-size:36px}
+.ring .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){
+  .examh{border-radius:18px;padding:18px 16px}
+  .examh h1{font-size:21px}
+  .q{border-radius:18px;padding:14px 14px 8px;margin:12px 0 0}
+  .qs{font-size:17px;line-height:1.85}
+  .opt{padding:12px 14px;font-size:16px;border-radius:14px}
+  .opt .mk{width:26px;height:26px;border-radius:8px;background:#eef7f6;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .btn.big{font-size:18px;padding:14px;border-radius:14px}
+  .done{border-radius:18px;padding:18px 16px;scroll-margin-top:64px}
+  .done h2{font-size:20px}
+  .essay{border-radius:16px}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c08a2b"/><path d="M16 8h8M18 8v9L10 31a2.5 2.5 0 0 0 2.2 3.6h15.6A2.5 2.5 0 0 0 30 31l-8-14V8" fill="none" stroke="#14263b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26h13" stroke="#14263b" stroke-width="2.6" stroke-linecap="round"/></svg><span>ذا بروفيسور</span></a><nav><a href="videos.html">فيديوهات</a><a href="notes.html">مذكرات</a><a href="homework.html" class="on">واجبات</a><a href="exams.html">امتحانات</a><a href="reports.html">نتائج</a></nav></div></header>
+<main class="wrap">
+<div class="page-h"><a class="back" href="homework.html">← كل الواجبات</a></div>
+<div class="examh"><h1>الدرس الخامس: تطبيقات التحليل الكهربي</h1><p>الباب الرابع · ٣٠ سؤال اختيار من متعدد + ٥ أسئلة مقالية · من تدريبات الدرس (ص٢٧٣–٢٨٣) · تصحيح فوري</p><div class="pills"><span>30 سؤال</span><span>واجب</span><span>تصحيح فوري</span></div></div>
+<div class="reg" id="reg"><h2 id="regtitle">ابدأ الواجب</h2><p class="hint" id="reghint">اكتب بياناتك، اختر إجابة واحدة لكل سؤال، ثم اضغط «صحح إجاباتي» لتعرف درجتك والإجابة الصحيحة لكل سؤال.</p>
+<div id="gate" hidden><a class="btn big" href="auth.html">تسجيل الدخول / إنشاء حساب</a></div>
+<div id="gowrap" hidden><button id="start" class="btn big">ابدأ الواجب</button></div></div>
+<div id="sheet" hidden>
+<div class="qbar"><span>تمت <b id="prog">0</b> من 30</span><div class="pb"><i id="pfill"></i></div><span id="clock">تصحيح فوري</span></div>
+<div id="qs"></div>
+<div id="warn" hidden style="background:#fbeae7;border:1px solid #e5a9a2;border-radius:12px;padding:12px 14px;margin:16px 0 0;font-size:16px">لسه فيه أسئلة بدون إجابة. تحب تسلّم برضه؟<button id="force" class="btn big" style="background:#c9584a;margin-top:10px">أيوه، سلّم</button></div>
+<button id="go" class="btn big">صحح إجاباتي</button>
+<div id="res" class="done" hidden>
+<h2 id="rt">نتيجتك</h2>
+<div class="ring" id="ring"><div class="v"><b id="sc">0</b><small>من 30</small></div></div>
+<div class="bar"><i id="bp" style="width:0%"></i></div>
+<p class="muted" id="msg"></p>
+<div class="sent" id="sent">جارٍ إرسال نتيجتك للأستاذ…</div>
+<p class="muted">تحت كل سؤال: إجابتك، والإجابة الصحيحة.</p>
+<button id="again" class="btn big" style="background:#e4f1f0;color:var(--teal2)">إعادة المحاولة</button>
+</div>
+</div>
+<h2 style="font-size:22px;margin:34px 0 0">أسئلة مقالية</h2>
+<p class="muted">هذه الأسئلة لا تُصحَّح آليًا. اكتب إجابتك في الكراسة.</p><div class="essay"><h3>سؤال 1</h3><div dir="auto" style="font-size:17px;line-height:1.9">الشكل المقابل يمثل خلية طلاء كهربي: (1) اكتب التفاعل الحادث عند قطب النحاس. (2) أيهما تفضل أن يستخدم كإلكتروليت (كبريتيد النحاس II) أم (كبريتات النحاس II)؟ مع التعليل.</div></div><div class="essay"><h3>سؤال 2</h3><div dir="auto" style="font-size:17px;line-height:1.9">الشكل المقابل يوضح خليتين تحليليتين متصلتين على التوالي أُمرت فيهما نفس الكمية من الكهرباء، ادرسه جيدًا ثم أجب: (1) الخليتان 1، 2 تمثلان أحد تطبيقات التحليل الكهربي، حدد اسم هذا التطبيق مع التفسير. (2) احسب النسبة بين عدد مولات النحاس المترسبة في الخلية (1) إلى عدد مولات النيكل المترسبة في الخلية (2).</div></div><div class="essay"><h3>سؤال 3</h3><div dir="auto" style="font-size:17px;line-height:1.9">من خلال الشكل التالي: كانت كتلة القطب المتصل بأنود البطارية 15g وكتلة القطب المتصل بكاثود البطارية 20g، وبعد نهاية التحليل الكهربي واستهلاك كل قطب الأنود كانت كتلة الشوائب المترسبة في قاع الخلية 9.2g. (Ag=108) ماذا يحدث لتركيز أيونات الفضة في الإلكتروليت بعد نهاية عملية التحليل الكهربي؟ استنتج كمية الكهربية التي أُمرت بالخلية.</div></div><div class="essay"><h3>سؤال 4</h3><div dir="auto" style="font-size:17px;line-height:1.9">عند استخلاص الألومنيوم في الصناعة إذا تم الحصول على 4.5g من الألومنيوم: (1) احسب عدد مولات الأكسجين المتصاعدة عند الأنود في نفس الفترة الزمنية. (2) احسب كتلة الكربون التي حدث لها تآكل في أنابيب جرافيت الأنود في نفس الفترة الزمنية. [Al=27، O=16، C=12]</div></div><div class="essay"><h3>سؤال 5</h3><div dir="auto" style="font-size:17px;line-height:1.9">لديك ساق من الفضة غير النقية تحتوي على شوائب الخارصين والحديد والذهب ويراد تنقيتها فإذا علمت أن: (جدول جهود الاختزال: Au = +1.4V، Fe = −0.409V، Zn = −0.76V، Ag = +0.8V). (1) اكتب التفاعل/التفاعلات الحادثة عند الكاثود. (2) حدد المادة/المواد التي تتساقط أسفل الأنود.</div></div>
+<div style="height:56px"></div>
+</main>
+<footer><div class="wrap">ذا بروفيسور · أحمد جمال · كيمياء الثانوية العامة</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var QS = [{"q": "أي التفاعلات الآتية يحدث للقطب الموجب في خلية طلاء بالكهرباء لشوكة حديدية بطبقة من الفضة؟", "o": ["Ag(s) → Ag⁺(aq) + e⁻", "Ag⁺(aq) + e⁻ → Ag(s)", "Fe(s) → Fe²⁺(aq) + 2e⁻", "Fe²⁺(aq) + 2e⁻ → Fe(s)"], "a": 1, "t": null, "img": null}, {"q": "أي مما يلي يُعد صحيحًا عند طلاء ميدالية بالنحاس واستخدام محلول كبريتات النحاس II؟", "o": ["كتلة قطب النحاس: تقل — كتلة الميدالية: تزداد — تركيز المحلول: يقل", "كتلة قطب النحاس: تزداد — كتلة الميدالية: تقل — تركيز المحلول: يزداد", "كتلة قطب النحاس: تقل — كتلة الميدالية: تزداد — تركيز المحلول: يظل ثابتًا", "كتلة قطب النحاس: تزداد — كتلة الميدالية: تقل — تركيز المحلول: يظل ثابتًا"], "a": 3, "t": null, "img": null}, {"q": "الشكل المقابل يوضح طلاء شوكة حديدية بطبقة من الفضة باستخدام قطب من الفضة مغمورين في محلول نترات الفضة AgNO₃(aq). أي من الاختيارات التالية صحيح بعد عملية التحليل الكهربي؟", "o": ["كتلة الأنود: تقل — كتلة الكاثود: تزداد — التفاعل الحادث عند الأنود: Ag⁺ + e⁻ → Ag", "كتلة الأنود: تقل — كتلة الكاثود: تزداد — التفاعل الحادث عند الأنود: Ag → Ag⁺ + e⁻", "كتلة الأنود: تزداد — كتلة الكاثود: تقل — التفاعل الحادث عند الأنود: Ag⁺ + e⁻ → Ag", "كتلة الأنود: تزداد — كتلة الكاثود: تقل — التفاعل الحادث عند الأنود: Ag → Ag⁺ + e⁻"], "a": 2, "t": null, "img": null}, {"q": "لطلاء مفتاح من الحديد بطبقة من الفضة كهربيًا، يتم تكوين خلية تحليلية تحتوي على محلول نترات الفضة (AgNO₃). أي مما يلي يُعد صحيحًا عن هذه العملية؟", "o": ["يوصل المفتاح بالقطب الموجب للبطارية، وقطب الفضة بالقطب السالب للبطارية", "يوصل المفتاح بالقطب السالب للبطارية، وقطب الفضة بالقطب الموجب للبطارية", "تقل كتلة الأنود ويزداد تركيز محلول نترات الفضة بعد فترة من تشغيلها", "تزداد كتلة الكاثود ويقل تركيز محلول نترات الفضة بعد فترة من تشغيلها"], "a": 2, "t": null, "img": null}, {"q": "أثناء عملية طلاء قطعة من الحديد بمعدن الكروم، باستخدام محلول كبريتات الكروم III وساق من الكروم النقي. أي مما يلي يُعد غير صحيح؟", "o": ["يجب توصيل قطعة الحديد بالقطب السالب لمصدر التيار الكهربي لتصبح كاثودًا", "يحدث تفاعل الأكسدة لقطب الكروم، حيث تتأكسد ذرات الكروم إلى أيونات Cr³⁺", "يقل تركيز أيونات الكروم في المحلول بمرور الزمن نتيجة اختزاله عند الكاثود", "نصف تفاعل الاختزال الذي يحدث لطلاء الحديد هو Cr³⁺(aq) + 3e⁻ → Cr(s)"], "a": 3, "t": null, "img": null}, {"q": "عند طلاء ملعقة من الحديد بطبقة من النيكل كهربيًا باستخدام ساق من النيكل النقي. أي مما يلي يُعد صحيحًا؟", "o": ["القطب الموجب: الحديد — الإلكتروليت: NiSO₄ — تركيز الإلكتروليت بعد عملية الطلاء: يظل ثابتًا", "القطب الموجب: الحديد — الإلكتروليت: NiCO₃ — تركيز الإلكتروليت بعد عملية الطلاء: يقل", "القطب الموجب: النيكل — الإلكتروليت: Ni(NO₃)₂ — تركيز الإلكتروليت بعد عملية الطلاء: يزداد", "القطب الموجب: النيكل — الإلكتروليت: NiSO₄ — تركيز الإلكتروليت بعد عملية الطلاء: يظل ثابتًا"], "a": 4, "t": null, "img": null}, {"q": "عند طلاء الفلز (A) بطبقة رقيقة من الفلز (B) كهربيًا، فأي التفاعلات التالية يحدث بشكل صحيح؟", "o": ["عند الأنود: A° → A²⁺ + 2e⁻", "عند الكاثود: A²⁺ + 2e⁻ → A°", "عند الأنود: B° → B²⁺ + 2e⁻", "عند الكاثود: B° + 2e⁻ → B²⁺"], "a": 3, "t": null, "img": null}, {"q": "عند طلاء إبريق من الألومنيوم بطبقة من الذهب باستخدام خلية تحليلية أنودها ساق نقية من الذهب وإلكتروليتها محلول كلوريد الذهب III تركيزه 2M، أي مما يلي من المحتمل أن يكون صحيحًا بعد انتهاء عملية الطلاء؟", "o": ["كتلة ساق الذهب: تقل بمقدار 10g — كتلة الإبريق: تزداد بمقدار 5g — تركيز الإلكتروليت: 0.5M", "كتلة ساق الذهب: تقل بمقدار 5g — كتلة الإبريق: تزداد بمقدار 5g — تركيز الإلكتروليت: 2M", "كتلة ساق الذهب: تزداد بمقدار 10g — كتلة الإبريق: تقل بمقدار 5g — تركيز الإلكتروليت: 2M", "كتلة ساق الذهب: تقل بمقدار 5g — كتلة الإبريق: تزداد بمقدار 10g — تركيز الإلكتروليت: 0.5M"], "a": 2, "t": null, "img": null}, {"q": "عند طلاء جسم من الحديد بطبقة من الكروم باستخدام خلية تحليل كهربي، أي من التغيرات التالية لا تحدث إذا كان الأنود من الكروم النقي؟", "o": ["كتلة الأنود تقل تدريجيًا أثناء عملية الطلاء", "كتلة الكاثود تزداد بمقدار كتلة الكروم المترسب", "تركيز أيونات Cr³⁺ في المحلول يقل بمرور الزمن", "يظل المحلول الإلكتروليتي متعادلًا كهربيًا"], "a": 3, "t": null, "img": null}, {"q": "كل العبارات التالية صحيحة عن الطلاء بالكهرباء ما عدا ........", "o": ["يستخدم لإعطاء الفلز شكلًا جماليًا ولرفع قيمته الاقتصادية", "تعمل المادة المراد طلاؤها على جذب كاتيونات الفلز المراد الطلاء به", "تعمل أيونات الفلز المراد الطلاء به كعامل مختزل في الخلية", "يعتمد سمك طبقة الطلاء على كمية الكهرباء المارة في المحلول"], "a": 3, "t": null, "img": null}, {"q": "يوضح الشكل المقابل عملية الطلاء الكهربي لحلقة معدنية، أي مما يأتي يعبر بشكل صحيح عن هذا الشكل؟", "o": ["عند الكاثود: تُختزل ذرات الفلز X — عند الأنود: تتأكسد أيونات الفلز X — تركيز الإلكتروليت: يظل ثابتًا", "عند الكاثود: تُختزل أيونات الفلز X — عند الأنود: تتأكسد ذرات الفلز X — تركيز الإلكتروليت: يقل", "عند الكاثود: تُختزل أيونات الفلز X — عند الأنود: تتأكسد ذرات الفلز X — تركيز الإلكتروليت: يظل ثابتًا", "عند الكاثود: تُختزل ذرات فلز الحلقة — عند الأنود: تتأكسد ذرات الفلز X — تركيز الإلكتروليت: يقل"], "a": 3, "t": null, "img": null}, {"q": "في تجربة طلاء إبريق بواسطة الفضة كان تركيز أيونات الفضة في المحلول 0.1M، وبعد فترة من عملية الطلاء وجد أن تركيز أيونات الفضة في المحلول 0.09M. أي مما يلي يعبر عن خلية الطلاء الكهربي في التجربة السابقة؟", "o": ["تقوم أيونات الفضة بدور العامل المختزل", "الأنود يحتوي على شوائب من الخارصين", "الأنود يحتوي على شوائب من الذهب", "كتلة الفضة الذائبة = كتلة الفضة المترسبة"], "a": 2, "t": null, "img": null}, {"q": "عند طلاء شوكة من الحديد كتلتها 45g بطبقة من النيكل باستخدام خلية تحتوي على محلول إلكتروليتي من كبريتات النيكل II، باستخدام أنود من النيكل النقي، تم إمرار كمية من الكهربية قدرها 0.04F أثناء عملية التحليل الكهربي. أي مما يلي صحيح؟ (Ni = 58.7)", "o": ["كتلة الشوكة بعد الطلاء: 47.348g — تركيز محلول كبريتات النيكل II: يقل", "كتلة الشوكة بعد الطلاء: 47.348g — تركيز محلول كبريتات النيكل II: لا يتغير", "كتلة الشوكة بعد الطلاء: 46.174g — تركيز محلول كبريتات النيكل II: يقل", "كتلة الشوكة بعد الطلاء: 46.174g — تركيز محلول كبريتات النيكل II: لا يتغير"], "a": 4, "t": null, "img": null}, {"q": "يراد طلاء صندوق معدني بطبقة من الكروم كتلتها 5.2g باستخدام محلول يحتوي على أيونات الكروم III، وبمرور تيار كهربي شدته 10A، أي مما يلي يعد صحيحًا؟ [Cr=52]", "o": ["الزمن اللازم لعملية الطلاء: 2895s — عدد مولات الإلكترونات المارة في الخلية: 0.1mol", "الزمن اللازم لعملية الطلاء: 2895s — عدد مولات الإلكترونات المارة في الخلية: 0.3mol", "الزمن اللازم لعملية الطلاء: 965s — عدد مولات الإلكترونات المارة في الخلية: 0.1mol", "الزمن اللازم لعملية الطلاء: 965s — عدد مولات الإلكترونات المارة في الخلية: 0.3mol"], "a": 2, "t": null, "img": null}, {"q": "خلية طلاء كهربي يستخدم فيها الإلكتروليت حجمه 1L وتركيزه 1M، تم إمرار تيار كهربي شدته 2A لمدة ساعة. أي مما يلي يعبر عن محلول الملح الذي يُرسب أكبر كتلة من الفلز المراد الطلاء به؟ [W=108، X=52، Y=196.96، Z=63.5]", "o": ["WNO₃", "X(NO₃)₃", "YCl₃", "ZCl₂"], "a": 1, "t": null, "img": null}, {"q": "في مصنع للطلاء المعدني، يتم طلاء ملعقة حديدية بفلز النيكل باستخدام خلية تحليل كهربي تحتوي على محلول حمضي من كبريتات النيكل II. إذا علمت أن غاز الأكسجين يتصاعد عند الأنود نتيجة أكسدة الماء، فاحسب عدد مولات غاز الأكسجين المتصاعد عند زيادة كتلة الملعقة بمقدار 88.05g من النيكل المترسب. [O=16، Ni=58.7]", "o": ["0.75mol", "1.50mol", "3mol", "2.25mol"], "a": 1, "t": null, "img": null}, {"q": "تم طلاء شريحة من حديد مساحتها 150cm² بطبقة من النيكل وكانت طبقة الطلاء سمكها 0.002cm. علما بأن تفاعل الكاثود: Ni²⁺(aq) + 2e⁻ → Ni(s) ، وكثافة النيكل = 8.9g/cm³، Ni = 59g/mol. فإن كمية الكهرباء اللازمة لعملية الطلاء تساوي ........", "o": ["0.09F", "0.2F", "0.4F", "0.8F"], "a": 1, "t": null, "img": null}, {"q": "أُمر تيار كهربي مستمر شدته 18A لمدة نصف ساعة في محلول نترات الفضة لطلاء شريحة من النحاس [علمًا بأن كثافة الفضة = 10.5g/cm³، وسمك طبقة الفضة = 0.05cm، Ag=108]. فإن مساحة سطح طلاء الفضة تساوي ........", "o": ["69cm²", "3.45cm²", "0.173cm²", "36.26cm²"], "a": 1, "t": null, "img": null}, {"q": "تم توصيل فلز بكانود خلية إلكتروليتية لطلائه بفلز المنجنيز باستخدام محلول إلكتروليتي حمضي يحتوي على أيونات البرمنجنات MnO₄⁻. إذا علمت أن غاز الأكسجين يتصاعد عند أنود هذه الخلية، فأي مما يلي يعبر عن عدد مولات الغاز المتصاعد عند زيادة كتلة الفلز المراد طلاؤه بمقدار 110g؟ (Mn=55، O=16)", "o": ["3.5mol", "1.75mol", "7mol", "14mol"], "a": 1, "t": null, "img": null}, {"q": "ما الذي يحدث عند القطب الموجب في الخلية الكهربية لاستخلاص الألومنيوم من خام البوكسيت في الصناعة؟", "o": ["تتأكسد أيونات الأكسجين، ثم تختزل جزيئاته", "تتأكسد جزيئات الأكسجين، ثم تختزل أيوناته", "تتأكسد أيونات الأكسجين فقط", "تختزل جزيئات الأكسجين فقط"], "a": 3, "t": null, "img": null}, {"q": "أي مما يلي صحيح بالنسبة لخلية استخلاص الألومنيوم؟", "o": ["يُستخدم NaF / AlF₃ / CaF₂ لارتفاع كثافته فيسهل فصل الألومنيوم المنصهر", "يلزم استبدال الكربون المتصل بالقطب السالب باستمرار", "تحدث عملية أكسدة لغاز الأكسجين عند الأنود", "تحدث عملية اختزال لأيونات الألومنيوم عند الكاثود"], "a": 4, "t": null, "img": null}, {"q": "ادرس العبارات التالية جيدًا ثم حدد أيًا منها يُعد صحيحًا بالنسبة لعملية استخلاص الألومنيوم من خام البوكسيت؟ (I) أيونات الفلورسبار تشارك في عمليتي الأكسدة والاختزال في الخلية. (II) اختزال 1mol من أيونات الألومنيوم يقابله أكسدة 1.5mol من أيونات الأكسيد. (III) تصاعد 3mol من جزيئات الأكسجين يقابله احتراق 4mol من ذرات الكربون. (IV) أثناء عمل هذه الخلية تتأكسد ذرات الألومنيوم وتُختزل جزيئات الأكسجين.", "o": ["(I)، (III) فقط", "(II)، (III) فقط", "(I)، (IV) فقط", "(II)، (IV) فقط"], "a": 2, "t": null, "img": null}, {"q": "أي من العبارات التالية صحيحة عند التحليل الكهربي لاستخلاص الألومنيوم من البوكسيت المذاب في الكريوليت؟ [Al=27، O=16]", "o": ["يلزم إمرار 289500C للحصول على مول من الأكسجين", "يلزم إمرار 193000C للحصول على مول من الألومنيوم", "يلزم إمرار 4F للحصول على كتلة مكافئة جرامية من الأكسجين", "يلزم إمرار 1F للحصول على كتلة مكافئة جرامية من الألومنيوم"], "a": 4, "t": null, "img": null}, {"q": "عند استخدام 12.04 × 10²³ إلكترون في خلية استخلاص الألومنيوم في الصناعة، فإن عدد مولات الألومنيوم الناتجة في نهاية التجربة ........", "o": ["1mol", "1.5mol", "0.67mol", "0.75mol"], "a": 3, "t": null, "img": null}, {"q": "عند إمرار كمية من الكهربية في خلية استخلاص الألومنيوم من خام البوكسيت ترسب 144g من الألومنيوم، فإن حجم الأكسجين المتصاعد (at STP) = ........ [Al=27]", "o": ["22.4L", "44.8L", "89.6L", "119.4L"], "a": 3, "t": null, "img": null}, {"q": "عينة من خام البوكسيت عند تمام تحليلها كهربيًا تصاعد 3.36L من غاز الأكسجين (at STP)، فإن كتلة الألومنيوم الناتجة وكمية الكهربية اللازمة لتحليل تلك العينة هما ........ [Al=27]", "o": ["كتلة الألومنيوم الناتجة: 5.4g — كمية الكهربية اللازمة للتحليل: 6F", "كتلة الألومنيوم الناتجة: 10.8g — كمية الكهربية اللازمة للتحليل: 57900C", "كتلة الألومنيوم الناتجة: 5.4g — كمية الكهربية اللازمة للتحليل: 0.6F", "كتلة الألومنيوم الناتجة: 10.8g — كمية الكهربية اللازمة للتحليل: 579000C"], "a": 3, "t": null, "img": null}, {"q": "عند استخلاص الألومنيوم كهربيًا من خام البوكسيت لوحظ أن مجموع حجمي غازي أول وثاني أكسيد الكربون نتيجة تأكل الأنود يساوي 89.6L (at STP). فإن كتلة الألومنيوم المتكونة عند الكاثود تساوي ........ [Al=27]", "o": ["162g", "54g", "216g", "108g"], "a": 4, "t": null, "img": null}, {"q": "في خلية التحليل الكهربي لاستخلاص الألومنيوم من خام البوكسيت يتصاعد غاز الأكسجين عند الأنود مما يؤدي إلى تأكل أقطاب الكربون. فإذا كانت كتلة الكربون المتآكل 1.8g، فإن كتلة الألومنيوم المتكون عند الكاثود تساوي: [Al=27، C=12، O=16]", "o": ["10.8g", "4.5g", "7.2g", "4.05g"], "a": 4, "t": null, "img": null}, {"q": "في خلية التحليل الكهربي الخاصة باستخلاص الألومنيوم من البوكسيت، يُستهلك الأنود ويتصاعد خليط غازي من أول أكسيد الكربون (CO) وثاني أكسيد الكربون (CO₂)، فإن كمية الكهرباء بالفاراداي (F) اللازمة لتصاعد 0.4mol من خليط الغازات الكلي تساوي ........", "o": ["0.8F", "0.6F", "1.2F", "1.6F"], "a": 3, "t": null, "img": null}, {"q": "عند إمرار تيار كهربي شدته 10 أمبير لمدة نصف ساعة في مصهور أكسيد الألومنيوم النقي كتلته 20g (at STP). أي الاختيارات التالية صحيحة؟ [Al=27، O=16]", "o": ["يتحلل أكسيد الألومنيوم بالكامل ويتحرر 3.17g من الألومنيوم", "لا يتحلل أكسيد الألومنيوم بالكامل وكتلة الألومنيوم المتحررة 1.68g", "لا يتحلل أكسيد الألومنيوم بالكامل وكتلة الألومنيوم المتحررة 3.17g", "يتحلل أكسيد الألومنيوم بالكامل ويتصاعد 1.04L من الأكسجين"], "a": 2, "t": null, "img": null}];
+var KIND = "hw", MINUTES = 0, LESSON = "الباب الرابع - واجب الدرس الخامس", TOTAL = 30;
+var SB_URL="https://hmqutpjuuzpgbzuazgvy.supabase.co", SB_KEY="sb_publishable_l6Dj7KRZJzJRgCl_3eaClA_qm7RtkyR";
+var sb=window.supabase.createClient(SB_URL,SB_KEY), USER=null;
+(function(){
+  var reg=document.getElementById('reg'), sheet=document.getElementById('sheet');
+  var qs=document.getElementById('qs'), res=document.getElementById('res'), prog=document.getElementById('prog');
+  var picked={}, st={}, started=false, timer=null, left=MINUTES*60, submitted=false;
+  function setGate(session,uname){
+    var gate=document.getElementById('gate'), go=document.getElementById('gowrap');
+    var rt=document.getElementById('regtitle'), rh=document.getElementById('reghint');
+    if(!session){
+      rt.textContent='سجّل دخولك الأول';
+      rh.textContent='نتيجتك بتتسجل على حسابك، وتقدر ترجع تشوفها في أي وقت.';
+      gate.hidden=false; go.hidden=true; return;
+    }
+    rt.textContent='جاهز يا '+uname+'؟';
+    rh.textContent=LESSON+' — نتيجتك هتتسجل على حسابك.';
+    gate.hidden=true; go.hidden=false;
+  }
+  sb.auth.getSession().then(function(r){
+    var s=(r.data&&r.data.session)||null;
+    USER=s?s.user:null;
+    if(!USER){setGate(null);return}
+    var u=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+    st.name=u; setGate(s,u);
+    sb.from('profiles').select('username').eq('id',USER.id).single().then(function(p){
+      if(p&&p.data&&p.data.username){st.name=p.data.username;setGate(s,p.data.username)}
+    });
+  });
+  var LET=['أ','ب','ج','د'];
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+  function err(id,on){document.getElementById(id).style.display=on?'block':'none'}
+  function okPhone(v){return /^01[0-9]{9}$/.test(v)}
+  function fig(s){return s?'<div class="fig"><img src="'+s+'" alt=""></div>':''}
+  function tbl(t){if(!t)return '';var h='<div class="dt"><table class="qt"><tr>'+t.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>';t.r.forEach(function(r){h+='<tr>'+r.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'});return h+'</table></div>'}
+  function clockTxt(){
+    if(!MINUTES)return KIND==='quiz'?'':'تصحيح فوري';
+    var m=Math.floor(left/60),s=left%60;
+    return 'الوقت المتبقي '+m+':'+(s<10?'0':'')+s;
+  }
+  qs.innerHTML=QS.map(function(q,i){
+    var o=q.o.map(function(txt,j){
+      return '<button type="button" class="opt" data-i="'+i+'" data-j="'+j+'"><span class="mk">'+LET[j]+'</span><span class="tx" dir="auto">'+esc(txt)+'</span></button>'
+    }).join('');
+    return '<div class="q" id="q'+i+'"><div class="qh"><div class="qn">'+(i+1)+'</div><div class="qs" dir="auto">'+esc(q.q)+'</div></div>'+fig(q.img)+tbl(q.t)+'<div class="opts">'+o+'</div><p class="ans" id="a'+i+'" hidden></p></div>'
+  }).join('');
+  document.getElementById('start').addEventListener('click',function(){
+    if(!USER){location.href='auth.html';return}
+    reg.hidden=true; sheet.hidden=false; started=true;
+    if(MINUTES){document.getElementById('clock').textContent=clockTxt();
+      timer=setInterval(function(){left--;document.getElementById('clock').textContent=clockTxt();
+        if(left<=0){clearInterval(timer);submit(true)}},1000);}
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  qs.addEventListener('click',function(e){
+    if(!started||submitted)return;
+    var b=e.target.closest('.opt'); if(!b)return;
+    var i=+b.dataset.i,j=+b.dataset.j;
+    picked[i]=j;
+    Array.prototype.forEach.call(document.querySelectorAll('#q'+i+' .opt'),function(x){x.classList.remove('pick')});
+    b.classList.add('pick');
+    var done=Object.keys(picked).length;
+    prog.textContent=done;
+    var pf=document.getElementById('pfill');if(pf)pf.style.width=Math.round(done*100/TOTAL)+'%';
+  });
+  function submit(auto){
+    if(submitted)return;
+    if(!auto){
+      var answered=Object.keys(picked).length;
+      if(answered<TOTAL && !window.__force){
+        var w=document.getElementById('warn');
+        w.hidden=false;
+        w.firstChild.textContent='لسه فيه '+(TOTAL-answered)+' سؤال بدون إجابة. تحب تسلّم برضه؟';
+        w.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+    }
+    submitted=true; if(timer)clearInterval(timer);
+    var score=0,blank=0,lines=[];
+    QS.forEach(function(q,i){
+      var box=document.getElementById('q'+i),ans=document.getElementById('a'+i),correct=q.a-1;
+      var okList=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+      var okTxt=okList.map(function(x){return LET[x]}).join(' / ');
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+        var j=+b.dataset.j; b.classList.remove('pick');
+        if(okList.indexOf(j)>=0)b.classList.add('right');
+        if(picked[i]===j&&okList.indexOf(j)<0)b.classList.add('wrong');
+      });
+      ans.hidden=false;
+      if(picked[i]===undefined){blank++;ans.textContent='لم تُجب — الإجابة الصحيحة: '+okTxt;box.classList.add('no');lines.push((i+1)+')—')}
+      else if(okList.indexOf(picked[i])>=0){score++;ans.textContent='✔ إجابتك صحيحة ('+LET[picked[i]]+')';box.classList.add('ok');lines.push((i+1)+')'+LET[picked[i]]+'✓')}
+      else{ans.textContent='✘ إجابتك: '+LET[picked[i]]+' — الصحيحة: '+okTxt;box.classList.add('no');lines.push((i+1)+')'+LET[picked[i]]+'✗('+okTxt+')')}
+    });
+    var pct=Math.round(score*100/TOTAL);
+    document.getElementById('sc').textContent=score;
+    document.getElementById('bp').style.width=pct+'%';
+    var rg=document.getElementById('ring');
+    if(rg){rg.style.setProperty('--p',pct);rg.style.setProperty('--rc',pct>=90?'#12756a':pct>=75?'#2f8f5b':pct>=50?'#c08a2b':'#c9584a')}
+    document.getElementById('rt').textContent='نتيجتك يا '+st.name;
+    var m=pct>=90?'ممتاز!':pct>=75?'جيد جدًا، راجع الأخطاء البسيطة.':pct>=50?'محتاج مراجعة للدرس تاني.':'راجع الدرس تاني وحاول مرة أخرى.';
+    document.getElementById('msg').textContent=pct+'% · '+(blank?blank+' سؤال بدون إجابة · ':'')+m;
+    res.hidden=false;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    var uid=(Date.now().toString(36))+'-'+(Math.random().toString(36).slice(2,7));
+    var payload={access_key:'0ab94139-854d-462c-945d-5acf59e3f629',
+      subject:(KIND==='quiz'?'امتحان حصة':'واجب')+' — '+LESSON+' — '+st.name+' — '+score+'/'+TOTAL,
+      'رقم التسليم':uid,
+      from_name:'منصة ذا بروفيسور',
+      'اسم الطالب':st.name,'اسم المستخدم':st.name,'الدرس':LESSON,
+      'النوع':KIND==='quiz'?'امتحان حصة':'واجب',
+      'الدرجة':score+' من '+TOTAL,'النسبة':pct+'%','الأسئلة المُجابة':(TOTAL-blank)+' من '+TOTAL,
+      'الإجابات':lines.join(' '),'وقت التسليم':new Date().toLocaleString('ar-EG')};
+    var sentBox=document.getElementById('sent');
+    function send(tries){
+      sentBox.textContent='جارٍ إرسال نتيجتك للأستاذ…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json()}).catch(function(){return {success:false}})
+        .then(function(j){
+          if(j&&j.success){sentBox.textContent='✅ تم إرسال نتيجتك للأستاذ على الإيميل.';return}
+          if(tries>1){setTimeout(function(){send(tries-1)},2000);return}
+          sentBox.innerHTML='<div>لم نتأكد من وصول النتيجة للأستاذ.</div>'
+            +'<button id="resend" class="btn big" style="background:#e4f1f0;color:var(--teal2);margin-top:10px">إعادة إرسال النتيجة</button>'
+            +'<a class="wa" href="https://wa.me/201010234000?text='+encodeURIComponent('السلام عليكم أ. أحمد، أنا '+st.name+'. نتيجتي في '+LESSON+': '+score+' من '+TOTAL+'.')+'">أو ابعت النتيجة واتساب</a>';
+          var rb=document.getElementById('resend');
+          if(rb)rb.addEventListener('click',function(){rb.disabled=true;rb.textContent='جارٍ الإرسال…';send(3)});
+        });
+    }
+    if(USER){
+      var ansMap={};QS.forEach(function(q,i){ansMap[i+1]=(picked[i]===undefined?null:picked[i]+1)});
+      var uname=(USER.user_metadata&&USER.user_metadata.username)||USER.email.split('@')[0];
+      sb.from('results').insert({user_id:USER.id,username:st.name||uname,student_name:st.name||uname,lesson:LESSON,kind:KIND,score:score,total:TOTAL,pct:pct,answers:ansMap})
+        .then(function(r){if(r.error)console.warn('save failed: '+r.error.message)});
+    }
+    send(3);
+  }
+  document.getElementById('go').addEventListener('click',function(){submit(false)});
+  document.getElementById('force').addEventListener('click',function(){window.__force=true;submit(true)});
+  document.getElementById('again').addEventListener('click',function(){location.reload()});
+  document.querySelectorAll('.essay button').forEach(function(b){
+    b.addEventListener('click',function(){var m=b.parentNode.querySelector('.mdl');m.style.display=m.style.display==='block'?'none':'block';b.textContent=m.style.display==='block'?'إخفاء الإجابة النموذجية':'اعرض الإجابة النموذجية'})
+  });
+})();
+</script>
+<!--onepage-v5-->
+<style id="onepage-css">
+#qs .q{display:none}
+#qs .q.cur{display:block}
+#qs .q{scroll-margin-top:70px}
+body.op-review #qs .q{display:block}
+#qs .q.locked .opt{pointer-events:none}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding-bottom:28px}
+@media (max-width:520px){.qnav{flex-direction:column-reverse;gap:12px}.qnav .navbtn{width:100%;text-align:center}}
+.qnav .navbtn{padding:11px 18px;border-radius:13px;font-size:16px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--teal2);cursor:pointer}
+.qnav .navbtn[disabled]{opacity:.35;cursor:default}
+.qnav .navbtn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.qcnt{font-size:15px;color:#5a6b73;font-weight:600}
+.qsub{display:block;width:100%;margin:12px 0 2px;padding:12px 16px;border-radius:13px;border:1px solid var(--line);background:#eef1f2;color:#8a949a;font-size:17px;font-weight:700;cursor:not-allowed}
+.qsub.on{background:var(--teal);color:#fff;border-color:var(--teal);cursor:pointer}
+.qsub.done{background:#e4f1f0;color:var(--teal2);border-color:#bcdcd8;cursor:default}
+.fb{margin:10px 0 2px;font-size:17px;font-weight:700;border-radius:12px;padding:9px 13px;line-height:1.7}
+.fb-ok{background:#eaf7ec;color:#2f7d43;border:1px solid #9dd3a8}
+.fb-no{background:#fbeae7;color:#b23c2e;border:1px solid #e5a9a2}
+#qs .q.ok{border-color:#9dd3a8}
+#qs .q.no{border-color:#e5a9a2}
+</style>
+
+<script id="onepage-js">
+(function(){
+  var EN = (document.documentElement.lang||'').slice(0,2).toLowerCase()==='en';
+  var T = EN
+    ? {q:'Question', of:'of', prev:'← Previous', next:'Next →', ok:'Correct', no:'Wrong', ans:'The correct answer is', submit:'Submit', done:'Answered'}
+    : {q:'السؤال', of:'من', prev:'→ السابق', next:'التالي ←', ok:'صح', no:'غلط', ans:'الإجابة الصحيحة', submit:'تسليم', done:'تم التسليم'};
+  var sheet=document.getElementById('sheet'), qsBox=document.getElementById('qs');
+  if(!sheet||!qsBox) return;
+  var Q=[].slice.call(qsBox.querySelectorAll('.q'));
+  if(Q.length<2) return;
+  var KIND=(typeof window.KIND!=='undefined')?window.KIND:'hw';
+  var instant=(KIND!=='quiz');
+  var cur=0, revealed={}, review=false;
+
+  var bar=sheet.querySelector('.qbar');
+  if(bar){ var sp=bar.querySelector('span'); if(sp) sp.innerHTML=T.q+' <b id="op-cur">1</b> '+T.of+' '+Q.length; }
+
+  var nav=document.createElement('div'); nav.className='qnav';
+  nav.innerHTML='<button type="button" class="navbtn" id="op-pv">'+T.prev+'</button>'+
+                '<button type="button" class="navbtn primary" id="op-nx">'+T.next+'</button>';
+  qsBox.parentNode.insertBefore(nav, qsBox.nextSibling);
+  var pv=nav.querySelector('#op-pv'), nx=nav.querySelector('#op-nx');
+
+  Q.forEach(function(box,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='qsub'; b.textContent=T.submit; b.disabled=true; b.dataset.qi=i;
+    box.appendChild(b);
+  });
+
+  function goEl(){ return document.getElementById('go'); }
+  function show(i,scroll){
+    if(review) return;
+    cur=Math.max(0,Math.min(Q.length-1,i));
+    for(var k=0;k<Q.length;k++) Q[k].classList.toggle('cur', k===cur);
+    var c=document.getElementById('op-cur'); if(c) c.textContent=cur+1;
+    pv.disabled=(cur===0);
+    var last=(cur===Q.length-1);
+    nx.style.display = last ? 'none' : '';
+    var g=goEl(); if(g) g.style.display = (last || !instant) ? '' : 'none';
+    if(scroll){ var box=Q[cur]; if(box&&box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'start'}); }
+  }
+  pv.addEventListener('click',function(){ show(cur-1,true); });
+  nx.addEventListener('click',function(){ show(cur+1,true); });
+
+  function keyOf(i){
+    var q=window.QS&&window.QS[i]; if(!q) return null;
+    var k=(q.acc&&q.acc.length?q.acc:[q.a]).map(function(x){return x-1});
+    return k.length?k:null;
+  }
+  function letterOf(box,j){ var o=box.querySelector('.opt[data-j="'+j+'"] .mk'); return o?o.textContent:String(j+1); }
+
+  function reveal(i,picked){
+    var box=Q[i], key=keyOf(i); if(!key||revealed[i]) return;
+    revealed[i]=true;
+    var opts=box.querySelectorAll('.opt'), ok=(key.indexOf(picked)>=0);
+    for(var k=0;k<opts.length;k++){ if(key.indexOf(+opts[k].dataset.j)>=0) opts[k].classList.add('right'); }
+    if(!ok){ var sel=box.querySelector('.opt[data-j="'+picked+'"]'); if(sel) sel.classList.add('wrong'); }
+    box.classList.add('locked'); box.classList.add(ok?'ok':'no');
+    var fb=document.createElement('p'); fb.className='fb '+(ok?'fb-ok':'fb-no');
+    fb.textContent = ok ? ('✔ '+T.ok) : ('✘ '+T.no+' — '+T.ans+': '+key.map(function(x){return letterOf(box,x)}).join(' / '));
+    box.appendChild(fb);
+    var sb=box.querySelector('.qsub');
+    if(sb){ sb.disabled=true; sb.classList.remove('on'); sb.classList.add('done'); sb.textContent=T.done; }
+  }
+
+  qsBox.addEventListener('click',function(e){
+    if(review) return;
+    var opt=e.target.closest?e.target.closest('.opt'):null;
+    if(opt){
+      var i=+opt.dataset.i;
+      var sb=Q[i].querySelector('.qsub');
+      if(sb && !revealed[i] && sb.disabled){ sb.disabled=false; sb.classList.add('on'); }
+      return;
+    }
+    var sub=e.target.closest?e.target.closest('.qsub'):null;
+    if(!sub || sub.disabled) return;
+    var j=+sub.dataset.qi;
+    var sel=Q[j].querySelector('.opt.pick');
+    if(!sel) return;
+    var pj=+sel.dataset.j;
+    if(instant){ reveal(j,pj); }
+    else { sub.disabled=true; sub.classList.remove('on'); if(cur<Q.length-1) show(cur+1,true); }
+  },false);
+
+  var start=document.getElementById('start');
+  if(start) start.addEventListener('click',function(){ setTimeout(function(){ show(0,false); },60); });
+
+  var res=document.getElementById('res');
+  if(res && window.MutationObserver){
+    new MutationObserver(function(){
+      if(!res.hidden && !review){
+        review=true;
+        document.body.classList.add('op-review');
+        nav.style.display='none';
+        var g=goEl(); if(g) g.style.display='';
+        var c=document.getElementById('op-cur'); if(c) c.textContent=Q.length;
+      }
+    }).observe(res,{attributes:true,attributeFilter:['hidden']});
+  }
+  show(0,false);
+})();
+</script>
+</body></html>
