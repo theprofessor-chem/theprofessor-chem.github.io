@@ -123,6 +123,8 @@ window.PROF = {
     { track: "lang", chapter: "4", title: "Class quiz: Lesson 5 - applications of electrolysis", level: "General Secondary", note: "15 multiple-choice questions · 20 minutes · different from the homework · instant score.", url: "quiz-ch4-l5-en.html" },
     { track: "ar", chapter: "4", title: "امتحان شامل: الباب الرابع (الكيمياء الكهربية)", level: "ثانوية عامة", note: "٤٥ سؤال اختيار من متعدد على الباب كله · ٤٥ دقيقة · درجة فورية.", url: "exam-ch4-ar.html" },
     { track: "lang", chapter: "4", title: "Comprehensive exam: Chapter Four (electrochemistry)", level: "General Secondary", note: "45 multiple-choice questions on the whole chapter · 45 minutes · instant score.", url: "exam-ch4-en.html" },
+    { track: "lang", chapter: "4", title: "Exam paper: Chapter Four, Lessons 2 and 3 - galvanic cells, batteries and corrosion (student copy)", level: "General Secondary", note: "15 multiple-choice questions · 15 minutes · printable paper.", link: "exam-ch4-l2l3.html" },
+    { track: "lang", chapter: "4", title: "Exam paper: Chapter Four, Lessons 2 and 3 (teacher copy with answer key)", level: "General Secondary", note: "The same 15 questions with the full answer key.", link: "exam-ch4-l2l3-key.html" },
   ],
   reports: [
     // Add real results or reports only. date: YYYY-MM-DD, link optional.
